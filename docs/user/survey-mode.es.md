@@ -37,7 +37,6 @@ Este paso contiene parámetros específicos del Survey, como:
 - selección del Micrófono
 - Tasa de inferencia
 - umbral de confianza
-- Intervalo GPS
 - Duración máxima
 - modo de Grabación
 - Contexto del clip para la grabación de solo clips
@@ -49,7 +48,6 @@ Este paso contiene parámetros específicos del Survey, como:
 | Micrófono | :app-micRounded: |
 | Tasa de inferencia | :app-speedRounded: |
 | Umbral de confianza | :app-verifiedRounded: |
-| Intervalo GPS | :app-myLocation: |
 | Duración máxima | :app-timerOutlined: |
 | Grabación | :app-fiberManualRecordRounded: |
 | Contexto del clip | :app-timerOutlined: |

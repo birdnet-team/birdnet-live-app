@@ -37,7 +37,6 @@ Questo passaggio contiene parametri specifici del Survey, come:
 - selezione del microfono
 - frequenza di inferenza
 - soglia di confidenza
-- intervallo GPS
 - durata massima
 - modalità di registrazione
 - contesto del clip per la registrazione di solo rilevazioni
@@ -49,7 +48,6 @@ Questo passaggio contiene parametri specifici del Survey, come:
 | Microfono | :app-micRounded: |
 | Frequenza di inferenza | :app-speedRounded: |
 | Soglia di confidenza | :app-verifiedRounded: |
-| Intervallo GPS | :app-myLocation: |
 | Durata massima | :app-timerOutlined: |
 | Registrazione | :app-fiberManualRecordRounded: |
 | Contesto clip | :app-timerOutlined: |

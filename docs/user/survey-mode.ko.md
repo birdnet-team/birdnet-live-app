@@ -33,7 +33,6 @@ Survey를 저장할 때도 캐시된 동일한 Open-Meteo 스냅샷을 다시 �
 - 마이크 선택
 - 추론 빈도
 - 신뢰도 임계값
-- GPS 간격
 - 최대 시간
 - 녹음 모드
 - 클립 녹음의 클립 여유 구간
@@ -45,7 +44,6 @@ Survey를 저장할 때도 캐시된 동일한 Open-Meteo 스냅샷을 다시 �
 | 마이크 | :app-micRounded: |
 | 추론 빈도 | :app-speedRounded: |
 | 신뢰도 임계값 | :app-verifiedRounded: |
-| GPS 간격 | :app-myLocation: |
 | 최대 시간 | :app-timerOutlined: |
 | 녹음 | :app-fiberManualRecordRounded: |
 | 클립 여유 구간 | :app-timerOutlined: |

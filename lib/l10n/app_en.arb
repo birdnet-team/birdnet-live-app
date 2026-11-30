@@ -2827,10 +2827,6 @@
   "@surveyInferenceRate": {
     "description": "Label for inference rate slider"
   },
-  "surveyGpsInterval": "GPS Interval",
-  "@surveyGpsInterval": {
-    "description": "Label for GPS interval selector"
-  },
   "surveyMaxDuration": "Max Duration",
   "@surveyMaxDuration": {
     "description": "Label for max duration slider"
@@ -5024,10 +5020,6 @@
   "setupHelpClipContext": "Seconds saved before and after each detection window. More context uses more storage.",
   "@setupHelpClipContext": {
     "description": "Help text for the setupHelpClipContext setup option"
-  },
-  "setupHelpGpsInterval": "How often Survey saves a GPS point. Shorter intervals give a finer track and use more battery.",
-  "@setupHelpGpsInterval": {
-    "description": "Help text for the setupHelpGpsInterval setup option"
   },
   "setupHelpMaxDuration": "Survey stops automatically after this many hours.",
   "@setupHelpMaxDuration": {

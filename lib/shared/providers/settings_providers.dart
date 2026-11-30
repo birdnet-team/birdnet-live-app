@@ -960,13 +960,6 @@ final surveyInferenceRateProvider =
       );
     });
 
-/// GPS logging interval in seconds (default 10).
-final surveyGpsIntervalProvider =
-    StateNotifierProvider<IntSettingNotifier, int>((ref) {
-      final prefs = ref.watch(sharedPreferencesProvider);
-      return IntSettingNotifier(prefs, PrefKeys.surveyGpsInterval, 10);
-    });
-
 /// Maximum survey duration in hours (default 12).
 final surveyMaxDurationProvider =
     StateNotifierProvider<IntSettingNotifier, int>((ref) {

@@ -37,7 +37,6 @@ Cette étape contient des paramètres propres à Survey, tels que :
 - la sélection du microphone
 - la fréquence d'inférence
 - le seuil de confiance
-- l'intervalle GPS
 - la durée maximale
 - le mode d'enregistrement
 - le contexte de l'extrait lorsque seuls des extraits sont enregistrés
@@ -49,7 +48,6 @@ Cette étape contient des paramètres propres à Survey, tels que :
 | Microphone | :app-micRounded: |
 | Fréquence d'inférence | :app-speedRounded: |
 | Seuil de confiance | :app-verifiedRounded: |
-| Intervalle GPS | :app-myLocation: |
 | Durée maximale | :app-timerOutlined: |
 | Enregistrement | :app-fiberManualRecordRounded: |
 | Contexte de l'extrait | :app-timerOutlined: |

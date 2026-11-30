@@ -37,7 +37,6 @@ Deze stap bevat parameters die specifiek voor een Survey gelden, zoals:
 - keuze van de microfoon
 - inferentiefrequentie
 - betrouwbaarheidsdrempel
-- GPS-interval
 - maximale duur
 - opnamemodus
 - fragmentcontext bij opnemen van alleen detecties
@@ -49,7 +48,6 @@ Deze stap bevat parameters die specifiek voor een Survey gelden, zoals:
 | Microfoon | :app-micRounded: |
 | Inferentiefrequentie | :app-speedRounded: |
 | Betrouwbaarheidsdrempel | :app-verifiedRounded: |
-| GPS-interval | :app-myLocation: |
 | Maximale duur | :app-timerOutlined: |
 | Opname | :app-fiberManualRecordRounded: |
 | Fragmentcontext | :app-timerOutlined: |

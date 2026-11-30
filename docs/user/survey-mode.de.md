@@ -37,7 +37,6 @@ Dieser Schritt enthält Survey-spezifische Parameter wie:
 - Mikrofonauswahl
 - Inferenzrate
 - Konfidenzschwellenwert
-- GPS-Intervall
 - maximale Dauer
 - Aufnahmemodus
 - Clip-Kontext, wenn nur Clips gespeichert werden
@@ -49,7 +48,6 @@ Dieser Schritt enthält Survey-spezifische Parameter wie:
 | Mikrofon | :app-micRounded: |
 | Inferenzrate | :app-speedRounded: |
 | Konfidenzschwellenwert | :app-verifiedRounded: |
-| GPS-Intervall | :app-myLocation: |
 | Maximale Dauer | :app-timerOutlined: |
 | Aufnahme | :app-fiberManualRecordRounded: |
 | Clip-Kontext | :app-timerOutlined: |

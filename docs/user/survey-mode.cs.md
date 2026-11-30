@@ -30,7 +30,6 @@ Tento krok obsahuje parametry specifické pro Survey, například:
 - výběr mikrofonu
 - frekvenci inference
 - práh spolehlivosti
-- interval GPS
 - maximální dobu trvání
 - režim nahrávání
 - kontext klipu pro nahrávání jen klipů
@@ -42,7 +41,6 @@ Tento krok obsahuje parametry specifické pro Survey, například:
 | Mikrofon | :app-micRounded: |
 | Frekvence inference | :app-speedRounded: |
 | Práh spolehlivosti | :app-verifiedRounded: |
-| Interval GPS | :app-myLocation: |
 | Maximální doba trvání | :app-timerOutlined: |
 | Nahrávání | :app-fiberManualRecordRounded: |
 | Kontext klipu | :app-timerOutlined: |

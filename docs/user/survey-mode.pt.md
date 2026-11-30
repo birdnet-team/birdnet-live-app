@@ -30,7 +30,6 @@ Esta etapa contém parâmetros específicos do Survey, como:
 - seleção de microfone
 - taxa de inferência
 - limiar de confiança
-- intervalo GPS
 - duração máxima
 - modo de gravação
 - contexto do clipe para a gravação de clipes
@@ -42,7 +41,6 @@ Esta etapa contém parâmetros específicos do Survey, como:
 | Microfone | :app-micRounded: |
 | Taxa de inferência | :app-speedRounded: |
 | Limiar de confiança | :app-verifiedRounded: |
-| Intervalo GPS | :app-myLocation: |
 | Duração máxima | :app-timerOutlined: |
 | Gravação | :app-fiberManualRecordRounded: |
 | Contexto do clipe | :app-timerOutlined: |

@@ -167,15 +167,18 @@ void main() {
     );
   });
 
-  test('fixes arriving faster than the GPS interval are thinned', () async {
-    final tracker = SurveyGpsTracker(intervalSeconds: 10);
-    for (var s = 0; s <= 40; s += 2) {
-      tracker.addFix(fix(s, north: s * 1.3));
-    }
-    await tracker.stopTracking();
+  test(
+    'fixes arriving faster than the GPS interval make one point each',
+    () async {
+      final tracker = SurveyGpsTracker(intervalSeconds: 10);
+      for (var s = 0; s <= 40; s += 2) {
+        tracker.addFix(fix(s, north: s * 1.3));
+      }
+      await tracker.stopTracking();
 
-    expect(tracker.track, hasLength(5));
-  });
+      expect(tracker.track, hasLength(5));
+    },
+  );
 
   group('accuracy', () {
     test('a worse fix is ignored while a good one is recent', () async {
@@ -201,9 +204,9 @@ void main() {
     test('imprecise fixes alone still make a sparse track', () async {
       final tracker = SurveyGpsTracker();
       // The first minute is left for a better fix to arrive. After that,
-      // under 30 m of movement stays inside the reported 30 m uncertainty.
-      for (var i = 0; i <= 9; i++) {
-        tracker.addFix(fix(i * 10, north: i * 13.0, accuracy: 30));
+      // under 40 m of movement stays inside the reported 40 m uncertainty.
+      for (var i = 0; i <= 10; i++) {
+        tracker.addFix(fix(i * 10, north: i * 13.0, accuracy: 40));
       }
       await tracker.stopTracking();
 
@@ -258,6 +261,236 @@ void main() {
         start.add(const Duration(seconds: 600)),
       );
     });
+  });
+
+  group('fixes every second', () {
+    /// Walk north at [speed] m/s with a fix per second. Every fix is off by
+    /// a few meters; [jumpAt] seconds get a fix [jumpMeters] to the east.
+    List<GpsPoint> walk({
+      required int seconds,
+      double speed = 1.3,
+      double noise = 4,
+      Set<int> jumpAt = const {},
+      double jumpMeters = 90,
+    }) {
+      final random = math.Random(7);
+      return [
+        for (var s = 0; s <= seconds; s++)
+          fix(
+            s,
+            north: s * speed + (random.nextDouble() - 0.5) * 2 * noise,
+            east:
+                (random.nextDouble() - 0.5) * 2 * noise +
+                (jumpAt.contains(s) ? jumpMeters : 0),
+            accuracy: 8 + random.nextDouble() * 6,
+          ),
+      ];
+    }
+
+    double eastOf(GpsPoint p) =>
+        (p.longitude - baseLon) *
+        metersPerDegree *
+        math.cos(baseLat * math.pi / 180);
+
+    test('one position per GPS interval', () async {
+      final tracker = SurveyGpsTracker();
+      walk(seconds: 120).forEach(tracker.addFix);
+      await tracker.stopTracking();
+
+      // 156 m at one position per 10 s, minus those the movement threshold
+      // merges because they lie within their own accuracy.
+      expect(tracker.track.length, inInclusiveRange(6, 14));
+      expect(tracker.distanceMeters, closeTo(156, 12));
+      for (final p in tracker.track) {
+        expect(eastOf(p).abs(), lessThan(5));
+      }
+    });
+
+    test('jumps of a few seconds do not reach the track', () async {
+      final tracker = SurveyGpsTracker();
+      walk(
+        seconds: 240,
+        jumpAt: {33, 34, 35, 71, 118, 119, 120, 121, 200, 201},
+      ).forEach(tracker.addFix);
+      await tracker.stopTracking();
+
+      for (final p in tracker.track) {
+        expect(eastOf(p).abs(), lessThan(6));
+      }
+      expect(tracker.distanceMeters, closeTo(312, 25));
+    });
+
+    test('standing still does not draw a scribble', () async {
+      final tracker = SurveyGpsTracker();
+      walk(seconds: 300, speed: 0, noise: 6).forEach(tracker.addFix);
+      await tracker.stopTracking();
+
+      // The first fix is shown as it comes, so it may lie a few meters off
+      // the combined positions that follow.
+      expect(tracker.track.length, lessThanOrEqualTo(2));
+      expect(tracker.distanceMeters, lessThan(15));
+    });
+
+    test(
+      'the freshest position for detections is at most one interval old',
+      () {
+        final tracker = SurveyGpsTracker();
+        walk(seconds: 65).forEach(tracker.addFix);
+
+        final age = start
+            .add(const Duration(seconds: 65))
+            .difference(tracker.lastPoint!.timestamp);
+        expect(age, lessThanOrEqualTo(const Duration(seconds: 15)));
+      },
+    );
+  });
+
+  group('after a gap', () {
+    test('the first fix after lost signal is the position right away', () {
+      final tracker = SurveyGpsTracker();
+      for (var s = 0; s <= 5; s++) {
+        tracker.addFix(fix(s, north: s * 1.3));
+      }
+      tracker.addFix(fix(300, north: 300));
+
+      expect(
+        tracker.lastPoint!.timestamp,
+        start.add(const Duration(seconds: 300)),
+      );
+    });
+
+    test('fixes from before a run of imprecise ones are not reused', () {
+      final tracker = SurveyGpsTracker();
+      for (var s = 0; s <= 5; s++) {
+        tracker.addFix(fix(s, north: s * 1.3, accuracy: 8));
+      }
+      for (var s = 6; s <= 66; s++) {
+        tracker.addFix(fix(s, north: s * 1.3, accuracy: 40));
+      }
+
+      expect(
+        tracker.lastPoint!.timestamp.isAfter(
+          start.add(const Duration(seconds: 60)),
+        ),
+        isTrue,
+      );
+    });
+  });
+
+  group('combineFixes', () {
+    test('a fix without a usable accuracy does not outrank the others', () {
+      for (final unknown in <double?>[null, 0, -1]) {
+        final combined = SurveyGpsTracker.combineFixes([
+          for (var s = 0; s < 4; s++) fix(s, accuracy: 6),
+          fix(4, north: 80, accuracy: unknown),
+        ]);
+        final north = (combined.latitude - baseLat) * metersPerDegree;
+        expect(north.abs(), lessThan(1), reason: 'accuracy $unknown');
+      }
+    });
+
+    test('fixes that all lack an accuracy are still combined', () {
+      final combined = SurveyGpsTracker.combineFixes([
+        for (var s = 0; s < 5; s++) fix(s, north: s.toDouble(), accuracy: null),
+      ]);
+      final north = (combined.latitude - baseLat) * metersPerDegree;
+      expect(north, closeTo(2, 1.1));
+      expect(combined.accuracy, isNull);
+    });
+
+    test('two fixes are averaged instead of dropping the newer one', () {
+      final combined = SurveyGpsTracker.combineFixes([
+        fix(0),
+        fix(5, north: 6),
+      ]);
+      final north = (combined.latitude - baseLat) * metersPerDegree;
+      expect(north, closeTo(3, 0.1));
+      expect(combined.timestamp, start.add(const Duration(milliseconds: 2500)));
+    });
+
+    test('a single fix is returned unchanged', () {
+      final only = fix(3, north: 5);
+      expect(SurveyGpsTracker.combineFixes([only]), same(only));
+    });
+
+    test('ignores the fixes that disagree with the rest', () {
+      final combined = SurveyGpsTracker.combineFixes([
+        fix(1, north: 1),
+        fix(2, north: 2, east: 120),
+        fix(3, north: 3),
+        fix(4, north: 4, east: 150),
+        fix(5, north: 5),
+      ]);
+
+      expect(combined.longitude, closeTo(baseLon, 1e-6));
+      expect(combined.accuracy, 4);
+      expect(
+        combined.timestamp.difference(start).inSeconds,
+        inInclusiveRange(1, 5),
+      );
+    });
+
+    test('ignores fixes much less accurate than the best one', () {
+      final combined = SurveyGpsTracker.combineFixes([
+        fix(1, accuracy: 5),
+        fix(2, east: 30, accuracy: 18),
+        fix(3, east: 30, accuracy: 19),
+        fix(4, east: 30, accuracy: 19),
+        fix(5, accuracy: 6),
+      ]);
+
+      expect(combined.longitude, closeTo(baseLon, 1e-6));
+      expect(combined.accuracy, lessThan(7));
+    });
+
+    test('averages height over fixes with the same reference', () {
+      GpsPoint withHeight(int seconds, double altitude) {
+        final f = fix(seconds);
+        return GpsPoint(
+          latitude: f.latitude,
+          longitude: f.longitude,
+          accuracy: f.accuracy,
+          altitude: altitude,
+          altitudeAccuracy: 3,
+          altitudeReference: AltitudeReference.wgs84Ellipsoid,
+          timestamp: f.timestamp,
+        );
+      }
+
+      final combined = SurveyGpsTracker.combineFixes([
+        withHeight(1, 100),
+        withHeight(2, 104),
+        withHeight(3, 102),
+      ]);
+
+      expect(combined.altitude, closeTo(102, 2.1));
+      expect(combined.altitudeAccuracy, 3);
+      expect(combined.altitudeReference, AltitudeReference.wgs84Ellipsoid);
+    });
+  });
+
+  test('a position far off the path for a whole interval is dropped', () async {
+    // Shape of a jump recorded in the field: 180 m to the side, then back
+    // onto the path 130 m further on.
+    final tracker = SurveyGpsTracker();
+    tracker.addFix(fix(0, accuracy: 15));
+    tracker.addFix(fix(60, north: 20, accuracy: 15));
+    tracker.addFix(fix(120, north: 20, east: -183, accuracy: 15));
+    tracker.addFix(fix(180, north: 25, east: 136, accuracy: 15));
+    tracker.addFix(fix(240, north: 60, east: 150, accuracy: 15));
+    await tracker.stopTracking();
+
+    expect(tracker.track, hasLength(4));
+    expect(
+      tracker.track.every(
+        (p) =>
+            (p.longitude - baseLon) *
+                metersPerDegree *
+                math.cos(baseLat * math.pi / 180) >
+            -1,
+      ),
+      isTrue,
+    );
   });
 
   group('gpsPointFromFix', () {

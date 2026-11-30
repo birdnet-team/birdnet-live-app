@@ -709,7 +709,6 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
       }
       final recordingMode = recordingModeFromString(recordingModeStr);
       final geoThreshold = ref.read(geoThresholdProvider);
-      final gpsInterval = ref.read(surveyGpsIntervalProvider);
       final maxDuration = ref.read(surveyMaxDurationProvider);
       final samplingStr = ref.read(surveyDetectionSamplingProvider);
       final samplingMode = samplingModeFromString(samplingStr);
@@ -770,7 +769,6 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
           geoScores: geoScores,
           geoThreshold: geoThreshold,
           geoModelSpeciesNames: geoSpeciesNames,
-          gpsIntervalSeconds: gpsInterval,
           maxDurationHours: maxDuration,
           samplingMode: samplingMode,
           topNPerSpecies: topN,
@@ -796,7 +794,6 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
           geoScores: geoScores,
           geoThreshold: geoThreshold,
           geoModelSpeciesNames: geoSpeciesNames,
-          gpsIntervalSeconds: gpsInterval,
           maxDurationHours: maxDuration,
           samplingMode: samplingMode,
           topNPerSpecies: topN,
