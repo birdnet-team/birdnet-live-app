@@ -408,7 +408,6 @@ class SurveyController {
     Map<String, double>? geoScores,
     double geoThreshold = 0.03,
     Set<String>? geoModelSpeciesNames,
-    required int gpsIntervalSeconds,
     required int maxDurationHours,
     required SamplingMode samplingMode,
     int topNPerSpecies = 10,
@@ -489,7 +488,8 @@ class SurveyController {
                       recordingFormat: recordingFormat,
                       detectionSamplingMode: samplingMode.name,
                       topNPerSpecies: topNPerSpecies,
-                      gpsIntervalSeconds: gpsIntervalSeconds,
+                      gpsIntervalSeconds:
+                          SurveyGpsTracker.defaultIntervalSeconds,
                       maxDurationHours: maxDurationHours,
                       autoStopBatteryPercent: autoStopBattery,
                       backgroundGps: backgroundGps,
@@ -575,7 +575,7 @@ class SurveyController {
 
       // GPS tracking — skipped entirely when the user has GPS turned off.
       if (_useGps) {
-        _gpsTracker = SurveyGpsTracker(intervalSeconds: gpsIntervalSeconds);
+        _gpsTracker = SurveyGpsTracker();
         _gpsTracker!.onPoint = _onGpsPoint;
         if (backgroundGps || foregroundGps) {
           await _gpsTracker!.startTracking();
@@ -634,7 +634,7 @@ class SurveyController {
 
       debugPrint(
         '[SurveyController] survey started '
-        '(rate=${inferenceRate}Hz, gps=${gpsIntervalSeconds}s, '
+        '(rate=${inferenceRate}Hz, '
         'sampling=${samplingMode.name})',
       );
     } catch (e, st) {
@@ -662,7 +662,6 @@ class SurveyController {
     Map<String, double>? geoScores,
     double geoThreshold = 0.03,
     Set<String>? geoModelSpeciesNames,
-    required int gpsIntervalSeconds,
     required int maxDurationHours,
     required SamplingMode samplingMode,
     int topNPerSpecies = 10,
@@ -766,7 +765,7 @@ class SurveyController {
 
       // GPS tracking: seed with existing track data.
       if (_useGps) {
-        _gpsTracker = SurveyGpsTracker(intervalSeconds: gpsIntervalSeconds);
+        _gpsTracker = SurveyGpsTracker();
         _gpsTracker!.onPoint = _onGpsPoint;
         _gpsTracker!.seedTrack(existingSession.gpsTrack);
         if (backgroundGps || foregroundGps) {
@@ -957,6 +956,8 @@ class SurveyController {
     } catch (error) {
       debugPrint('[SurveyController] GPS stop failed: $error');
     }
+
+    if (kDebugMode) await _gpsTracker?.saveRawFixes(_session!.id);
 
     // Simplify GPS track.
     _gpsTracker?.simplifyTrack();

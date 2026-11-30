@@ -340,7 +340,6 @@ abstract final class PrefKeys {
 
   // Survey settings
   static const String surveyInferenceRate = 'survey_inference_rate';
-  static const String surveyGpsInterval = 'survey_gps_interval';
   static const String surveyMaxDuration = 'survey_max_duration';
   static const String surveyAutoStopBattery = 'survey_auto_stop_battery';
   static const String surveyRecordingMode = 'survey_recording_mode';

@@ -65,7 +65,6 @@ void main() {
         PrefKeys.inferenceRate: 0.5,
         PrefKeys.recordingFormat: 'wav',
         PrefKeys.recordingMode: 'full',
-        PrefKeys.surveyGpsInterval: 15,
         PrefKeys.surveyDetectionSampling: 'all',
         PrefKeys.surveyTopNPerSpecies: 99,
         PrefKeys.exportSelection: 'raven,json',

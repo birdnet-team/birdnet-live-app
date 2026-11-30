@@ -25,8 +25,9 @@ import io.flutter.plugin.common.EventChannel
  *
  * The stream answers with an `unavailable` error when precise location is not
  * granted or the provider is missing or turned off; the Dart side then falls
- * back to geolocator. Updates are requested at the Survey GPS interval, so the
- * receiver can sleep between fixes.
+ * back to geolocator. The Dart side asks for a fix every second whatever the
+ * Survey GPS interval is: a receiver that sleeps between fixes has to find its
+ * position again each time and delivers much worse fixes under trees.
  */
 class GpsChannel(private val context: Context, messenger: BinaryMessenger) :
     EventChannel.StreamHandler {

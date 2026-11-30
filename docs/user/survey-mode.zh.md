@@ -33,7 +33,6 @@ Survey 的设置是一个五步向导。
 - 麦克风选择
 - 推理频率
 - 置信度阈值
-- GPS 采样间隔
 - 最长时长
 - 录音
 - 选择片段时的片段前后余量
@@ -45,7 +44,6 @@ Survey 的设置是一个五步向导。
 | 麦克风 | :app-micRounded: |
 | 推理频率 | :app-speedRounded: |
 | 置信度阈值 | :app-verifiedRounded: |
-| GPS 采样间隔 | :app-myLocation: |
 | 最长时长 | :app-timerOutlined: |
 | 录音 | :app-fiberManualRecordRounded: |
 | 片段前后余量 | :app-timerOutlined: |

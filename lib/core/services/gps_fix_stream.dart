@@ -26,6 +26,8 @@ const _channel = EventChannel('com.birdnet/gps');
 ///
 /// No minimum distance is requested: the receiver runs on the interval
 /// either way, and the track filter needs the fixes of a stationary device.
+/// Survey tracking asks for one fix per second and combines them itself; see
+/// survey_gps_tracker.dart.
 Stream<GpsPoint> androidGpsFixes({required Duration interval}) {
   return _channel
       .receiveBroadcastStream({

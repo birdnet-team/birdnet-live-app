@@ -36,7 +36,6 @@ Ten krok zawiera parametry właściwe dla Survey, takie jak:
 - wybór mikrofonu
 - częstotliwość analizy
 - próg pewności
-- interwał GPS
 - maksymalny czas trwania
 - tryb nagrywania
 - kontekst klipu przy nagrywaniu samych klipów
@@ -48,7 +47,6 @@ Ten krok zawiera parametry właściwe dla Survey, takie jak:
 | Mikrofon | :app-micRounded: |
 | Częstotliwość analizy | :app-speedRounded: |
 | Próg pewności | :app-verifiedRounded: |
-| Interwał GPS | :app-myLocation: |
 | Maksymalny czas trwania | :app-timerOutlined: |
 | Nagrywanie | :app-fiberManualRecordRounded: |
 | Kontekst klipu | :app-timerOutlined: |

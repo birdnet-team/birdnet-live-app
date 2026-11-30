@@ -37,7 +37,6 @@ This step contains Survey-specific parameters such as:
 - microphone selection
 - inference rate
 - confidence threshold
-- GPS interval
 - maximum duration
 - recording mode
 - clip context for detection-only recording
@@ -49,7 +48,6 @@ This step contains Survey-specific parameters such as:
 | Microphone | :app-micRounded: |
 | Inference Rate | :app-speedRounded: |
 | Confidence threshold | :app-verifiedRounded: |
-| GPS Interval | :app-myLocation: |
 | Max Duration | :app-timerOutlined: |
 | Recording | :app-fiberManualRecordRounded: |
 | Clip Context | :app-timerOutlined: |

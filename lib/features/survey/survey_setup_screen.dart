@@ -797,7 +797,6 @@ class _ParametersStep extends ConsumerWidget {
 
     final inferenceRate = ref.watch(surveyInferenceRateProvider);
     final confidenceThreshold = ref.watch(confidenceThresholdProvider);
-    final gpsInterval = ref.watch(surveyGpsIntervalProvider);
     final maxDuration = ref.watch(surveyMaxDurationProvider);
     final recordingMode = ref.watch(surveyRecordingModeProvider);
     final clipContext = ref.watch(surveyClipContextProvider);
@@ -853,31 +852,6 @@ class _ParametersStep extends ConsumerWidget {
           label: '$confidenceThreshold %',
           onChanged: (v) =>
               ref.read(confidenceThresholdProvider.notifier).set(v.round()),
-        ),
-
-        // GPS interval
-        ListTile(
-          leading: const Icon(AppIcons.myLocation),
-          title: SettingHelpTitle(
-            title: l10n.surveyGpsInterval,
-            helpBody: l10n.setupHelpGpsInterval,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: SegmentedButton<int>(
-            segments: const [
-              ButtonSegment(value: 5, label: Text('5s')),
-              ButtonSegment(value: 10, label: Text('10s')),
-              ButtonSegment(value: 30, label: Text('30s')),
-              ButtonSegment(value: 60, label: Text('60s')),
-            ],
-            selected: {gpsInterval},
-            onSelectionChanged: (s) {
-              HapticFeedback.selectionClick();
-              ref.read(surveyGpsIntervalProvider.notifier).set(s.first);
-            },
-          ),
         ),
 
         // Max duration
@@ -2110,7 +2084,6 @@ class _ReadyStep extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final inferenceRate = ref.watch(surveyInferenceRateProvider);
-    final gpsInterval = ref.watch(surveyGpsIntervalProvider);
     final maxDuration = ref.watch(surveyMaxDurationProvider);
     final sampling = ref.watch(surveyDetectionSamplingProvider);
     final recordingMode = ref.watch(surveyRecordingModeProvider);
@@ -2140,12 +2113,6 @@ class _ReadyStep extends ConsumerWidget {
                     l10n.surveyInferenceRate,
                     '${inferenceRate.toStringAsFixed(2)} Hz',
                   ),
-                  if (useGps)
-                    _SummaryRow(
-                      AppIcons.myLocation,
-                      l10n.surveyGpsInterval,
-                      '${gpsInterval}s',
-                    ),
                   _SummaryRow(
                     AppIcons.timerRounded,
                     l10n.surveyMaxDuration,

@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The **GPS Interval** option is removed from Survey setup. Every Survey records a track point every 10 seconds; longer intervals no longer saved battery and gave worse tracks.
 - The **Adaptive location filter** is now the default species filter, so unlikely species need a higher score to be shown. It no longer filters out species the location model rates 0.9 or higher.
 - The note that a device is too slow for higher inference rates is no longer permanent: sessions measure how long inference takes, raise the rates that were lowered automatically back toward their earlier values, and remove the note once the device sustains 1.00 Hz. A rate you set yourself is never raised.
 - Settings sections are regrouped: **Appearance** (Theme, Dynamic Color, High Contrast Theme) is split from General, Audio and Recording are merged into **Audio & Recording**, Playback and Announcements into **Playback & Announcements**, and Location is now **Location & Species Filter**. The recording **Mode** and **Format** settings are now **Recording mode** and **Recording format**.
@@ -33,7 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Live Mode keeps the screen on with **Continue with screen off** enabled too. The display used to time out on its own; it now turns off only when you lock the phone.
-- Survey GPS tracks no longer zigzag: Android reads the GPS receiver directly instead of the system's blended location (no Google Play Services involved), iOS requests best accuracy, and position jumps and standstill jitter are filtered out. With approximate location only, detections are still tagged but no track is drawn.
+- Survey GPS tracks no longer zigzag: Android reads the GPS receiver directly instead of the system's blended location (no Google Play Services involved), iOS requests best accuracy, and position jumps and standstill jitter are filtered out. The receiver stays on during a Survey and each track point combines the fixes of about ten seconds, which keeps tracks usable under trees and preserves the bends of a winding path.
+- With approximate location only, a Survey still tags detections but draws no track.
 - Export metadata no longer reports a location filter that never ran: without a location or geo-model scores, `speciesFilterMode` is `off` and the selected mode is kept as `requestedSpeciesFilterMode`.
 - Export metadata now includes the location filter threshold and the **Ignore species** and sound class choices of the session, lists the export options of that share or upload instead of the saved defaults, and leaves out the clip context for sessions without detection clips.
 - A resumed Survey keeps the species filter it was started with instead of switching to the current setting, so its metadata describes the whole Survey.
