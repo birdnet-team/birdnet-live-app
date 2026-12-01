@@ -66,7 +66,7 @@
 - `pubspec.yaml` is version source of truth. For user-facing release changes, bump patch + build number together and run `dart dev/sync_version.dart`.
 - Never bump the version (`pubspec.yaml` version/build, badges, or a new CHANGELOG version header) without explicit user consent in the current turn. When changes are user-facing, fold them into the current unreleased version section instead of starting a new one unless the user asks for a bump.
 - Release notes in `release/V<version>/release_notes.txt`: short, user-facing, non-implementation detail, per-locale <= 500 chars.
-- Integration fixture note: `assets/test_fixtures` are not bundled; push to device before integration tests when needed.
+- Integration fixture note: `assets/test_fixtures` are not bundled; push to device before integration tests when needed. The labelled test set is tracked as `birdnet_live_testset_v1.zip` only (Git LFS); see `docs/developer/test-set.md` and the Test Set Evaluation rules in `AGENTS.md`.
 
 ## Repo Workflow and Git Rules
 

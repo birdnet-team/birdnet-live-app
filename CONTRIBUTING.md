@@ -60,6 +60,8 @@ flutter test --coverage
 
 The tests in `integration_test/` run on a real device or emulator, need test fixtures pushed to the device, and take a long time. They are not required for a pull request; maintainers run them when a change needs it. Add focused unit or widget tests under `test/` instead.
 
+One exception: a change to a model or its tuning files in `assets/models/` makes `flutter test` fail until the [test set evaluation](docs/developer/test-set.md) has been run on Windows and its new baseline is part of the pull request. Say so in the pull request if you cannot run it; a maintainer will.
+
 ### Before You Open a Pull Request
 
 CI runs `flutter analyze`, `flutter test`, and a debug build on every pull request. Run these locally first:

@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Species the model often reports by mistake (several owls and herons, among others) are now held back with a lower sensitivity for that species instead of a reduced score, so a clear call of one of them is shown with its full confidence.
 - The **GPS Interval** option is removed from Survey setup. Every Survey records a track point every 10 seconds; longer intervals no longer saved battery and gave worse tracks.
 - The **Adaptive location filter** is now the default species filter, so unlikely species need a higher score to be shown. It no longer filters out species the location model rates 0.9 or higher.
 - The note that a device is too slow for higher inference rates is no longer permanent: sessions measure how long inference takes, raise the rates that were lowered automatically back toward their earlier values, and remove the note once the device sustains 1.00 Hz. A rate you set yourself is never raised.

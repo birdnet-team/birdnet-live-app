@@ -24,6 +24,8 @@ tools/.cache/
 tools/data/
 tools/.venv/
 lib/l10n/*.dart
+# Working copy of the test set, unpacked from the tracked zip next to it.
+/assets/test_fixtures/birdnet_live_testset_v1/
 
 # IDE
 .idea/

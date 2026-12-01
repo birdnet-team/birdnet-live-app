@@ -61,7 +61,10 @@ class InferenceService {
 
   final ClassifierModel _model = ClassifierModel();
   List<Species> _labels = const [];
-  List<double> _scoreMultipliers = const [];
+
+  /// Per-class logit offsets from the score blacklist; empty when there is
+  /// none. Applied together with the user's sensitivity.
+  List<double> _classBiases = const [];
   ModelConfig? _config;
 
   /// Rolling buffer of recent raw per-class probability vectors for temporal
@@ -143,7 +146,8 @@ class InferenceService {
       0.25;
   double? _supportThresholdFloorOverride;
 
-  /// Raw current-window score that bypasses multi-window support. User
+  /// Current-window score (after sensitivity) that bypasses multi-window
+  /// support. User
   /// override wins; otherwise model config.
   double get veryHighImmediateThreshold =>
       _veryHighImmediateThresholdOverride ??
@@ -248,7 +252,7 @@ class InferenceService {
   /// [config] — model configuration describing tensor names, label format,
   ///   and inference defaults.
   /// [scoreBlacklistJson] — optional JSON map from English common names to
-  ///   confidence multipliers in [0, 1].
+  ///   a per-label sensitivity in [0, 1].
   Future<void> initialize({
     required String modelFilePath,
     required String labelsCsv,
@@ -261,9 +265,9 @@ class InferenceService {
     final blacklist = scoreBlacklistJson == null
         ? const <String, double>{}
         : ScoreBlacklist.parse(scoreBlacklistJson);
-    _scoreMultipliers = ScoreBlacklist.buildMultiplierVector(
+    _classBiases = ScoreBlacklist.buildBiasVector(
       labels: _labels,
-      fractions: blacklist,
+      sensitivities: blacklist,
     );
     await _model.loadModelFromFile(
       modelFilePath,
@@ -278,7 +282,7 @@ class InferenceService {
   Future<void> dispose() async {
     await _model.dispose();
     _labels = const [];
-    _scoreMultipliers = const [];
+    _classBiases = const [];
     _config = null;
     _recentScores.clear();
     _confirmedDetectionIndexes.clear();
@@ -434,8 +438,16 @@ class InferenceService {
     // operate on the adjusted curve. The rolling buffer stores raw
     // probabilities so a sensitivity change hot-applies consistently to every
     // recent window used by the next pooled result.
+    //
+    // The score blacklist is part of this step: a listed label has its own
+    // offset on top of the user's. Pooling, the support gate, the support
+    // timestamps, and the displayed peak all see the same adjusted scores.
     final currentScores = _applySpeciesIgnoreFilter(
-      PostProcessor.applySensitivityAll(rawProbs, sens),
+      PostProcessor.applySensitivityAll(
+        rawProbs,
+        sens,
+        classBiases: _classBiases,
+      ),
     );
 
     // Temporal pooling (optional).
@@ -470,7 +482,11 @@ class InferenceService {
             (ts) => _TimestampedScores(
               ts.timestamp,
               _applySpeciesIgnoreFilter(
-                PostProcessor.applySensitivityAll(ts.scores, sens),
+                PostProcessor.applySensitivityAll(
+                  ts.scores,
+                  sens,
+                  classBiases: _classBiases,
+                ),
               ),
             ),
           )
@@ -509,11 +525,8 @@ class InferenceService {
       }
     }
 
-    // Score multipliers + top-K + threshold.
-    final adjusted = ScoreBlacklist.applyMultipliers(
-      scores: finalScores,
-      multipliers: _scoreMultipliers,
-    );
+    // Support gate + top-K + threshold.
+    final adjusted = finalScores;
 
     final gated =
         (_poolingMode == 'lme' || _poolingMode == 'adaptive_lme_peak') &&
@@ -574,10 +587,7 @@ class InferenceService {
   ) {
     if (detections.isEmpty) return detections;
 
-    final peaks = PostProcessor.recentPeakScores(
-      windowScores,
-      multipliers: _scoreMultipliers,
-    );
+    final peaks = PostProcessor.recentPeakScores(windowScores);
     final adjusted = <Detection>[];
     for (final detection in detections) {
       final index = detection.species.index;

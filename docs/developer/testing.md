@@ -15,19 +15,22 @@ flutter test test/features/inference/classifier_model_test.dart
 flutter test --coverage
 ```
 
-## Test Coverage
-
-There are 426 unit tests across 24 test files, plus 3 integration tests. All tests are pure Dart (no widget tests requiring `testWidgets`).
+`flutter test` also checks the labelled test set and its baseline; see
+[Test Set Evaluation](test-set.md).
 
 ## Integration Tests
 
 Integration tests require a connected device or emulator, with the test fixtures pushed to it first:
 
 ```bash
+dart tools/testset_report.dart unpack
 adb shell rm -rf /data/local/tmp/test_fixtures
 adb push assets/test_fixtures /data/local/tmp/test_fixtures
 flutter test integration_test/model_output_test.dart -d <device_id>
 ```
+
+`unpack` is only needed for `testset_eval_test.dart`: it unpacks the test set
+zip into the folder that is pushed.
 
 Remove the old directory first; pushing onto an existing one nests the new
 files inside it. From Git Bash on Windows, prefix the `adb` commands with
@@ -37,6 +40,8 @@ files inside it. From Git Bash on Windows, prefix the `adb` commands with
 |------|---------|
 | `model_output_test.dart` | Validates ONNX model output against reference detections, checks the output size against the model config, and compares batched with single-window inference |
 | `geo_soundscape_test.dart` | Geo-model predictions and the audio model on a soundscape, end to end |
+| `sensitivity_pipeline_test.dart` | The sensitivity setting and the per-label sensitivities on the real model: exact scores without pooling, and no species lost when sensitivity goes up, for every pooling mode. Needs the unpacked test set |
+| `testset_eval_test.dart` | Both models on the labelled test set: detection quality, score calibration, geo-model coverage, blacklist evidence, compared with a committed baseline. See [Test Set Evaluation](test-set.md) |
 | `memory_stress_test.dart` | Long-running session memory profiling |
 | `inference_rate_benchmark_test.dart` | Inference rate the device sustains |
 | `native_mp3_file_analysis_test.dart` | Native MP3 decoding for File Analysis |
@@ -51,6 +56,12 @@ the pushed fixtures were made for a different model.
 The developer's phones carry real Sessions. Run these tests on an emulator, or
 on a phone only with a build signed like the installed app (see
 `AGENTS.md`, Device Testing).
+
+`testset_eval_test.dart` has its own baseline
+(`test/fixtures/testset_v1_baseline.json`), which `flutter test` checks
+against the shipped models and tuning. After a change to a model, a default
+threshold, the pooling defaults, or the score blacklist, run it and record
+the new baseline as described in [Test Set Evaluation](test-set.md).
 
 ## Test Structure
 
@@ -75,16 +86,8 @@ test/
     ...
 ```
 
-## Integration Tests
-
-ONNX model integration tests that require the actual model file:
-
-```bash
-flutter test integration_test/
-```
-
-These are slow and require the model asset to be present.
-
 ## Test Fixtures
 
-Test data is in `assets/test_fixtures/` and `build/test_cache/`. Reference detection outputs for regression testing are in `dev/reference_detections.json`.
+Test data is in `assets/test_fixtures/`: the reference windows for
+`model_output_test.dart`, a soundscape, an MP3, and the labelled test set as
+`birdnet_live_testset_v1.zip` (Git LFS). None of it is bundled into the app.
