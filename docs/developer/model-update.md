@@ -149,7 +149,14 @@ Run everything from the repository root with the Python environment active
 6. Run `flutter analyze` and `flutter test`.
 7. Run the integration tests on a device or emulator; see
    [Testing](testing.md).
-8. Update the species count in `README.md`, `docs/index*.md`, and
+8. Run the [test set evaluation](test-set.md) on Windows and compare it with
+   the baseline of the previous models
+   (`dart tools/testset_report.dart compare`). The comparison reports that the
+   setup differs, which is expected; read the numbers, put the comparison in
+   the pull request, and record the new baseline with `accept`. `flutter test`
+   fails until the baseline belongs to the new models. If a labelled species
+   was renamed or dropped, the evaluation names it.
+9. Update the species count in `README.md`, `docs/index*.md`, and
    `docs/user/faq*.md`, and add a changelog entry.
 
 ### Checks that need a person
@@ -161,19 +168,30 @@ Run everything from the repository root with the Python environment active
   Galápagos activate *Setophaga petechia*), so no label correction is applied.
   Do not carry a correction forward without testing it against the new model.
 - **Score blacklist.** `…_ScoreBlacklist.json` is a hand-curated map from
-  English common name to a score multiplier. The build re-keys it onto the new
-  labels and fails if an entry has no class left. The multipliers were tuned
-  for earlier models, so a new model starts with every entry at 1.0 (no
-  effect): the names stay as the list of species to watch, and a multiplier
-  below 1.0 goes back in only for a species that field recordings show the
-  new model still over-reports.
+  English common name to a sensitivity for that label alone. It is the same
+  shift along the sigmoid curve as the user's sensitivity setting and adds to
+  it: a value below 1.0 pushes weak and middling scores of the label down and
+  leaves a confident score nearly unchanged (0.71 turns a raw 0.6 into 0.26
+  and a raw 0.95 into 0.82). The build re-keys the file onto the new labels
+  and fails if an entry has no class left. The values are tuned per model, so
+  a new model starts with every entry at 1.0 (no effect): the names stay as
+  the list of species to watch, and a value below 1.0 goes back in only for a
+  species that field recordings show the new model still over-reports. The `blacklist` section of the
+  [test set evaluation](test-set.md) lists the species the new model reports
+  where none is labelled and what each existing entry does; use it to decide
+  which species to listen to, not as the evidence itself. Every change to the
+  file needs a new baseline, so its effect on the test set is in the diff.
 - **Geo-model score distribution.** The Explore tiers and the adaptive
   location filter are calibrated on the distribution of geo-model scores
   (`lib/features/inference/geo_abundance.dart`,
   `lib/features/inference/species_filter.dart`). Compare the old and new
   model at the calibration locations before trusting the constants. For
   November 2026 the two distributions agree: 59% and 61% exact zeros, the
-  same tier floors, and a 0.99 correlation on shared species.
+  same tier floors, and a 0.99 correlation on shared species. The
+  [test set evaluation](test-set.md) adds a check against recordings: its
+  `geo` section has the geo-model score and tier of every species that was
+  actually recorded at the soundscape locations, and its `summary` shows how
+  many true and false detections each location filter removes.
 - **A file name or version change.** The extracted model copy on the device is
   named `<file name>_v<version>`. Two different models must never share that
   name. The one exception so far: the audio model was re-exported before the

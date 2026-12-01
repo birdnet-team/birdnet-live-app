@@ -32,8 +32,13 @@ version heading and group them into Added / Changed / Fixed.
 3. Confirm the Git LFS model files are present with `git lfs pull` on fresh
   checkouts or release machines.
 4. `flutter analyze` — must report **No issues found!**.
-5. `flutter test` — full suite must pass.
-6. Sanity-check the app on a physical Android device with `flutter run
+5. `flutter test` — full suite must pass. It includes the check that the
+   test set baseline belongs to the shipped models and tuning.
+6. If the release changes a model, the score blacklist, a default threshold,
+   temporal pooling, a location filter, or audio decoding, run the
+   [test set evaluation](test-set.md) on Windows. It must pass against the
+   committed baseline, or the new baseline must be part of the release.
+7. Sanity-check the app on a physical Android device with `flutter run
    --release` (the release build behaves differently from debug for ONNX
    Runtime memory mapping and ProGuard). Launch it cold at least once: R8
    breakage surfaces at process start, before any Flutter code runs, and a

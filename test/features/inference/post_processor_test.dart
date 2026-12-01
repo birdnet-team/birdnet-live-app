@@ -248,25 +248,35 @@ void main() {
   // ─────────────────────────────────────────────────────────────────────────
 
   group('PostProcessor.recentPeakScores', () {
-    test(
-      'returns per-class recent peaks after sensitivity and multipliers',
-      () {
-        final windows = [
-          [0.20, 0.40, 0.95],
-          [0.80, 0.30, 0.10],
-          [0.50, 0.90, 0.20],
-        ];
+    test('returns per-class recent peaks', () {
+      final windows = [
+        [0.20, 0.40, 0.95],
+        [0.80, 0.30, 0.10],
+        [0.50, 0.90, 0.20],
+      ];
 
-        final peaks = PostProcessor.recentPeakScores(
-          windows,
-          multipliers: [1.0, 0.5, 0.1],
-        );
+      final peaks = PostProcessor.recentPeakScores(windows);
 
-        expect(peaks[0], closeTo(0.80, 1e-10));
-        expect(peaks[1], closeTo(0.45, 1e-10));
-        expect(peaks[2], closeTo(0.095, 1e-10));
-      },
-    );
+      expect(peaks[0], closeTo(0.80, 1e-10));
+      expect(peaks[1], closeTo(0.90, 1e-10));
+      expect(peaks[2], closeTo(0.95, 1e-10));
+    });
+
+    test('applies sensitivity to the peaks', () {
+      final peaks = PostProcessor.recentPeakScores([
+        [0.20, 0.40],
+        [0.80, 0.30],
+      ], sensitivity: 0.8);
+
+      expect(
+        peaks[0],
+        closeTo(PostProcessor.applySensitivity(0.80, 0.8), 1e-10),
+      );
+      expect(
+        peaks[1],
+        closeTo(PostProcessor.applySensitivity(0.40, 0.8), 1e-10),
+      );
+    });
   });
 
   group('PostProcessor.logMeanExp', () {

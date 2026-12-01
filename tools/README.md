@@ -25,6 +25,16 @@ species assets without relying on ignored `dev/` files.
 
 Full documentation: `docs/developer/species-bundle.md`.
 
+## Test Set Evaluation
+
+`testset_report.dart` unpacks the labelled test set and shows, compares, and
+accepts evaluation reports. See `docs/developer/test-set.md`.
+
+```bash
+dart tools/testset_report.dart unpack
+dart tools/testset_report.dart compare build/testset/report.json
+```
+
 ## User Guide Icons
 
 Guide content uses `:app-<AppIcons member>:` tokens, for example

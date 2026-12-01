@@ -49,7 +49,7 @@ class InferenceIsolate {
   /// [modelFilePath] — absolute path to the `.onnx` model file on disk.
   /// [labelsCsv] — full content of the labels file.
   /// [config] — model configuration (tensor names, label format, defaults).
-  /// [scoreBlacklistJson] — optional JSON score multiplier map.
+  /// [scoreBlacklistJson] — optional JSON map of per-label sensitivities.
   Future<void> start({
     required String modelFilePath,
     required String labelsCsv,

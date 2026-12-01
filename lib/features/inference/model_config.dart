@@ -13,7 +13,7 @@
 // | `onnx`     | File name, input/output tensor names                    |
 // | `labels`   | File name, delimiter, column mapping for the labels CSV |
 // | `inference`| Window sizes, post-processing defaults                  |
-// | `scoreBlacklistFile` | Optional common-name score multiplier JSON     |
+// | `scoreBlacklistFile` | Optional common-name sensitivity JSON          |
 //
 // ### Usage
 //
@@ -68,10 +68,10 @@ class ModelConfig {
   /// Inference pipeline defaults.
   final InferenceDefaults inference;
 
-  /// Optional JSON file with per-label score multipliers.
+  /// Optional JSON file with per-label sensitivities.
   ///
   /// The file lives next to the model assets and maps English common names
-  /// from the model labels to fractions in [0, 1], for example:
+  /// from the model labels to sensitivities in [0, 1], for example:
   /// `{ "Red Fox": 0.5 }`.
   final String? scoreBlacklistFile;
 

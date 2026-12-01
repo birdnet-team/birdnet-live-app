@@ -1,1 +1,2 @@
 assets/models/*.onnx filter=lfs diff=lfs merge=lfs -text
+assets/test_fixtures/birdnet_live_testset_v1.zip filter=lfs diff=lfs merge=lfs -text

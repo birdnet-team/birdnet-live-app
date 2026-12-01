@@ -582,6 +582,7 @@ nav:
   - Architecture: developer/architecture.md
   - Building: developer/building.md
   - Testing: developer/testing.md
+  - Test Set Evaluation: developer/test-set.md
   - Code Style: developer/code-style.md
   - Species Bundle: developer/species-bundle.md
   - Session Review: developer/session-review.md
