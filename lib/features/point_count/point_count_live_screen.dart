@@ -271,6 +271,25 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
     await captureNotifier.start(source: audioSource);
     if (await _abortPendingStart(captureNotifier)) return;
 
+    // Without microphone access the count would run on silence. No session
+    // exists yet, so leave the screen and say why.
+    if (captureService.isPermissionDenied) {
+      await captureNotifier.stop();
+      await WakelockService.disable();
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      final message = AppLocalizations.of(context)!.errorMicrophoneRequired;
+      Navigator.of(context).pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 8),
+          showCloseIcon: true,
+        ),
+      );
+      return;
+    }
+
     // Read inference settings (use wizard overrides when provided).
     final int windowDuration =
         widget.windowDurationOverride ?? ref.read(windowDurationProvider);
