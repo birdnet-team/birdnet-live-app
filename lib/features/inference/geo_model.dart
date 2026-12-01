@@ -13,14 +13,18 @@
 // Output: float32 [1, N]  — per-species probability vector
 // ```
 //
-// The geo-model has its own labels file which overlaps significantly — but
-// not 100% — with the audio classifier's labels.  Species are matched
-// between models by scientific name.
+// The geo-model has its own labels file.  The model build prunes it to the
+// audio classifier's species, in the same order; the app matches species
+// between the two models by scientific name.
+//
+// A score follows how often a species is encountered at the place and week
+// (geo-model V4): about 0.03 for a species on 0.1% of eBird checklists, 0.1
+// for 0.3%, 0.83 for 10%.  It is a ranking, not a probability of presence.
 //
 // ### Labels format (tab-delimited, no header)
 //
 // ```
-// 1044390	Orientopsaltria phaeophila	Orientopsaltria phaeophila
+// BN00001	Abeillia abeillei	Emerald-chinned Hummingbird
 // ```
 //
 // Each line: `id<TAB>scientific_name<TAB>common_name`

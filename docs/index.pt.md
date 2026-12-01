@@ -5,8 +5,8 @@
 O BirdNET Live é um aplicativo Flutter desenvolvido para pesquisadores de campo, profissionais de conservação e observadores de aves que precisam de evidências acústicas confiáveis em campo. Ele executa o classificador de áudio BirdNET+ e o geomodelo diretamente no seu dispositivo, de modo que a identificação de espécies funciona totalmente offline depois de instalado.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/latest-v1.3.1-orange.svg" alt="Latest release: v1.3.1">
-  <img src="https://img.shields.io/badge/species-10%2C048-brightgreen.svg" alt="Species: 10,048">
+  <img src="https://img.shields.io/badge/latest-v1.4.0-orange.svg" alt="Latest release: v1.4.0">
+  <img src="https://img.shields.io/badge/species-10%2C223-brightgreen.svg" alt="Species: 10,223">
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Windows-green.svg" alt="Platforms">
 </p>
 
@@ -20,7 +20,7 @@ O BirdNET Live é um aplicativo Flutter desenvolvido para pesquisadores de campo
 - **Explorar** - Veja as espécies esperadas na sua localização usando o geomodelo do BirdNET
 - **Sessões** - Revise, edite e exporte sessões anteriores com reprodução de áudio
 - **Exportação** - Formatos Raven Pro, CSV, JSON, GPX e pacote ZIP com metadados de procedência
-- **Inferência no dispositivo** - Cobertura do modelo BirdNET+ para 10 048 espécies, sem necessidade de Internet
+- **Inferência no dispositivo** - Cobertura do modelo BirdNET+ para 10 223 espécies, sem necessidade de Internet
 - **Gravação em FLAC** - Captura de áudio comprimido com arquivos menores para Surveys longos
 - **Acessibilidade** - Rótulos para leitores de tela, dicas de ferramenta e anúncios falados opcionais das detecções
 - **Layouts responsivos** - Interfaces adaptáveis para celular, tablet, retrato e paisagem

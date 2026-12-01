@@ -16,6 +16,10 @@
 /dev/models/november2026/*
 !/dev/models/november2026/*.py
 !/dev/models/november2026/RELEASE_README.md
+!/dev/models/december2026/
+/dev/models/december2026/*
+!/dev/models/december2026/*.py
+!/dev/models/december2026/RELEASE_README.md
 !/dev/run_onnx_reference.py
 assets/species_images/*
 !assets/species_images/dummy.webp

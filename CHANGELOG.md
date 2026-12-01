@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [1.4.0] - 2026-12-01
 
 ### Added
 
@@ -24,8 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The **Adaptive location filter** is now the default species filter, so unlikely species need a higher score to be shown. It no longer filters out species the location model rates 0.9 or higher.
 - The note that a device is too slow for higher inference rates is no longer permanent: sessions measure how long inference takes, raise the rates that were lowered automatically back toward their earlier values, and remove the note once the device sustains 1.00 Hz. A rate you set yourself is never raised.
 - Settings sections are regrouped: **Appearance** (Theme, Dynamic Color, High Contrast Theme) is split from General, Audio and Recording are merged into **Audio & Recording**, Playback and Announcements into **Playback & Announcements**, and Location is now **Location & Species Filter**. The recording **Mode** and **Format** settings are now **Recording mode** and **Recording format**.
-- New models: the BirdNET+ V3.0 audio model replaces V3.0-preview3.1, with the V3.0.5 geo-model and BirdNET+ Taxonomy v0.5. The app now identifies 10,048 species (8,984 birds, 422 amphibians, 329 insects, 313 mammals): about 500 are new, and 238 species of the previous model are no longer detected because the new models do not cover them.
-- A species is now included only if the geo-model predicts it at 3% or more somewhere in the world, so every species the app can detect can also pass the location filter.
+- New models: the BirdNET+ V3.0 audio model replaces V3.0-preview3.1, with the V4.0 geo-model and BirdNET+ Taxonomy v0.5. The app now identifies 10,223 species (9,106 birds, 410 amphibians, 407 insects, 300 mammals): about 600 are new, and 161 species of the previous model are no longer detected because the new audio model does not cover them.
+- The new geo-model's score follows how often a species is encountered at a place and time of year instead of whether it was ever recorded there, so Explore lists and the location filters favor regular species over one-time visitors; lists are shorter in well-surveyed regions and longer in thinly surveyed ones.
+- A species is now included only if the geo-model predicts it at 3% or more somewhere in the world, so every species the app can detect can also pass the location filter. A species new to the app also needs more than 30 minutes of training recordings.
 - Species names follow the current taxonomy. Saved Sessions are not changed: a detection stored under an older scientific name shows the current name, picture, translation, and links, and species the new model no longer detects keep theirs.
 - The audio model is rebuilt for speed: the spectrogram step now runs multithreaded, and only the convolutions use half precision. Batch Analysis inference is about three times faster on a desktop CPU and reaches about 80 times real time on a Pixel 10 Pro.
 - Species descriptions now cover about 99% of species in ten of the twelve description languages; some languages previously covered as little as 17%.

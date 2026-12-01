@@ -5,8 +5,8 @@
 BirdNET Live is een Flutter-app voor veldonderzoekers, natuurbeschermers en vogelaars die betrouwbaar akoestisch bewijs in het veld nodig hebben. De app draait de BirdNET+ audioclassifier en het geomodel rechtstreeks op je apparaat, zodat soortherkenning na installatie volledig offline werkt.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/latest-v1.3.1-orange.svg" alt="Latest release: v1.3.1">
-  <img src="https://img.shields.io/badge/species-10%2C048-brightgreen.svg" alt="Species: 10,048">
+  <img src="https://img.shields.io/badge/latest-v1.4.0-orange.svg" alt="Latest release: v1.4.0">
+  <img src="https://img.shields.io/badge/species-10%2C223-brightgreen.svg" alt="Species: 10,223">
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Windows-green.svg" alt="Platforms">
 </p>
 
@@ -20,7 +20,7 @@ BirdNET Live is een Flutter-app voor veldonderzoekers, natuurbeschermers en voge
 - **Ontdekken** - Blader door de soorten die op jouw locatie te verwachten zijn met het BirdNET-geomodel
 - **Session-bibliotheek** - Bekijk, beluister, bewerk en exporteer eerdere Sessions
 - **Export** - Raven Pro, CSV, JSON, GPX en ZIP-bundels met herkomstmetadata
-- **Inferentie op het apparaat** - Het BirdNET+-model dekt 10.048 soorten, zonder internet
+- **Inferentie op het apparaat** - Het BirdNET+-model dekt 10.223 soorten, zonder internet
 - **FLAC-opname** - Gecomprimeerde audio met kleinere bestanden voor lange tellingen
 - **Toegankelijkheid** - Labels voor schermlezers, tooltips en optionele gesproken aankondigingen van detecties
 - **Responsieve indelingen** - Interfaces die zich aanpassen aan telefoon, tablet, staand en liggend

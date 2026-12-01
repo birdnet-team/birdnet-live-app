@@ -2,8 +2,8 @@
   "audioModel": {
     "name": "BirdNET+ V3.0 Global 10K FP16 BNL",
     "version": "3.0",
-    "description": "Global classifier pruned to 10,048 species the geo model can predict (birds, amphibians, mammals, and insects) plus 16 non-animal sound classes.",
-    "speciesCount": 10048,
+    "description": "Global classifier pruned to 10,223 species the geo model can predict (birds, amphibians, mammals, and insects) plus 16 non-animal sound classes.",
+    "speciesCount": 10223,
     "audio": {
       "sampleRate": 32000,
       "channels": 1
@@ -51,17 +51,17 @@
       }
     },
     "soundClassCount": 16,
-    "classCount": 10064
+    "classCount": 10239
   },
   "geoModel": {
-    "name": "BirdNET+ Geomodel V3.0.5 Global 10K FP16 BNL",
-    "version": "3.0.5",
-    "description": "Location-based species prediction model pruned to the 10,048 species shared with the audio model.",
-    "modelFile": "BirdNET+_Geomodel_V3.0.5_Global_10K_FP16_BNL.onnx",
-    "labelsFile": "BirdNET+_Geomodel_V3.0.5_Global_10K_FP16_BNL_Labels.txt",
+    "name": "BirdNET+ Geomodel V4.0 Global 10K INT8 BNL",
+    "version": "4.0",
+    "description": "Location-based species prediction model pruned to the 10,223 species shared with the audio model.",
+    "modelFile": "BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx",
+    "labelsFile": "BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL_Labels.txt",
     "inputName": "input",
     "outputName": "probabilities",
-    "speciesCount": 10048,
+    "speciesCount": 10223,
     "defaultThreshold": 0.03
   },
   "taxonomy": {
