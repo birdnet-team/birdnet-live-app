@@ -2121,14 +2121,24 @@ class _ReadyStep extends ConsumerWidget {
                   _SummaryRow(
                     AppIcons.fiberManualRecordRounded,
                     l10n.surveyRecordingMode,
-                    recordingMode,
+                    switch (recordingMode) {
+                      'full' => l10n.surveyRecordingFull,
+                      'detections' => l10n.surveyRecordingDetections,
+                      'off' => l10n.surveyRecordingOff,
+                      _ => recordingMode,
+                    },
                   ),
                   // Sampling only applies to per-detection clips.
                   if (recordingMode == 'detections')
                     _SummaryRow(
                       AppIcons.filterAltRounded,
                       l10n.surveyDetectionSampling,
-                      sampling,
+                      switch (sampling) {
+                        'all' => l10n.surveySamplingAll,
+                        'topN' => l10n.surveySamplingTopN,
+                        'smart' => l10n.surveySamplingSmart,
+                        _ => sampling,
+                      },
                     ),
                 ],
               ),
