@@ -679,7 +679,7 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
       if (await _cleanUpAbandonedStart(controller, captureNotifier)) return;
       if (captureService.state != CaptureState.capturing) {
         _showStartError(
-          captureService.lastError == 'Microphone permission not granted'
+          captureService.isPermissionDenied
               ? l10n.errorMicrophoneRequired
               : captureService.lastError ?? l10n.statusError,
         );

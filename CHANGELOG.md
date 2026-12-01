@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Live Mode and Point Count now say that microphone access is required when it has been denied, instead of starting a session that records nothing.
+- The **Ready** page of Survey setup shows the recording mode and detection sampling by their translated names instead of the internal values (`detections`, `smart`).
 - Live Mode keeps the screen on with **Continue with screen off** enabled too. The display used to time out on its own; it now turns off only when you lock the phone.
 - Survey GPS tracks no longer zigzag: Android reads the GPS receiver directly instead of the system's blended location (no Google Play Services involved), iOS requests best accuracy, and position jumps and standstill jitter are filtered out. The receiver stays on during a Survey and each track point combines the fixes of about ten seconds, which keeps tracks usable under trees and preserves the bends of a winding path.
 - With approximate location only, a Survey still tags detections but draws no track.

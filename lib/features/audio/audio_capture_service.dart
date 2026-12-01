@@ -115,6 +115,15 @@ class AudioCaptureService with WidgetsBindingObserver {
   String? _lastError;
   String? get lastError => _lastError;
 
+  static const String _permissionDeniedError =
+      'Microphone permission not granted';
+
+  /// Whether the last start failed because the user has not granted
+  /// microphone access. Retrying cannot fix that, so the modes tell the user
+  /// instead of running a session on silence.
+  bool get isPermissionDenied =>
+      _state == CaptureState.error && _lastError == _permissionDeniedError;
+
   /// The ring buffer receiving all captured samples.
   RingBuffer get ringBuffer => _ringBuffer;
 
@@ -671,7 +680,7 @@ class AudioCaptureService with WidgetsBindingObserver {
       final hasPermission = await _rec.hasPermission();
       if (!hasPermission) {
         _state = CaptureState.error;
-        _lastError = 'Microphone permission not granted';
+        _lastError = _permissionDeniedError;
         return;
       }
 
