@@ -405,6 +405,28 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
       await captureNotifier.start(source: audioSource);
       if (await _abandonPendingStart(captureNotifier)) return;
 
+      // Without microphone access the session would run on silence while
+      // the watchdog retries a start that cannot succeed.
+      if (captureService.isPermissionDenied) {
+        await captureNotifier.stop();
+        await WakelockService.disable();
+        _isStarting = false;
+        if (!mounted) return;
+        setState(() {});
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.errorMicrophoneRequired,
+              ),
+              duration: const Duration(seconds: 8),
+              showCloseIcon: true,
+            ),
+          );
+        return;
+      }
+
       // Read settings.
       final windowDuration = ref.read(windowDurationProvider);
       final inferenceRate = ref.read(inferenceRateProvider);
