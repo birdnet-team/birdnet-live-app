@@ -73,7 +73,7 @@ jobs:
 
       - name: Verify bundled ONNX Runtime signature
         shell: pwsh
-        run: .\dev\verify_onnxruntime_signature.ps1
+        run: .\tools\verify_onnxruntime_signature.ps1
 
   dependency_audit:
     name: Audit Dependencies

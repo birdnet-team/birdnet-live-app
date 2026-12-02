@@ -43,7 +43,7 @@ implementation.
 | Flutter SDK | `flutter-version` in the workflows | — |
 | GitHub Actions | full commit SHA, with the version as a comment | a tag can be moved to other code; a commit SHA cannot |
 | Gradle | `distributionSha256Sum` in `android/gradle/wrapper/gradle-wrapper.properties` | the wrapper refuses a distribution with another hash |
-| ONNX Runtime for Windows | version and SHA-256 of the NuGet package in `windows/CMakeLists.txt` | CMake stops on a mismatch; `dev/verify_onnxruntime_signature.ps1` then requires Microsoft's signature on the bundled DLL |
+| ONNX Runtime for Windows | version and SHA-256 of the NuGet package in `windows/CMakeLists.txt` | CMake stops on a mismatch; `tools/verify_onnxruntime_signature.ps1` then requires Microsoft's signature on the bundled DLL |
 | Python packages for the release and docs builds | exact versions in `tools/requirements-*.txt` | — |
 | iOS Swift packages | `Package.resolved` (tracked) | Xcode |
 
