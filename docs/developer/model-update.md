@@ -9,6 +9,12 @@ The resulting files carry the tag `BNL` (BirdNET
 Live build) and are also published as a
 [standalone release](#standalone-release).
 
+The December 2026 update replaced the geo-model (V4.0, the INT8 ONNX file)
+and selected the species again from the same audio export, because the new
+geo-model knows more of them; its scripts are in `dev/models/december2026/`
+and read the audio model from the November folder. See
+[The V4.0 geo-model](#the-v40-geo-model) for what is specific to it.
+
 ## What an update must not break
 
 Sessions store the scientific and English common name each species had when
@@ -66,17 +72,18 @@ export time, so Sessions of any age get the ID of the current taxonomy.
 
 ## Species selection
 
-`build_november2026.py` decides which classes ship:
+The build script (`build_december2026.py`) decides which classes ship:
 
 1. Audio classes and geo-model classes both join the taxonomy by
    `birdnet_id`. (Geo-model labels up to V3.0.4 had no BirdNET ID and were
    resolved by scientific name and alias. That gave the Eastern Barn Owl,
-   *Tyto javanica*, the range of the Sulawesi Masked Owl; the V3.0.5
-   geo-model has no class for it, so it is not in the app.)
-2. A species is kept when the geo-model predicts it at 0.03 or more in at
-   least one cell of a global scan (every integer latitude and longitude, all
-   48 weeks; `scan_geomodel_global.py`). A species the geo-model can never
-   place anywhere would be filtered out for every user anyway.
+   *Tyto javanica*, the range of the Sulawesi Masked Owl. The V3.0.5
+   geo-model had no class for it; V4.0 has one, and it is back in the app.)
+2. A species is kept when the geo-model predicts it at 0.03 or more
+   somewhere in a global scan (every integer latitude and longitude, all 48
+   weeks, refined between the grid points for species with small ranges;
+   `scan_geomodel_global.py`). A species the geo-model can never place
+   anywhere would be filtered out for every user anyway.
 3. Non-animal sound classes (taxonomy `record_type` = `sound_class`) have no
    range. They stay in the audio model only, the location filters leave them
    alone, and the app reports them only when the user turns on
@@ -84,10 +91,25 @@ export time, so Sessions of any age get the ID of the current taxonomy.
 4. *Homo sapiens* ("Human") is kept like any other species the geo-model
    knows. Its purpose is to flag recordings that contain human voices. The
    app currently treats it as an ordinary mammal; the geo-model gives it a
-   flat score of about 0.56 everywhere, so it is on every location's list.
+   score of 0.30 to 0.58 everywhere, so it is on every location's list.
 5. Every kept species must be in one of the four classes the app has an
-   ignore toggle for (Aves, Mammalia, Amphibia, Insecta). The build stops
-   otherwise, because the app treats any other class as a sound class.
+   ignore toggle for (Aves, Mammalia, Amphibia, Insecta), because the app
+   treats any other class as a sound class. The build leaves out and lists
+   the species of other classes that both models know (in December 2026: 35
+   fish, 14 reptiles, and a spider). They can ship once the app has a toggle
+   for them.
+6. A species no tagged release has shipped is kept only if the audio model
+   was trained on more than 30 minutes of it (`MIN_TRAINING_SECONDS`; the
+   seconds per species come from a spreadsheet of the model team that the
+   build matches to the classes by name, eBird code, and iNaturalist ID).
+   The reason is size: every species adds a picture and descriptions, about
+   16 KB, to the App Bundle's base module, which Google Play limits to
+   200 MB, and without the threshold the base module is 217 MB. Species a
+   release has shipped are kept whatever their training data. They stay in
+   the bundle as legacy rows anyway, so dropping them would save nothing and
+   take a species away from users. Once the species images are delivered
+   outside the base module, lower the threshold to what model quality asks
+   for.
 
 The audio labels use the taxonomy's canonical names. Sound classes are the
 exception: they carry the model's own label (`Aircraft` where the taxonomy
@@ -101,7 +123,57 @@ previous release, 9,551 are kept (64 of them under a new scientific name) and
 238 are not: 160 have no class in the new audio model, 77 fail the geo-model
 rule (19 of them have no geo-model class), and one is not in the taxonomy.
 308 species are carried as legacy rows: 307 from `tools/legacy_species.csv`
-and the one the taxonomy dropped from `tools/retired_species.json`.
+and the one the taxonomy dropped from `tools/retired_species.json`. This
+build was not released.
+
+December 2026 result, with the V4.0 geo-model: 10,223 species (9,106 birds,
+410 amphibians, 407 insects, 300 mammals including Human) plus 16 sound
+classes. Of the 11,709 animal classes of the audio export, 1,486 are left
+out: 1,269 for the training data threshold, 113 never reach 0.03 (94 of them
+insects), 54 have no geo-model class, and 50 are in a class without a toggle.
+Without the threshold the set would be 11,492 species. Of the 9,789 species
+in the previous release, 9,628 are kept (65 of them under a new scientific
+name) and 161 are
+not: 160 have no class in the new audio model and one is not in the
+taxonomy; none fails the geo-model rule any more. 595 species are new.
+2,663 species of tagged releases are kept although they have 30 minutes of
+training audio or less. 167
+species are carried as legacy rows: 166 from `tools/legacy_species.csv` and
+the one from `tools/retired_species.json`. Compared with the unreleased
+November build, 524 species are added and 349 are dropped.
+
+## The V4.0 geo-model
+
+The V4.0 geo-model scores how often a species is encountered at a place and
+week, not whether it was ever recorded there: 0.03 is a bird reported on
+about 0.1% of eBird checklists, 0.1 one on 0.3%. Land birds top out near
+0.98; a few marine mammals reach 0.995.
+Three things follow for the build.
+
+**The scan needs more than integer coordinates.** The model resolves ranges
+much smaller than one degree: the Palila scores 0.97 on Mauna Kea and 0.0003
+at the nearest integer coordinates. `scan_geomodel_global.py` therefore
+continues for every species that stays below 0.03 on the 1-degree grid: every
+quarter degree worldwide on every fourth week, then every 0.05 degrees around
+the species' best point. Of the 11,492 species the geo-model can place, 123
+were found only by these two stages (38 of those the app ships).
+
+**The pruning covers more than the head.** The build removes the rows of
+every stored tensor with one row per class: the head's weight, bias, and
+quantization scale and zero point, and the score curve's offset, floor, and
+cap. It finds them by shape and stops if the class count appears anywhere
+else in the graph.
+
+**The INT8 file needs a session option.** It stores its weights as int8
+behind `DequantizeLinear` nodes and computes in float32; activations are not
+quantized. ONNX Runtime folds those nodes only when the session sets
+`session.disable_quant_qdq`, which the app does for every session
+(`ort_session_options.dart`). Without it each prediction dequantizes all
+weights again and takes 1.4 to 5 times as long on a desktop CPU, depending
+on the thread settings. On the app's species the INT8 file
+is within 0.09 of the FP32 file of the same release (0.0001 on average), and
+about 1% of the scores near the default threshold fall on the other side of
+it.
 
 ## What the export must bring
 
@@ -132,10 +204,13 @@ Run everything from the repository root with the Python environment active
 1. Put the new model files and label files into a new folder under
    `dev/models/`, download the matching taxonomy CSV into it and the taxonomy
    JSON into `tools/data/` (`python tools/download_taxonomy_json.py`), and
-   copy the two scripts from the previous folder. Update the file names and
-   versions at the top of the build script. The model inputs are not tracked
-   in git; the scripts are.
-2. Scan the geo-model: `python dev/models/<folder>/scan_geomodel_global.py`.
+   copy the two scripts and `RELEASE_README.md` from the previous folder.
+   The training data spreadsheet goes into the same folder.
+   Update the file names and versions at the top of the build script. The
+   model inputs are not tracked in git; the scripts are, through an entry in
+   `.gitignore` for the new folder.
+2. Scan the geo-model: `python dev/models/<folder>/scan_geomodel_global.py`
+   (about an hour for V4.0).
 3. Build: `python dev/models/<folder>/build_<name>.py`. This writes the
    models, label files, score blacklist, and `model_config.json` into
    `assets/models/`, removes the files they replace, and writes
@@ -187,7 +262,15 @@ Run everything from the repository root with the Python environment active
   `lib/features/inference/species_filter.dart`). Compare the old and new
   model at the calibration locations before trusting the constants. For
   November 2026 the two distributions agree: 59% and 61% exact zeros, the
-  same tier floors, and a 0.99 correlation on shared species. The
+  same tier floors, and a 0.99 correlation on shared species. The V4.0
+  geo-model (December 2026) has a different score, but its scores still have
+  the same shape (70% exact zeros, a tenth to a fifth of a local list above 0.9, an
+  abundant-tier floor of 0.81 to 0.96), so the constants were kept: the
+  confidence the adaptive filter asks for at each tier floor moved by at
+  most 0.04. What changed is who is on the list. At 0.03 the lists are 10 to
+  30% shorter in well-surveyed regions and longer in thinly surveyed ones,
+  the correlation with V3.0.5 on listed species is 0.77, and scores of land
+  birds top out near 0.98. The
   [test set evaluation](test-set.md) adds a check against recordings: its
   `geo` section has the geo-model score and tier of every species that was
   actually recorded at the soundscape locations, and its `summary` shows how
@@ -197,7 +280,12 @@ Run everything from the repository root with the Python environment active
   name. The one exception so far: the audio model was re-exported before the
   first build named `BirdNET+_V3.0_Global_10K_FP16_BNL.onnx` was released, and
   kept that name and version. Android replaces an extracted copy whose size
-  differs from the bundled file, so development installs picked it up.
+  differs from the bundled file, so development installs picked it up. The
+  December 2026 build, a different class set from the same weights, takes
+  that name and version again, because the November build was not released
+  either. The build enforces the conditions: it stops when a tagged release
+  has used the name for a different file, or when the unreleased file of
+  that name has the same size.
 
 ## Standalone release
 
@@ -207,7 +295,7 @@ The build also packages the models for use outside the app, in
 | File | Content |
 | ---- | ------- |
 | `BirdNET+_V3.0_Global_10K_FP16_BNL.onnx` | The audio model, byte for byte the app's asset |
-| `BirdNET+_Geomodel_V3.0.5_Global_10K_FP16_BNL.onnx` | The geo-model, byte for byte the app's asset |
+| `BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx` | The geo-model, byte for byte the app's asset |
 | `BirdNET+_V3.0_Global_10K_Labels.csv` | One labels file for both models |
 | `README.md` | Model card, written from `RELEASE_README.md` next to the build script |
 | `MODEL_LICENSE.md` | Apache License 2.0 for the models and the labels |
@@ -215,8 +303,9 @@ The build also packages the models for use outside the app, in
 | `SHA256SUMS` | Checksums |
 
 A zip of the folder is written next to it. The layout and file naming follow
-[birdnet-V3.0-dev](https://github.com/birdnet-team/birdnet-V3.0-dev): every
-file starts with `BirdNET+_V3.0_Global_10K_` and all share one labels file.
+[birdnet-V3.0-dev](https://github.com/birdnet-team/birdnet-V3.0-dev): the
+audio model and the labels file start with `BirdNET+_V3.0_Global_10K_`, and
+both models share the one labels file.
 
 The labels file has the layout of the model team's labels file (one row per
 audio class in output order, `ix`, `birdnet_id`, names, `taxon_group`,
@@ -235,8 +324,11 @@ integration tests of the app are also the tests of the release. Publishing
 - The pruned audio model against the source on random input for 3, 5, and 10
   second windows (scores and embeddings within 1e-5).
 - The pruned geo-model against the source at 512 random locations and weeks,
-  batched and one at a time (within 1e-5).
-- That ONNX Runtime folds every constant cast of both models.
+  batched and one at a time (within 1e-5), and against the FP32 file of the
+  same release (within the 0.25 its export allows).
+- That ONNX Runtime folds every constant cast of the audio model and, with
+  the session options the app uses, every `DequantizeLinear` of the
+  geo-model.
 - That the geo-model scan was made with the labels file the build reads.
 - That no label field contains the label delimiter, and that every score
   blacklist entry still names a class.

@@ -5,8 +5,8 @@
 BirdNET Live je aplikace ve Flutteru určená terénním výzkumníkům, ochráncům přírody a pozorovatelům ptáků, kteří v terénu potřebují spolehlivé akustické důkazy. Zvukový klasifikátor BirdNET+ i geomodel běží přímo ve vašem zařízení, takže identifikace druhů funguje po instalaci zcela offline.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/latest-v1.3.1-orange.svg" alt="Latest release: v1.3.1">
-  <img src="https://img.shields.io/badge/species-10%2C048-brightgreen.svg" alt="Species: 10,048">
+  <img src="https://img.shields.io/badge/latest-v1.4.0-orange.svg" alt="Latest release: v1.4.0">
+  <img src="https://img.shields.io/badge/species-10%2C223-brightgreen.svg" alt="Species: 10,223">
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Windows-green.svg" alt="Platforms">
 </p>
 
@@ -20,7 +20,7 @@ BirdNET Live je aplikace ve Flutteru určená terénním výzkumníkům, ochrán
 - **Prozkoumat** – procházení druhů očekávaných ve vaší lokalitě podle geomodelu BirdNET
 - **Knihovna Sessions** – přehled, úprava a export minulých Sessions s přehráváním zvuku
 - **Export** – formáty Raven Pro, CSV, JSON, GPX a ZIP balíček s metadaty o původu
-- **Inference v zařízení** – model BirdNET+ pokrývá 10 048 druhů, bez nutnosti internetu
+- **Inference v zařízení** – model BirdNET+ pokrývá 10 223 druhů, bez nutnosti internetu
 - **Nahrávání ve FLAC** – komprimovaný záznam s menšími soubory pro dlouhé Survey
 - **Přístupnost** – popisky pro čtečky obrazovky, nápovědy a volitelná mluvená oznámení detekcí
 - **Responzivní rozvržení** – adaptivní rozhraní pro telefon, tablet, na výšku i na šířku

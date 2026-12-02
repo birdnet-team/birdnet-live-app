@@ -14,6 +14,11 @@ Every ONNX session the app opens also carries the session config entry
 `lib/features/inference/ort_session_options.dart`. Both models (audio
 classifier and geo-model) go through that helper. Keep it that way.
 
+The same helper sets `session.disable_quant_qdq = "1"`. It is unrelated to the
+pin: it makes ONNX Runtime fold the geo-model's int8-stored weights once at
+session creation instead of dequantizing them on every prediction (see
+[Updating the Models](model-update.md#the-v40-geo-model)).
+
 ## Why the pin exists
 
 v1.0.2 shipped a crash: the app died instantly when the user started a

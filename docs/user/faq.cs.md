@@ -8,7 +8,7 @@
 Odpověď: Ne. Veškerá inference běží v zařízení pomocí modelu ONNX. Jediné síťové funkce jsou volitelné a ve výchozím nastavení vypnuté: mapové dlaždice a vyhledávání názvů míst z OpenStreetMap, snímky počasí z Open-Meteo a načítání obrázků a popisů druhů z API taxonomie. Viz [Nastavení → Soukromí](settings.md#soukromí).
 
 **Otázka: Kolik druhů dokáže identifikovat?**
-Odpověď: Model BirdNET+ V3.0 identifikuje 10 048 druhů po celém světě – ptáky, obojživelníky, savce a hmyz (ořezaný průnik zvukového klasifikátoru a geomodelu). Rozpozná také 16 jiných než zvířecích zvuků, například motory, sirény a hudbu; ty jsou vypnuté, dokud nezapnete volbu [Jiné než zvířecí zvuky](settings.md#jiné-než-zvířecí-zvuky).
+Odpověď: Model BirdNET+ V3.0 identifikuje 10 223 druhů po celém světě – ptáky, obojživelníky, savce a hmyz (ořezaný průnik zvukového klasifikátoru a geomodelu). Rozpozná také 16 jiných než zvířecích zvuků, například motory, sirény a hudbu; ty jsou vypnuté, dokud nezapnete volbu [Jiné než zvířecí zvuky](settings.md#jiné-než-zvířecí-zvuky).
 
 **Otázka: Druh ve starší Session má nový název nebo už není detekován. Ztratilo se něco?**
 Odpověď: Ne. Aktualizace modelu může druhy přejmenovat podle aktuální taxonomie a vypustit druhy, které nový model nepokrývá. Uložené Sessions se nemění: starší detekce se zobrazí pod aktuálním názvem druhu, s obrázkem, překladem a odkazy, a druhy, které model už nedetekuje, zůstávají ve vašich Sessions a exportech přesně tak, jak byly zaznamenány.

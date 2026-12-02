@@ -58,21 +58,22 @@
 // | Tier at this location | Roughly needs |
 // |-----------------------|---------------|
 // | abundant              | any score     |
-// | common                | up to 0.70    |
-// | frequent              | ~0.55–0.82    |
-// | uncommon              | ~0.78–0.89    |
-// | scarce / rare         | ~0.83–0.92    |
+// | common                | up to 0.65    |
+// | frequent              | ~0.67–0.79    |
+// | uncommon              | ~0.80–0.86    |
+// | scarce / rare         | ~0.84–0.88    |
 // | not on the local list | ~0.92–0.97    |
 //
-// The lower ends apply where the geo-model saturates and the limit on `g0`
-// takes effect (most of Europe and North America).
+// The ranges are narrow because the limit on `g0` takes effect at most
+// locations: the geo-model's abundant-tier floor is above 0.90 nearly
+// everywhere outside the species-richest tropics.
 //
 // The mode is therefore stricter than `geoExclude` for weak detections and far
 // more permissive for confident ones — the point being to cut false positives
 // from uncommon species without losing a genuinely clear recording of one.
 //
-// Calibrated against the shipped geo-model across 20 locations worldwide × 4
-// seasons; see `dev/adaptive_location_filter.md`.
+// Calibrated against the shipped geo-model (V4.0) across 18 locations
+// worldwide × 4 seasons; see `dev/adaptive_location_filter.md`.
 // =============================================================================
 
 import 'dart:math' as math;
@@ -226,17 +227,18 @@ abstract final class SpeciesFilter {
   /// vote further up the confidence range (stricter).  The single tuning knob.
   static const double _adaptiveShape = 1.1;
 
-  /// Upper limit for the neutral occurrence.  In well-surveyed temperate
-  /// regions the geo-model saturates: a fifth to a third of the local list
-  /// scores above 0.9 and the abundant-tier floor lands at 0.96–0.996, where a
-  /// difference of 0.005 is a large step in log-odds.  Without the limit a
-  /// resident at 0.99 is penalised against a floor of 0.994.  Scores above
-  /// the limit all mean "expected here" and are never filtered.
+  /// Upper limit for the neutral occurrence.  In well-surveyed regions a
+  /// tenth to a fifth of the local list scores above 0.9 and the
+  /// abundant-tier floor lands at 0.91–0.96, where a small difference in
+  /// score is a large step in log-odds.  Without the limit a resident at 0.92
+  /// is penalized against a floor of 0.95.  Scores above the limit all mean
+  /// "expected here" (on the V4 score curve, a species on about a sixth of
+  /// all checklists or more) and are never filtered.
   static const double _adaptiveNeutralCap = 0.90;
 
-  /// Clamp floor for logit inputs.  About 60% of geo-model outputs are exactly
-  /// zero and the smallest non-zero value is ~7e-9 (fp16 subnormal floor), so
-  /// this keeps exact zeros just below any real score instead of `-infinity`.
+  /// Clamp floor for logit inputs.  About 70% of geo-model outputs are exactly
+  /// zero and the smallest non-zero value is ~3e-8 (float32 sigmoid), so this
+  /// keeps exact zeros just below any real score instead of `-infinity`.
   static const double _adaptiveEpsilon = 1e-9;
 
   /// Log-odds of [x], clamped away from 0 and 1.

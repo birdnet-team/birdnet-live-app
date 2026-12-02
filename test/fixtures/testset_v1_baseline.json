@@ -5,8 +5,8 @@
     "testsetFingerprint": "e4d98bdffe2cc115",
     "audioModel": "BirdNET+_V3.0_Global_10K_FP16_BNL.onnx",
     "audioModelVersion": "3.0",
-    "geoModel": "BirdNET+_Geomodel_V3.0.5_Global_10K_FP16_BNL.onnx",
-    "geoModelVersion": "3.0.5",
+    "geoModel": "BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx",
+    "geoModelVersion": "4.0",
     "confidenceThreshold": 0.35,
     "geoThreshold": 0.03,
     "pooling": {
@@ -60,14 +60,14 @@
   "environment": {
     "platform": "windows",
     "abi": "windows_x64",
-    "realTimeFactor": 45.3
+    "realTimeFactor": 26.9
   },
   "files": 76,
   "windows": 522,
   "summary": {
-    "window.ap.raw": 0.6531,
-    "window.ap.blacklist": 0.6539,
-    "calibration.ece": 0.1383,
+    "window.ap.raw": 0.6529,
+    "window.ap.blacklist": 0.6537,
+    "calibration.ece": 0.1376,
     "window.raw.precision": 0.8341,
     "window.raw.recall": 0.5302,
     "window.raw.f1": 0.6483,
@@ -84,37 +84,37 @@
     "noise.blacklist.fpWindows": 19,
     "noise.blacklist.fpClips": 15,
     "birdless.blacklist.fpWindows": 0,
-    "window.geoExclude.precision": 0.8529,
+    "window.geoExclude.precision": 0.851,
     "window.geoExclude.recall": 0.5302,
-    "window.geoExclude.f1": 0.6539,
-    "window.geoExclude.fp": 65,
-    "window.geoExclude.fpOtherSpecies": 28,
+    "window.geoExclude.f1": 0.6534,
+    "window.geoExclude.fp": 66,
+    "window.geoExclude.fpOtherSpecies": 29,
     "noise.geoExclude.fpWindows": 18,
     "noise.geoExclude.fpClips": 15,
     "birdless.geoExclude.fpWindows": 0,
-    "window.geoAdaptive.precision": 0.8686,
-    "window.geoAdaptive.recall": 0.5021,
-    "window.geoAdaptive.f1": 0.6364,
-    "window.geoAdaptive.fp": 54,
-    "window.geoAdaptive.fpOtherSpecies": 19,
-    "noise.geoAdaptive.fpWindows": 14,
-    "noise.geoAdaptive.fpClips": 11,
+    "window.geoAdaptive.precision": 0.8575,
+    "window.geoAdaptive.recall": 0.5162,
+    "window.geoAdaptive.f1": 0.6444,
+    "window.geoAdaptive.fp": 61,
+    "window.geoAdaptive.fpOtherSpecies": 24,
+    "noise.geoAdaptive.fpWindows": 9,
+    "noise.geoAdaptive.fpClips": 6,
     "birdless.geoAdaptive.fpWindows": 0,
-    "window.geoMerge.precision": 0.8672,
-    "window.geoMerge.recall": 0.4684,
-    "window.geoMerge.f1": 0.6082,
-    "window.geoMerge.fp": 51,
-    "window.geoMerge.fpOtherSpecies": 18,
-    "noise.geoMerge.fpWindows": 13,
-    "noise.geoMerge.fpClips": 10,
+    "window.geoMerge.precision": 0.8735,
+    "window.geoMerge.recall": 0.5049,
+    "window.geoMerge.f1": 0.6399,
+    "window.geoMerge.fp": 52,
+    "window.geoMerge.fpOtherSpecies": 19,
+    "noise.geoMerge.fpWindows": 9,
+    "noise.geoMerge.fpClips": 6,
     "birdless.geoMerge.fpWindows": 0,
     "geo.recallAtThreshold": 1.0,
-    "geo.medianScore": 0.812,
+    "geo.medianScore": 0.9117,
     "blacklist.candidates": 13,
     "trigger.clips": 37,
     "trigger.raw.reported": 25,
     "trigger.blacklist.reported": 16,
-    "pipeline.geoAdaptive.triggersReported": 2,
+    "pipeline.geoAdaptive.triggersReported": 3,
     "pipeline.off.triggersReported": 3,
     "pipeline.geoAdaptive.precision": 0.9565,
     "pipeline.geoAdaptive.recall": 0.4112,
@@ -130,31 +130,31 @@
   "window": {
     "defaultThreshold": 0.35,
     "averagePrecision": {
-      "raw": 0.6531,
-      "off": 0.6539
+      "raw": 0.6529,
+      "off": 0.6537
     },
     "sweep": {
       "raw": [
         {
           "threshold": 0.1,
           "tp": 470,
-          "fp": 287,
+          "fp": 289,
           "fpSameFile": 101,
           "fn": 241,
-          "precision": 0.6209,
+          "precision": 0.6192,
           "recall": 0.661,
-          "f1": 0.6403,
+          "f1": 0.6395,
           "noiseWindows": 55
         },
         {
           "threshold": 0.15,
           "tp": 446,
-          "fp": 170,
+          "fp": 171,
           "fpSameFile": 70,
           "fn": 265,
-          "precision": 0.724,
+          "precision": 0.7229,
           "recall": 0.6273,
-          "f1": 0.6722,
+          "f1": 0.6717,
           "noiseWindows": 43
         },
         {
@@ -272,23 +272,23 @@
         {
           "threshold": 0.1,
           "tp": 469,
-          "fp": 279,
+          "fp": 281,
           "fpSameFile": 100,
           "fn": 242,
-          "precision": 0.627,
+          "precision": 0.6253,
           "recall": 0.6596,
-          "f1": 0.6429,
+          "f1": 0.642,
           "noiseWindows": 42
         },
         {
           "threshold": 0.15,
           "tp": 446,
-          "fp": 167,
+          "fp": 168,
           "fpSameFile": 70,
           "fn": 265,
-          "precision": 0.7276,
+          "precision": 0.7264,
           "recall": 0.6273,
-          "f1": 0.6737,
+          "f1": 0.6732,
           "noiseWindows": 33
         },
         {
@@ -406,24 +406,24 @@
         {
           "threshold": 0.1,
           "tp": 469,
-          "fp": 225,
+          "fp": 226,
           "fpSameFile": 100,
           "fn": 242,
-          "precision": 0.6758,
+          "precision": 0.6748,
           "recall": 0.6596,
-          "f1": 0.6676,
+          "f1": 0.6671,
           "noiseWindows": 35
         },
         {
           "threshold": 0.15,
           "tp": 446,
-          "fp": 135,
+          "fp": 136,
           "fpSameFile": 70,
           "fn": 265,
-          "precision": 0.7676,
+          "precision": 0.7663,
           "recall": 0.6273,
-          "f1": 0.6904,
-          "noiseWindows": 29
+          "f1": 0.6899,
+          "noiseWindows": 28
         },
         {
           "threshold": 0.2,
@@ -434,50 +434,50 @@
           "precision": 0.7981,
           "recall": 0.5893,
           "f1": 0.678,
-          "noiseWindows": 29
+          "noiseWindows": 28
         },
         {
           "threshold": 0.25,
           "tp": 407,
-          "fp": 87,
+          "fp": 88,
           "fpSameFile": 47,
           "fn": 304,
-          "precision": 0.8239,
+          "precision": 0.8222,
           "recall": 0.5724,
-          "f1": 0.6755,
+          "f1": 0.675,
           "noiseWindows": 24
         },
         {
           "threshold": 0.3,
           "tp": 392,
-          "fp": 74,
+          "fp": 75,
           "fpSameFile": 42,
           "fn": 319,
-          "precision": 0.8412,
+          "precision": 0.8394,
           "recall": 0.5513,
-          "f1": 0.6661,
+          "f1": 0.6655,
           "noiseWindows": 20
         },
         {
           "threshold": 0.35,
           "tp": 377,
-          "fp": 65,
+          "fp": 66,
           "fpSameFile": 37,
           "fn": 334,
-          "precision": 0.8529,
+          "precision": 0.851,
           "recall": 0.5302,
-          "f1": 0.6539,
+          "f1": 0.6534,
           "noiseWindows": 18
         },
         {
           "threshold": 0.4,
           "tp": 361,
-          "fp": 49,
+          "fp": 50,
           "fpSameFile": 31,
           "fn": 350,
-          "precision": 0.8805,
+          "precision": 0.8783,
           "recall": 0.5077,
-          "f1": 0.6441,
+          "f1": 0.6435,
           "noiseWindows": 18
         },
         {
@@ -539,284 +539,284 @@
       "geoAdaptive": [
         {
           "threshold": 0.1,
-          "tp": 450,
-          "fp": 171,
-          "fpSameFile": 84,
-          "fn": 261,
-          "precision": 0.7246,
-          "recall": 0.6329,
-          "f1": 0.6757,
-          "noiseWindows": 31
+          "tp": 454,
+          "fp": 190,
+          "fpSameFile": 97,
+          "fn": 257,
+          "precision": 0.705,
+          "recall": 0.6385,
+          "f1": 0.6701,
+          "noiseWindows": 24
         },
         {
           "threshold": 0.15,
-          "tp": 431,
-          "fp": 113,
-          "fpSameFile": 61,
-          "fn": 280,
-          "precision": 0.7923,
-          "recall": 0.6062,
-          "f1": 0.6869,
-          "noiseWindows": 25
+          "tp": 437,
+          "fp": 120,
+          "fpSameFile": 69,
+          "fn": 274,
+          "precision": 0.7846,
+          "recall": 0.6146,
+          "f1": 0.6893,
+          "noiseWindows": 19
         },
         {
           "threshold": 0.2,
           "tp": 411,
-          "fp": 87,
-          "fpSameFile": 51,
+          "fp": 92,
+          "fpSameFile": 55,
           "fn": 300,
-          "precision": 0.8253,
+          "precision": 0.8171,
           "recall": 0.5781,
-          "f1": 0.6799,
-          "noiseWindows": 23
+          "f1": 0.6771,
+          "noiseWindows": 17
         },
         {
           "threshold": 0.25,
-          "tp": 392,
-          "fp": 71,
-          "fpSameFile": 42,
-          "fn": 319,
-          "precision": 0.8467,
-          "recall": 0.5513,
-          "f1": 0.6678,
-          "noiseWindows": 20
+          "tp": 395,
+          "fp": 78,
+          "fpSameFile": 46,
+          "fn": 316,
+          "precision": 0.8351,
+          "recall": 0.5556,
+          "f1": 0.6672,
+          "noiseWindows": 13
         },
         {
           "threshold": 0.3,
-          "tp": 376,
-          "fp": 60,
-          "fpSameFile": 38,
-          "fn": 335,
-          "precision": 0.8624,
-          "recall": 0.5288,
-          "f1": 0.6556,
-          "noiseWindows": 15
-        },
-        {
-          "threshold": 0.35,
-          "tp": 357,
-          "fp": 54,
-          "fpSameFile": 35,
-          "fn": 354,
-          "precision": 0.8686,
-          "recall": 0.5021,
-          "f1": 0.6364,
-          "noiseWindows": 14
-        },
-        {
-          "threshold": 0.4,
-          "tp": 340,
-          "fp": 40,
-          "fpSameFile": 26,
-          "fn": 371,
-          "precision": 0.8947,
-          "recall": 0.4782,
-          "f1": 0.6233,
+          "tp": 383,
+          "fp": 68,
+          "fpSameFile": 41,
+          "fn": 328,
+          "precision": 0.8492,
+          "recall": 0.5387,
+          "f1": 0.6592,
           "noiseWindows": 11
         },
         {
-          "threshold": 0.5,
-          "tp": 293,
-          "fp": 23,
-          "fpSameFile": 14,
-          "fn": 418,
-          "precision": 0.9272,
-          "recall": 0.4121,
-          "f1": 0.5706,
+          "threshold": 0.35,
+          "tp": 367,
+          "fp": 61,
+          "fpSameFile": 37,
+          "fn": 344,
+          "precision": 0.8575,
+          "recall": 0.5162,
+          "f1": 0.6444,
           "noiseWindows": 9
         },
         {
+          "threshold": 0.4,
+          "tp": 351,
+          "fp": 44,
+          "fpSameFile": 31,
+          "fn": 360,
+          "precision": 0.8886,
+          "recall": 0.4937,
+          "f1": 0.6347,
+          "noiseWindows": 9
+        },
+        {
+          "threshold": 0.5,
+          "tp": 309,
+          "fp": 25,
+          "fpSameFile": 16,
+          "fn": 402,
+          "precision": 0.9251,
+          "recall": 0.4346,
+          "f1": 0.5914,
+          "noiseWindows": 8
+        },
+        {
           "threshold": 0.6,
-          "tp": 240,
+          "tp": 261,
           "fp": 15,
           "fpSameFile": 9,
-          "fn": 471,
-          "precision": 0.9412,
-          "recall": 0.3376,
-          "f1": 0.4969,
-          "noiseWindows": 5
+          "fn": 450,
+          "precision": 0.9457,
+          "recall": 0.3671,
+          "f1": 0.5289,
+          "noiseWindows": 4
         },
         {
           "threshold": 0.7,
-          "tp": 186,
+          "tp": 200,
           "fp": 8,
           "fpSameFile": 7,
-          "fn": 525,
-          "precision": 0.9588,
-          "recall": 0.2616,
-          "f1": 0.411,
+          "fn": 511,
+          "precision": 0.9615,
+          "recall": 0.2813,
+          "f1": 0.4353,
           "noiseWindows": 3
         },
         {
           "threshold": 0.8,
-          "tp": 127,
+          "tp": 133,
           "fp": 3,
           "fpSameFile": 2,
-          "fn": 584,
-          "precision": 0.9769,
-          "recall": 0.1786,
-          "f1": 0.302,
+          "fn": 578,
+          "precision": 0.9779,
+          "recall": 0.1871,
+          "f1": 0.314,
           "noiseWindows": 1
         },
         {
           "threshold": 0.9,
-          "tp": 48,
+          "tp": 44,
           "fp": 1,
           "fpSameFile": 1,
-          "fn": 663,
-          "precision": 0.9796,
-          "recall": 0.0675,
-          "f1": 0.1263,
+          "fn": 667,
+          "precision": 0.9778,
+          "recall": 0.0619,
+          "f1": 0.1164,
           "noiseWindows": 1
         }
       ],
       "geoMerge": [
         {
           "threshold": 0.1,
-          "tp": 442,
-          "fp": 175,
-          "fpSameFile": 84,
-          "fn": 269,
-          "precision": 0.7164,
-          "recall": 0.6217,
-          "f1": 0.6657,
-          "noiseWindows": 31
+          "tp": 456,
+          "fp": 190,
+          "fpSameFile": 94,
+          "fn": 255,
+          "precision": 0.7059,
+          "recall": 0.6414,
+          "f1": 0.6721,
+          "noiseWindows": 25
         },
         {
           "threshold": 0.15,
-          "tp": 423,
-          "fp": 113,
-          "fpSameFile": 60,
-          "fn": 288,
-          "precision": 0.7892,
-          "recall": 0.5949,
-          "f1": 0.6784,
-          "noiseWindows": 27
+          "tp": 434,
+          "fp": 119,
+          "fpSameFile": 66,
+          "fn": 277,
+          "precision": 0.7848,
+          "recall": 0.6104,
+          "f1": 0.6867,
+          "noiseWindows": 18
         },
         {
           "threshold": 0.2,
-          "tp": 397,
-          "fp": 87,
-          "fpSameFile": 48,
-          "fn": 314,
-          "precision": 0.8202,
-          "recall": 0.5584,
-          "f1": 0.6644,
-          "noiseWindows": 22
-        },
-        {
-          "threshold": 0.25,
-          "tp": 377,
-          "fp": 76,
-          "fpSameFile": 44,
-          "fn": 334,
-          "precision": 0.8322,
-          "recall": 0.5302,
-          "f1": 0.6478,
-          "noiseWindows": 21
-        },
-        {
-          "threshold": 0.3,
-          "tp": 351,
-          "fp": 62,
-          "fpSameFile": 39,
-          "fn": 360,
-          "precision": 0.8499,
-          "recall": 0.4937,
-          "f1": 0.6246,
+          "tp": 411,
+          "fp": 89,
+          "fpSameFile": 52,
+          "fn": 300,
+          "precision": 0.822,
+          "recall": 0.5781,
+          "f1": 0.6788,
           "noiseWindows": 16
         },
         {
+          "threshold": 0.25,
+          "tp": 393,
+          "fp": 77,
+          "fpSameFile": 46,
+          "fn": 318,
+          "precision": 0.8362,
+          "recall": 0.5527,
+          "f1": 0.6655,
+          "noiseWindows": 14
+        },
+        {
+          "threshold": 0.3,
+          "tp": 380,
+          "fp": 67,
+          "fpSameFile": 40,
+          "fn": 331,
+          "precision": 0.8501,
+          "recall": 0.5345,
+          "f1": 0.6563,
+          "noiseWindows": 11
+        },
+        {
           "threshold": 0.35,
-          "tp": 333,
-          "fp": 51,
+          "tp": 359,
+          "fp": 52,
           "fpSameFile": 33,
-          "fn": 378,
-          "precision": 0.8672,
-          "recall": 0.4684,
-          "f1": 0.6082,
-          "noiseWindows": 13
-        },
-        {
-          "threshold": 0.4,
-          "tp": 316,
-          "fp": 36,
-          "fpSameFile": 25,
-          "fn": 395,
-          "precision": 0.8977,
-          "recall": 0.4444,
-          "f1": 0.5945,
-          "noiseWindows": 12
-        },
-        {
-          "threshold": 0.5,
-          "tp": 263,
-          "fp": 18,
-          "fpSameFile": 12,
-          "fn": 448,
-          "precision": 0.9359,
-          "recall": 0.3699,
-          "f1": 0.5302,
+          "fn": 352,
+          "precision": 0.8735,
+          "recall": 0.5049,
+          "f1": 0.6399,
           "noiseWindows": 9
         },
         {
+          "threshold": 0.4,
+          "tp": 342,
+          "fp": 41,
+          "fpSameFile": 28,
+          "fn": 369,
+          "precision": 0.893,
+          "recall": 0.481,
+          "f1": 0.6252,
+          "noiseWindows": 9
+        },
+        {
+          "threshold": 0.5,
+          "tp": 271,
+          "fp": 21,
+          "fpSameFile": 15,
+          "fn": 440,
+          "precision": 0.9281,
+          "recall": 0.3812,
+          "f1": 0.5404,
+          "noiseWindows": 6
+        },
+        {
           "threshold": 0.6,
-          "tp": 189,
-          "fp": 9,
-          "fpSameFile": 6,
-          "fn": 522,
-          "precision": 0.9545,
-          "recall": 0.2658,
-          "f1": 0.4158,
+          "tp": 196,
+          "fp": 11,
+          "fpSameFile": 8,
+          "fn": 515,
+          "precision": 0.9469,
+          "recall": 0.2757,
+          "f1": 0.427,
           "noiseWindows": 4
         },
         {
           "threshold": 0.7,
-          "tp": 124,
-          "fp": 6,
-          "fpSameFile": 5,
-          "fn": 587,
-          "precision": 0.9538,
-          "recall": 0.1744,
-          "f1": 0.2949,
-          "noiseWindows": 3
+          "tp": 122,
+          "fp": 5,
+          "fpSameFile": 4,
+          "fn": 589,
+          "precision": 0.9606,
+          "recall": 0.1716,
+          "f1": 0.2912,
+          "noiseWindows": 2
         },
         {
           "threshold": 0.8,
-          "tp": 52,
-          "fp": 1,
-          "fpSameFile": 0,
-          "fn": 659,
-          "precision": 0.9811,
-          "recall": 0.0731,
-          "f1": 0.1361,
+          "tp": 53,
+          "fp": 3,
+          "fpSameFile": 2,
+          "fn": 658,
+          "precision": 0.9464,
+          "recall": 0.0745,
+          "f1": 0.1382,
           "noiseWindows": 1
         },
         {
           "threshold": 0.9,
-          "tp": 8,
+          "tp": 9,
           "fp": 0,
           "fpSameFile": 0,
-          "fn": 703,
+          "fn": 702,
           "precision": 1.0,
-          "recall": 0.0113,
-          "f1": 0.0223,
+          "recall": 0.0127,
+          "f1": 0.025,
           "noiseWindows": 0
         }
       ]
     }
   },
   "calibration": {
-    "detections": 748,
-    "ece": 0.1383,
+    "detections": 750,
+    "ece": 0.1376,
     "bins": [
       {
         "from": 0.1,
         "to": 0.2,
-        "detections": 200,
+        "detections": 202,
         "correct": 50,
-        "meanScore": 0.1395,
-        "fractionCorrect": 0.25
+        "meanScore": 0.1394,
+        "fractionCorrect": 0.2475
       },
       {
         "from": 0.2,
@@ -887,900 +887,900 @@
   "geo": {
     "filesWithGeoContext": 62,
     "labelledSpeciesPairs": 107,
-    "medianScoreOfLabelledSpecies": 0.812,
+    "medianScoreOfLabelledSpecies": 0.9117,
     "recall": {
       "0.01": 1.0,
       "0.03": 1.0,
-      "0.05": 0.9907,
-      "0.1": 0.9626,
-      "0.2": 0.9439
+      "0.05": 1.0,
+      "0.1": 1.0,
+      "0.2": 1.0
     },
     "tiersOfLabelledSpecies": {
       "rare": 0,
-      "scarce": 2,
-      "uncommon": 8,
-      "frequent": 35,
-      "common": 27,
-      "abundant": 35
+      "scarce": 0,
+      "uncommon": 6,
+      "frequent": 19,
+      "common": 20,
+      "abundant": 62
     },
     "labelledSpeciesBelowThreshold": [],
     "perFile": [
       {
         "file": "ss01_na_east_dawn",
-        "localListSize": 317,
-        "abundantFloor": 0.9954,
+        "localListSize": 225,
+        "abundantFloor": 0.9383,
         "labelledSpecies": [
           {
             "species": "Catharus fuscescens",
-            "score": 0.9491,
-            "tier": "frequent"
+            "score": 0.9324,
+            "tier": "common"
           },
           {
             "species": "Contopus virens",
-            "score": 0.952,
-            "tier": "frequent"
+            "score": 0.9041,
+            "tier": "common"
           },
           {
             "species": "Corvus brachyrhynchos",
-            "score": 0.9997,
+            "score": 0.963,
             "tier": "abundant"
           },
           {
             "species": "Cyanocitta cristata",
-            "score": 1.0,
+            "score": 0.9668,
             "tier": "abundant"
           },
           {
             "species": "Hylocichla mustelina",
-            "score": 0.9214,
+            "score": 0.8883,
             "tier": "frequent"
           },
           {
             "species": "Mniotilta varia",
-            "score": 0.9694,
-            "tier": "frequent"
+            "score": 0.9449,
+            "tier": "abundant"
           },
           {
             "species": "Pheucticus ludovicianus",
-            "score": 0.9488,
-            "tier": "frequent"
+            "score": 0.92,
+            "tier": "common"
           },
           {
             "species": "Poecile atricapillus",
-            "score": 0.9947,
-            "tier": "common"
+            "score": 0.9666,
+            "tier": "abundant"
           },
           {
             "species": "Seiurus aurocapilla",
-            "score": 0.9756,
-            "tier": "common"
+            "score": 0.9615,
+            "tier": "abundant"
           },
           {
             "species": "Setophaga pensylvanica",
-            "score": 0.9309,
-            "tier": "frequent"
+            "score": 0.9577,
+            "tier": "abundant"
           },
           {
             "species": "Setophaga pinus",
-            "score": 0.9806,
-            "tier": "common"
+            "score": 0.8858,
+            "tier": "frequent"
           },
           {
             "species": "Turdus migratorius",
-            "score": 0.9999,
+            "score": 0.9715,
             "tier": "abundant"
           },
           {
             "species": "Vireo olivaceus",
-            "score": 0.9812,
-            "tier": "common"
+            "score": 0.9644,
+            "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss02_na_west_dawn",
-        "localListSize": 327,
-        "abundantFloor": 0.9617,
+        "localListSize": 244,
+        "abundantFloor": 0.9264,
         "labelledSpecies": [
           {
             "species": "Empidonax oberholseri",
-            "score": 0.8131,
-            "tier": "frequent"
+            "score": 0.933,
+            "tier": "abundant"
           },
           {
             "species": "Geothlypis tolmiei",
-            "score": 0.851,
-            "tier": "frequent"
+            "score": 0.9063,
+            "tier": "common"
           },
           {
             "species": "Junco hyemalis",
-            "score": 0.9976,
+            "score": 0.9699,
             "tier": "abundant"
           },
           {
             "species": "Oreortyx pictus",
-            "score": 0.7896,
-            "tier": "frequent"
+            "score": 0.9264,
+            "tier": "abundant"
           },
           {
             "species": "Pipilo chlorurus",
-            "score": 0.6807,
-            "tier": "frequent"
+            "score": 0.924,
+            "tier": "common"
           },
           {
             "species": "Piranga ludoviciana",
-            "score": 0.9306,
-            "tier": "common"
+            "score": 0.9667,
+            "tier": "abundant"
           },
           {
             "species": "Poecile gambeli",
-            "score": 0.9205,
-            "tier": "common"
+            "score": 0.9735,
+            "tier": "abundant"
           },
           {
             "species": "Sitta canadensis",
-            "score": 0.9897,
+            "score": 0.9598,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss03_pacific_nw_midday",
-        "localListSize": 296,
-        "abundantFloor": 0.9456,
+        "localListSize": 210,
+        "abundantFloor": 0.8895,
         "labelledSpecies": [
           {
             "species": "Certhia americana",
-            "score": 0.9185,
+            "score": 0.7909,
             "tier": "common"
           },
           {
             "species": "Empidonax difficilis",
-            "score": 0.873,
-            "tier": "common"
+            "score": 0.9507,
+            "tier": "abundant"
           },
           {
             "species": "Nannus pacificus",
-            "score": 0.9833,
+            "score": 0.9582,
             "tier": "abundant"
           },
           {
             "species": "Poecile rufescens",
-            "score": 0.9921,
+            "score": 0.9222,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss04_deep_night",
-        "localListSize": 474,
-        "abundantFloor": 0.9505,
+        "localListSize": 410,
+        "abundantFloor": 0.8784,
         "labelledSpecies": [
           {
             "species": "Amblycercus holosericeus",
-            "score": 0.8876,
-            "tier": "common"
+            "score": 0.7131,
+            "tier": "frequent"
           },
           {
             "species": "Hylocichla mustelina",
-            "score": 0.6382,
+            "score": 0.4986,
             "tier": "frequent"
           },
           {
             "species": "Myiarchus crinitus",
-            "score": 0.7978,
+            "score": 0.4772,
             "tier": "frequent"
           }
         ]
       },
       {
         "file": "ss05_mexico_desert_midday",
-        "localListSize": 440,
-        "abundantFloor": 0.9006,
+        "localListSize": 218,
+        "abundantFloor": 0.7401,
         "labelledSpecies": [
           {
             "species": "Dryobates scalaris",
-            "score": 0.9452,
-            "tier": "abundant"
+            "score": 0.6939,
+            "tier": "common"
           },
           {
             "species": "Myiarchus cinerascens",
-            "score": 0.9132,
-            "tier": "abundant"
+            "score": 0.6054,
+            "tier": "common"
           }
         ]
       },
       {
         "file": "ss06_costa_rica_colombia",
-        "localListSize": 835,
-        "abundantFloor": 0.8825,
+        "localListSize": 602,
+        "abundantFloor": 0.894,
         "labelledSpecies": [
           {
             "species": "Arremon brunneinucha",
-            "score": 0.9032,
-            "tier": "abundant"
+            "score": 0.8608,
+            "tier": "common"
           },
           {
             "species": "Icterus chrysater",
-            "score": 0.9534,
+            "score": 0.9365,
             "tier": "abundant"
           },
           {
             "species": "Leptotila verreauxi",
-            "score": 0.9693,
-            "tier": "abundant"
+            "score": 0.7314,
+            "tier": "frequent"
           },
           {
             "species": "Momotus aequatorialis",
-            "score": 0.6889,
-            "tier": "frequent"
+            "score": 0.9422,
+            "tier": "abundant"
           },
           {
             "species": "Psarocolius angustifrons",
-            "score": 0.4215,
-            "tier": "frequent"
+            "score": 0.9281,
+            "tier": "abundant"
           },
           {
             "species": "Zimmerius chrysops",
-            "score": 0.8605,
-            "tier": "common"
+            "score": 0.9421,
+            "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss07_amazon_dawn",
-        "localListSize": 613,
-        "abundantFloor": 0.8094,
+        "localListSize": 700,
+        "abundantFloor": 0.8555,
         "labelledSpecies": [
           {
             "species": "Campylorhynchus turdinus",
-            "score": 0.8408,
+            "score": 0.862,
             "tier": "abundant"
           },
           {
             "species": "Celeus torquatus",
-            "score": 0.2417,
+            "score": 0.4229,
             "tier": "uncommon"
           },
           {
             "species": "Crypturellus undulatus",
-            "score": 0.8617,
+            "score": 0.9182,
             "tier": "abundant"
           },
           {
             "species": "Myrmotherula brachyura",
-            "score": 0.6567,
-            "tier": "common"
+            "score": 0.6611,
+            "tier": "frequent"
           },
           {
             "species": "Myrmotherula menetriesii",
-            "score": 0.5097,
+            "score": 0.4895,
             "tier": "frequent"
           },
           {
             "species": "Ornithion inerme",
-            "score": 0.3833,
-            "tier": "frequent"
+            "score": 0.336,
+            "tier": "uncommon"
           },
           {
             "species": "Pachyramphus marginatus",
-            "score": 0.1911,
+            "score": 0.2956,
             "tier": "uncommon"
           },
           {
             "species": "Pachysylvia hypoxantha",
-            "score": 0.4311,
+            "score": 0.6247,
             "tier": "frequent"
           },
           {
             "species": "Patagioenas plumbea",
-            "score": 0.8225,
+            "score": 0.8881,
             "tier": "abundant"
           },
           {
             "species": "Piprites chloris",
-            "score": 0.415,
+            "score": 0.5965,
             "tier": "frequent"
           },
           {
             "species": "Platyrinchus coronatus",
-            "score": 0.278,
-            "tier": "uncommon"
+            "score": 0.5477,
+            "tier": "frequent"
           },
           {
             "species": "Psarocolius angustifrons",
-            "score": 0.892,
+            "score": 0.9363,
             "tier": "abundant"
           },
           {
             "species": "Rhytipterna simplex",
-            "score": 0.4313,
+            "score": 0.4654,
             "tier": "frequent"
           },
           {
             "species": "Tolmomyias assimilis",
-            "score": 0.3454,
-            "tier": "uncommon"
-          },
-          {
-            "species": "Trogon collaris",
-            "score": 0.6499,
-            "tier": "common"
-          },
-          {
-            "species": "Turdus hauxwelli",
-            "score": 0.4761,
+            "score": 0.4434,
             "tier": "frequent"
           },
           {
+            "species": "Trogon collaris",
+            "score": 0.6629,
+            "tier": "frequent"
+          },
+          {
+            "species": "Turdus hauxwelli",
+            "score": 0.8563,
+            "tier": "abundant"
+          },
+          {
             "species": "Xiphorhynchus guttatus",
-            "score": 0.812,
+            "score": 0.9015,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss08_brazil_morning",
-        "localListSize": 307,
-        "abundantFloor": 0.6401,
+        "localListSize": 401,
+        "abundantFloor": 0.8245,
         "labelledSpecies": [
           {
             "species": "Cyclarhis gujanensis",
-            "score": 0.6235,
-            "tier": "common"
+            "score": 0.9117,
+            "tier": "abundant"
           },
           {
             "species": "Herpsilochmus pectoralis",
-            "score": 0.0393,
-            "tier": "scarce"
+            "score": 0.479,
+            "tier": "frequent"
           },
           {
             "species": "Picumnus limae",
-            "score": 0.2252,
+            "score": 0.5889,
             "tier": "frequent"
           },
           {
             "species": "Taraba major",
-            "score": 0.4687,
+            "score": 0.6193,
             "tier": "common"
           },
           {
             "species": "Tolmomyias flaviventris",
-            "score": 0.6048,
+            "score": 0.7947,
             "tier": "common"
           },
           {
             "species": "Vireo chivi",
-            "score": 0.3788,
-            "tier": "frequent"
+            "score": 0.7288,
+            "tier": "common"
           }
         ]
       },
       {
         "file": "ss09_north_europe_dawn",
-        "localListSize": 299,
-        "abundantFloor": 0.936,
+        "localListSize": 287,
+        "abundantFloor": 0.8826,
         "labelledSpecies": [
           {
             "species": "Dendrocopos major",
-            "score": 0.9649,
+            "score": 0.8873,
             "tier": "abundant"
           },
           {
             "species": "Erithacus rubecula",
-            "score": 0.9579,
+            "score": 0.9015,
             "tier": "abundant"
           },
           {
             "species": "Fringilla coelebs",
-            "score": 0.9925,
+            "score": 0.9406,
             "tier": "abundant"
           },
           {
             "species": "Parus major",
-            "score": 0.9933,
+            "score": 0.9292,
             "tier": "abundant"
           },
           {
             "species": "Sylvia atricapilla",
-            "score": 0.8613,
-            "tier": "common"
+            "score": 0.8928,
+            "tier": "abundant"
           },
           {
             "species": "Turdus merula",
-            "score": 0.9925,
+            "score": 0.9251,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss10_mediterranean_midday",
-        "localListSize": 252,
-        "abundantFloor": 0.6711,
+        "localListSize": 300,
+        "abundantFloor": 0.8367,
         "labelledSpecies": [
           {
             "species": "Curruca cantillans",
-            "score": 0.239,
-            "tier": "frequent"
+            "score": 0.7414,
+            "tier": "common"
           },
           {
             "species": "Phylloscopus collybita",
-            "score": 0.7544,
+            "score": 0.9095,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss11_greece_wetland_night",
-        "localListSize": 343,
-        "abundantFloor": 0.9324,
+        "localListSize": 357,
+        "abundantFloor": 0.9505,
         "labelledSpecies": [
           {
             "species": "Luscinia megarhynchos",
-            "score": 0.8208,
-            "tier": "common"
+            "score": 0.9588,
+            "tier": "abundant"
           },
           {
             "species": "Tadorna ferruginea",
-            "score": 0.4904,
-            "tier": "uncommon"
+            "score": 0.9015,
+            "tier": "frequent"
           }
         ]
       },
       {
         "file": "ss12_africa_dawn",
-        "localListSize": 350,
-        "abundantFloor": 0.5291,
+        "localListSize": 569,
+        "abundantFloor": 0.8425,
         "labelledSpecies": [
           {
             "species": "Cinnyris bouvieri",
-            "score": 0.2888,
-            "tier": "frequent"
+            "score": 0.8492,
+            "tier": "abundant"
           },
           {
             "species": "Cinnyris reichenowi",
-            "score": 0.4873,
-            "tier": "common"
+            "score": 0.9104,
+            "tier": "abundant"
           },
           {
             "species": "Cisticola chubbi",
-            "score": 0.3944,
-            "tier": "common"
+            "score": 0.9304,
+            "tier": "abundant"
           },
           {
             "species": "Euplectes capensis",
-            "score": 0.2957,
-            "tier": "frequent"
+            "score": 0.8559,
+            "tier": "abundant"
           },
           {
             "species": "Fringillaria goslingi",
-            "score": 0.0963,
+            "score": 0.2582,
             "tier": "uncommon"
           },
           {
             "species": "Laniarius atroflavus",
-            "score": 0.2432,
-            "tier": "frequent"
+            "score": 0.9605,
+            "tier": "abundant"
           },
           {
             "species": "Oriolus nigripennis",
-            "score": 0.0608,
-            "tier": "scarce"
+            "score": 0.8294,
+            "tier": "common"
           },
           {
             "species": "Pogoniulus bilineatus",
-            "score": 0.4412,
-            "tier": "common"
+            "score": 0.9164,
+            "tier": "abundant"
           },
           {
             "species": "Pternistis squamatus",
-            "score": 0.3614,
-            "tier": "common"
+            "score": 0.8541,
+            "tier": "abundant"
           },
           {
             "species": "Pycnonotus barbatus",
-            "score": 0.8626,
+            "score": 0.8746,
             "tier": "abundant"
           },
           {
             "species": "Zosterops senegalensis",
-            "score": 0.2095,
+            "score": 0.5126,
             "tier": "frequent"
           }
         ]
       },
       {
         "file": "ss13_africa_midday",
-        "localListSize": 220,
-        "abundantFloor": 0.4124,
+        "localListSize": 464,
+        "abundantFloor": 0.9065,
         "labelledSpecies": [
           {
             "species": "Corvinella corvina",
-            "score": 0.3525,
-            "tier": "common"
+            "score": 0.912,
+            "tier": "abundant"
           },
           {
             "species": "Crinifer piscator",
-            "score": 0.4434,
+            "score": 0.9361,
             "tier": "abundant"
           },
           {
             "species": "Lophoceros nasutus",
-            "score": 0.3733,
-            "tier": "common"
+            "score": 0.9214,
+            "tier": "abundant"
           },
           {
             "species": "Ploceus cucullatus",
-            "score": 0.5803,
+            "score": 0.9611,
             "tier": "abundant"
           },
           {
             "species": "Pycnonotus barbatus",
-            "score": 0.471,
+            "score": 0.9572,
             "tier": "abundant"
           },
           {
             "species": "Tauraco persa",
-            "score": 0.1815,
-            "tier": "frequent"
+            "score": 0.887,
+            "tier": "common"
           }
         ]
       },
       {
         "file": "ss14_dusk",
-        "localListSize": 322,
-        "abundantFloor": 0.9771,
+        "localListSize": 289,
+        "abundantFloor": 0.9377,
         "labelledSpecies": [
           {
             "species": "Alauda arvensis",
-            "score": 0.983,
+            "score": 0.9462,
             "tier": "abundant"
           },
           {
             "species": "Anthus pratensis",
-            "score": 0.6859,
-            "tier": "frequent"
+            "score": 0.5421,
+            "tier": "uncommon"
           },
           {
             "species": "Fringilla coelebs",
-            "score": 0.9993,
+            "score": 0.9463,
             "tier": "abundant"
           },
           {
             "species": "Parus major",
-            "score": 0.9981,
+            "score": 0.9549,
             "tier": "abundant"
           },
           {
             "species": "Turdus merula",
-            "score": 0.9986,
+            "score": 0.9609,
             "tier": "abundant"
           },
           {
             "species": "Turdus viscivorus",
-            "score": 0.7516,
-            "tier": "frequent"
+            "score": 0.536,
+            "tier": "uncommon"
           }
         ]
       },
       {
         "file": "ss15_new_zealand_midday",
-        "localListSize": 141,
-        "abundantFloor": 0.9656,
+        "localListSize": 123,
+        "abundantFloor": 0.9507,
         "labelledSpecies": [
           {
             "species": "Petroica macrocephala",
-            "score": 0.6484,
-            "tier": "frequent"
+            "score": 0.9348,
+            "tier": "common"
           },
           {
             "species": "Philesturnus rufusater",
-            "score": 0.0982,
-            "tier": "uncommon"
+            "score": 0.9156,
+            "tier": "common"
           },
           {
             "species": "Poodytes punctatus",
-            "score": 0.4076,
+            "score": 0.5314,
             "tier": "frequent"
           },
           {
             "species": "Prosthemadera novaeseelandiae",
-            "score": 0.7739,
-            "tier": "frequent"
+            "score": 0.968,
+            "tier": "abundant"
           },
           {
             "species": "Rhipidura fuliginosa",
-            "score": 0.8426,
-            "tier": "common"
+            "score": 0.9683,
+            "tier": "abundant"
           },
           {
             "species": "Zosterops lateralis",
-            "score": 0.9851,
+            "score": 0.9582,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss16_hawaii",
-        "localListSize": 169,
-        "abundantFloor": 0.9194,
+        "localListSize": 167,
+        "abundantFloor": 0.9141,
         "labelledSpecies": [
           {
             "species": "Alectoris chukar",
-            "score": 0.3608,
-            "tier": "frequent"
+            "score": 0.8243,
+            "tier": "common"
           },
           {
             "species": "Callipepla californica",
-            "score": 0.2083,
-            "tier": "uncommon"
+            "score": 0.9094,
+            "tier": "common"
           },
           {
             "species": "Cardinalis cardinalis",
-            "score": 0.9565,
+            "score": 0.9141,
             "tier": "abundant"
           },
           {
             "species": "Chlorodrepanis virens",
-            "score": 0.8435,
-            "tier": "common"
+            "score": 0.9748,
+            "tier": "abundant"
           },
           {
             "species": "Haemorhous mexicanus",
-            "score": 0.9754,
+            "score": 0.9314,
             "tier": "abundant"
           },
           {
             "species": "Meleagris gallopavo",
-            "score": 0.748,
-            "tier": "common"
+            "score": 0.9247,
+            "tier": "abundant"
           },
           {
             "species": "Phasianus colchicus",
-            "score": 0.5785,
-            "tier": "frequent"
-          },
-          {
-            "species": "Pternistis erckelii",
-            "score": 0.9151,
+            "score": 0.8351,
             "tier": "common"
           },
           {
+            "species": "Pternistis erckelii",
+            "score": 0.9761,
+            "tier": "abundant"
+          },
+          {
             "species": "Zosterops japonicus",
-            "score": 0.9682,
+            "score": 0.9652,
             "tier": "abundant"
           }
         ]
       },
       {
         "file": "ss17_empty_minute",
-        "localListSize": 362,
-        "abundantFloor": 0.9793
+        "localListSize": 267,
+        "abundantFloor": 0.9135
       },
       {
         "file": "nz01_app_broken_audio",
-        "localListSize": 287,
-        "abundantFloor": 0.9448
+        "localListSize": 235,
+        "abundantFloor": 0.7728
       },
       {
         "file": "nz02_app_dog",
-        "localListSize": 215,
-        "abundantFloor": 0.986
+        "localListSize": 175,
+        "abundantFloor": 0.8674
       },
       {
         "file": "nz03_app_engine_or_traffic",
-        "localListSize": 259,
-        "abundantFloor": 0.9691
+        "localListSize": 188,
+        "abundantFloor": 0.8553
       },
       {
         "file": "nz04_app_human_non-vocal",
-        "localListSize": 233,
-        "abundantFloor": 0.9571
+        "localListSize": 201,
+        "abundantFloor": 0.9258
       },
       {
         "file": "nz05_app_insects",
-        "localListSize": 400,
-        "abundantFloor": 0.7996
+        "localListSize": 374,
+        "abundantFloor": 0.8149
       },
       {
         "file": "nz06_app_machinery",
-        "localListSize": 330,
-        "abundantFloor": 0.8409
+        "localListSize": 249,
+        "abundantFloor": 0.9579
       },
       {
         "file": "nz07_app_music",
-        "localListSize": 255,
-        "abundantFloor": 0.9687
+        "localListSize": 210,
+        "abundantFloor": 0.8277
       },
       {
         "file": "nz08_app_wind",
-        "localListSize": 328,
-        "abundantFloor": 0.9704
+        "localListSize": 227,
+        "abundantFloor": 0.8974
       },
       {
         "file": "nz22_app_barred_owl_trigger_fp",
-        "localListSize": 308,
-        "abundantFloor": 0.9771
+        "localListSize": 275,
+        "abundantFloor": 0.9075
       },
       {
         "file": "nz23_app_common_pheasant_trigger_fp",
-        "localListSize": 265,
-        "abundantFloor": 0.9749
+        "localListSize": 275,
+        "abundantFloor": 0.9407
       },
       {
         "file": "nz24_app_eastern_screech_owl_trigger_fp",
-        "localListSize": 468,
-        "abundantFloor": 0.9777
+        "localListSize": 351,
+        "abundantFloor": 0.9076
       },
       {
         "file": "nz25_app_eurasian_eagle_owl_trigger_fp",
-        "localListSize": 308,
-        "abundantFloor": 0.9741
+        "localListSize": 271,
+        "abundantFloor": 0.9495
       },
       {
         "file": "nz26_app_great_horned_owl_trigger_fp",
-        "localListSize": 205,
-        "abundantFloor": 0.8559
+        "localListSize": 263,
+        "abundantFloor": 0.8754
       },
       {
         "file": "nz27_app_northern_saw_whet_owl_trigger_fp",
-        "localListSize": 312,
-        "abundantFloor": 0.9922
+        "localListSize": 231,
+        "abundantFloor": 0.8336
       },
       {
         "file": "nz28_app_oilbird_trigger_fp",
-        "localListSize": 288,
-        "abundantFloor": 0.9697
+        "localListSize": 218,
+        "abundantFloor": 0.8496
       },
       {
         "file": "nz29_app_tawny_owl_trigger_fp",
-        "localListSize": 312,
-        "abundantFloor": 0.9857
+        "localListSize": 192,
+        "abundantFloor": 0.8369
       },
       {
         "file": "nz30_app_western_barn_owl_trigger_fp",
-        "localListSize": 310,
-        "abundantFloor": 0.9894
+        "localListSize": 245,
+        "abundantFloor": 0.7973
       },
       {
         "file": "nz31_app_black_crowned_night_heron_trigger_fp",
-        "localListSize": 220,
-        "abundantFloor": 0.9276
+        "localListSize": 242,
+        "abundantFloor": 0.7384
       },
       {
         "file": "nz32_app_blue_jay_trigger_fp",
-        "localListSize": 296,
-        "abundantFloor": 0.9972
+        "localListSize": 238,
+        "abundantFloor": 0.9443
       },
       {
         "file": "nz33_app_common_hoopoe_trigger_fp",
-        "localListSize": 316,
-        "abundantFloor": 0.9307
+        "localListSize": 309,
+        "abundantFloor": 0.8885
       },
       {
         "file": "nz34_app_domestic_dog_trigger_fp",
-        "localListSize": 338,
-        "abundantFloor": 0.9683
+        "localListSize": 306,
+        "abundantFloor": 0.8684
       },
       {
         "file": "nz35_app_eurasian_bittern_trigger_fp",
-        "localListSize": 288,
-        "abundantFloor": 0.9397
+        "localListSize": 211,
+        "abundantFloor": 0.8584
       },
       {
         "file": "nz36_app_fireworks_trigger_fp",
-        "localListSize": 294,
-        "abundantFloor": 0.7678
+        "localListSize": 260,
+        "abundantFloor": 0.6625
       },
       {
         "file": "nz37_app_great_blue_heron_trigger_fp",
-        "localListSize": 353,
-        "abundantFloor": 0.9699
+        "localListSize": 269,
+        "abundantFloor": 0.9483
       },
       {
         "file": "nz38_app_great_cormorant_trigger_fp",
-        "localListSize": 390,
-        "abundantFloor": 0.9918
+        "localListSize": 262,
+        "abundantFloor": 0.945
       },
       {
         "file": "nz39_app_little_bittern_trigger_fp",
-        "localListSize": 278,
-        "abundantFloor": 0.9895
+        "localListSize": 168,
+        "abundantFloor": 0.9109
       },
       {
         "file": "nz40_app_mute_swan_trigger_fp",
-        "localListSize": 243,
-        "abundantFloor": 0.9412
+        "localListSize": 237,
+        "abundantFloor": 0.9443
       },
       {
         "file": "nz41_app_northern_raven_trigger_fp",
-        "localListSize": 213,
-        "abundantFloor": 0.9511
+        "localListSize": 222,
+        "abundantFloor": 0.9141
       },
       {
         "file": "nz42_app_red_fox_trigger_fp",
-        "localListSize": 224,
-        "abundantFloor": 0.9719
+        "localListSize": 207,
+        "abundantFloor": 0.9164
       },
       {
         "file": "nz43_app_rock_dove_trigger_fp",
-        "localListSize": 368,
-        "abundantFloor": 0.9937
+        "localListSize": 267,
+        "abundantFloor": 0.9174
       },
       {
         "file": "nz44_app_train_trigger_fp",
-        "localListSize": 337,
-        "abundantFloor": 0.9942
+        "localListSize": 274,
+        "abundantFloor": 0.9421
       },
       {
         "file": "nz45_app_trumpeter_swan_trigger_fp",
-        "localListSize": 267,
-        "abundantFloor": 0.9155
+        "localListSize": 245,
+        "abundantFloor": 0.7392
       },
       {
         "file": "nz46_app_barred_owl_trigger_fp",
-        "localListSize": 281,
-        "abundantFloor": 0.9692
+        "localListSize": 211,
+        "abundantFloor": 0.9192
       },
       {
         "file": "nz47_app_common_pheasant_trigger_fp",
-        "localListSize": 275,
-        "abundantFloor": 0.952
+        "localListSize": 200,
+        "abundantFloor": 0.803
       },
       {
         "file": "nz48_app_eastern_screech_owl_trigger_fp",
-        "localListSize": 431,
-        "abundantFloor": 0.9878
+        "localListSize": 265,
+        "abundantFloor": 0.921
       },
       {
         "file": "nz49_app_great_horned_owl_trigger_fp",
-        "localListSize": 277,
-        "abundantFloor": 0.9742
+        "localListSize": 240,
+        "abundantFloor": 0.9022
       },
       {
         "file": "nz50_app_northern_saw_whet_owl_trigger_fp",
-        "localListSize": 348,
-        "abundantFloor": 0.9674
+        "localListSize": 278,
+        "abundantFloor": 0.9076
       },
       {
         "file": "nz51_app_oilbird_trigger_fp",
-        "localListSize": 274,
-        "abundantFloor": 0.9935
+        "localListSize": 172,
+        "abundantFloor": 0.9324
       },
       {
         "file": "nz52_app_western_barn_owl_trigger_fp",
-        "localListSize": 331,
-        "abundantFloor": 0.988
+        "localListSize": 219,
+        "abundantFloor": 0.7318
       },
       {
         "file": "nz53_app_common_hoopoe_trigger_fp",
-        "localListSize": 288,
-        "abundantFloor": 0.9746
+        "localListSize": 287,
+        "abundantFloor": 0.9506
       },
       {
         "file": "nz54_app_fireworks_trigger_fp",
-        "localListSize": 311,
-        "abundantFloor": 0.9823
+        "localListSize": 235,
+        "abundantFloor": 0.9382
       },
       {
         "file": "nz55_app_little_bittern_trigger_fp",
-        "localListSize": 320,
-        "abundantFloor": 0.8764
+        "localListSize": 324,
+        "abundantFloor": 0.9554
       },
       {
         "file": "nz56_app_mute_swan_trigger_fp",
-        "localListSize": 391,
-        "abundantFloor": 0.9622
+        "localListSize": 334,
+        "abundantFloor": 0.9333
       },
       {
         "file": "nz57_app_northern_raven_trigger_fp",
-        "localListSize": 191,
-        "abundantFloor": 0.9462
+        "localListSize": 158,
+        "abundantFloor": 0.8046
       },
       {
         "file": "nz58_app_common_pheasant_trigger_fp",
-        "localListSize": 312,
-        "abundantFloor": 0.9796
+        "localListSize": 242,
+        "abundantFloor": 0.9106
       }
     ]
   },
@@ -2619,7 +2619,7 @@
       },
       "noiseBirdSpecies": 3,
       "noiseClipsWithBird": 3,
-      "otherClassDetections": 3,
+      "otherClassDetections": 4,
       "perFile": [
         {
           "file": "ss01_na_east_dawn",
@@ -3577,7 +3577,7 @@
     "reportedRaw": 25,
     "reportedWithBlacklist": 16,
     "reportedByPipeline": {
-      "geoAdaptive": 2,
+      "geoAdaptive": 3,
       "off": 3
     },
     "classesNotInModel": [],
@@ -3794,6 +3794,7 @@
         "maxScoreAdjusted": 0.5596,
         "sensitivityToSuppress": 0.53,
         "reportedByPipeline": {
+          "geoAdaptive": 0.5596,
           "off": 0.5596
         }
       },
@@ -4391,9 +4392,9 @@
       "file": "nz54_app_fireworks_trigger_fp",
       "windows": 5,
       "knownFalsePositive": true,
-      "topBird": "Tawny Owl",
-      "topBirdScore": 0.0122,
-      "topBirdScoreAdjusted": 0.0074
+      "topBird": "Bermuda Petrel",
+      "topBirdScore": 0.0315,
+      "topBirdScoreAdjusted": 0.0315
     },
     {
       "file": "nz55_app_little_bittern_trigger_fp",
