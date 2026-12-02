@@ -65,3 +65,4 @@ See the [Developer Getting Started](getting-started.md) guide for environment se
 - [Building](building.md) — Build commands and release notes
 - [Build Performance](build-performance.md) — why Windows builds are slow, what helped, what not to touch
 - [Releasing](releasing.md) — Version bumping and release process
+- [Third-Party Dependencies](dependencies.md) — Supply chain policy: adding, locking, updating, and watching packages

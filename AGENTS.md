@@ -110,6 +110,15 @@ This file is for coding agents working in this repository.
 - After changing a model, the score blacklist, a default threshold, the pooling defaults, a location filter, or audio decoding, ask the user for approval (it is an integration test), run the evaluation on Windows, show the `compare` output to the user, and record the new baseline with `dart tools/testset_report.dart accept` in the same change. `flutter test` fails while the baseline belongs to other models or tuning.
 - Never loosen a tolerance or the checks in `test/support/testset/testset_report.dart` to make a change pass, and never change the blacklist from the report alone: it is evidence for which species to check with field recordings.
 
+## Third-Party Dependencies
+
+- Follow `docs/developer/dependencies.md` for anything that adds, updates, or downloads third-party code.
+- Before proposing a package, check publisher, maintenance, transitive packages in the `pubspec.lock` diff, native code, and build-time downloads, and state the result.
+- Never widen a version pin, remove a hash (`pubspec.lock`, `distributionSha256Sum`, `ONNXRUNTIME_NUPKG_SHA256`), replace an action's commit SHA with a tag, or drop `--enforce-lockfile` to make a build pass. A failing lock means the build would use unreviewed code: find out what changed and tell the user.
+- Do not adopt a release younger than 7 days unless it fixes a vulnerability that affects the app.
+- If a download source is gone or its hash changed, use only another official channel of the same publisher, verify the publisher's signature, and pin the hash. Never use a mirror, fork, or re-upload.
+- Do not vendor or fork a third-party plugin to fix it.
+
 ## Audio, Maps, and Runtime Safety
 
 - Do not use Picture.toImageSync() for spectrogram rendering.

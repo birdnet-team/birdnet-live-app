@@ -112,22 +112,37 @@ NEON path that the switch forces on SME devices too. The switch itself is
 verified from the 1.28.0 sources above and from the key string in the binary,
 not from a device that cannot reach the kernels.
 
-## Windows: the runtime version is pinned in `windows/CMakeLists.txt`
+## Windows: the runtime comes from NuGet, pinned in `windows/CMakeLists.txt`
 
-On Windows the plugin downloads a prebuilt ONNX Runtime at CMake configure time
-and only applies its own default when `ONNXRUNTIME_VERSION` is empty.
-`flutter_onnxruntime` ≤ 1.8.x stored that variable in the CMake **cache**
-(`ONNXRUNTIME_VERSION:STRING=1.22.0` in `build/windows/x64/CMakeCache.txt`), so
-after the 1.9.0 bump an incremental build silently kept linking 1.22.0 — the
-shipped `onnxruntime.dll` still reported `1.22.20250508`. The app therefore
-sets `ONNXRUNTIME_VERSION` itself in `windows/CMakeLists.txt`, before the
-generated plugin rules are included; a normal variable takes precedence over
-any cached value, so the pin holds on dirty and clean build trees alike. When
-bumping the plugin, update that line to the default the new plugin version
-ships (`windows/CMakeLists.txt` in the plugin's pub cache directory) and confirm
-the configure output says `ONNX Runtime version set to: <expected>`. Windows x64
-has no KleidiAI, so the switch is inert there; the version still matters for
-parity with Android.
+On Windows the plugin downloads a prebuilt ONNX Runtime from the
+`microsoft/onnxruntime` GitHub releases at CMake configure time. That
+repository has returned 404 since mid-November 2026 (the NuGet, Maven, and
+CocoaPods packages stayed online), which failed the Windows job of the v1.4.0
+release build with `ONNX Runtime extraction directory doesn't exist`.
+
+`windows/CMakeLists.txt` therefore fetches the runtime itself, before the
+generated plugin rules are included:
+
+- it downloads `Microsoft.ML.OnnxRuntime` from `api.nuget.org`, checks the
+  package against a fixed SHA-256, and unpacks the headers plus the win-x64
+  `onnxruntime.dll`/`onnxruntime.lib` into
+  `build/windows/x64/onnxruntime-<version>/`;
+- it hands that directory to the plugin through `ONNXRUNTIME_ROOT_DIR`,
+  `ONNXRUNTIME_LIBRARY`, and `ONNXRUNTIME_INCLUDE_DIR`, the plugin's own
+  "system ONNX Runtime" inputs, which it checks before downloading anything.
+  They are forced cache entries, so a dirty build tree cannot keep linking a
+  runtime an earlier configure found (plugin versions up to 1.8.x cached
+  `ONNXRUNTIME_VERSION`, which once quietly shipped 1.22.0);
+- it installs `onnxruntime.dll` next to the executable, because the plugin only
+  bundles the DLL when it downloaded the runtime itself.
+
+The version is **1.28.0**, the same ONNX Runtime the pinned plugin ships on
+Android. (The plugin's Windows default is 1.28.3, a patch release that is not
+on NuGet.) Windows x64 has no KleidiAI, so the switch is inert
+there. When bumping the plugin, set `ONNXRUNTIME_VERSION` to the new Android
+runtime version, update `ONNXRUNTIME_NUPKG_SHA256` to the hash of that package,
+and confirm the version of `build/windows/x64/runner/Release/onnxruntime.dll`
+(file properties) after a build.
 
 ## Re-check procedure
 

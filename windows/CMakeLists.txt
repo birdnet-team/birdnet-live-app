@@ -54,15 +54,68 @@ add_subdirectory(${FLUTTER_MANAGED_DIR})
 add_subdirectory("runner")
 
 
-# ONNX Runtime version for the flutter_onnxruntime plugin's Windows build.
-# The plugin downloads a prebuilt runtime at configure time and only applies
-# its own default when this variable is empty. Plugin versions up to 1.8.x
-# stored the version in the CMake cache, so an incremental build would
-# otherwise keep linking whatever runtime the cache remembers (this quietly
-# shipped 1.22.0 after the plugin had moved on to 1.28.x). A normal variable
-# set here takes precedence over any cached value. Keep it at the default the
-# pinned plugin version ships with; see docs/developer/onnxruntime-pin.md.
-set(ONNXRUNTIME_VERSION "1.28.3")
+# ONNX Runtime for the flutter_onnxruntime plugin's Windows build.
+# The plugin would download a prebuilt runtime from the microsoft/onnxruntime
+# GitHub releases at configure time. That repository has been unavailable
+# since November 2026, so the runtime comes from Microsoft's NuGet package
+# instead and is handed to the plugin through its "system ONNX Runtime"
+# variables, which it checks before it tries to download anything. The package
+# is verified against a fixed hash. Keep the version equal to the ONNX Runtime
+# the pinned plugin version ships on Android; see
+# docs/developer/onnxruntime-pin.md.
+set(ONNXRUNTIME_VERSION "1.28.0")
+set(ONNXRUNTIME_NUPKG_SHA256
+    "769d1d3ea8ab6cd69f737c9dd4d4462aa4ad0ccfa106eaf506efc40d7bead5db")
+set(ONNXRUNTIME_ROOT "${CMAKE_BINARY_DIR}/onnxruntime-${ONNXRUNTIME_VERSION}")
+set(ONNXRUNTIME_DLL "${ONNXRUNTIME_ROOT}/lib/onnxruntime.dll")
+
+if(NOT EXISTS "${ONNXRUNTIME_DLL}"
+   OR NOT EXISTS "${ONNXRUNTIME_ROOT}/lib/onnxruntime.lib"
+   OR NOT EXISTS "${ONNXRUNTIME_ROOT}/include/onnxruntime_cxx_api.h")
+  set(ONNXRUNTIME_NUPKG "${CMAKE_BINARY_DIR}/onnxruntime-${ONNXRUNTIME_VERSION}.nupkg")
+  set(ONNXRUNTIME_UNPACK_DIR "${CMAKE_BINARY_DIR}/onnxruntime-nupkg")
+  message(STATUS "Downloading ONNX Runtime ${ONNXRUNTIME_VERSION} from NuGet...")
+  file(DOWNLOAD
+    "https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime/${ONNXRUNTIME_VERSION}/microsoft.ml.onnxruntime.${ONNXRUNTIME_VERSION}.nupkg"
+    "${ONNXRUNTIME_NUPKG}"
+    EXPECTED_HASH SHA256=${ONNXRUNTIME_NUPKG_SHA256}
+    TLS_VERIFY ON
+    STATUS ONNXRUNTIME_DOWNLOAD_STATUS)
+  list(GET ONNXRUNTIME_DOWNLOAD_STATUS 0 ONNXRUNTIME_DOWNLOAD_CODE)
+  if(NOT ONNXRUNTIME_DOWNLOAD_CODE EQUAL 0)
+    file(REMOVE "${ONNXRUNTIME_NUPKG}")
+    message(FATAL_ERROR
+      "ONNX Runtime download failed: ${ONNXRUNTIME_DOWNLOAD_STATUS}")
+  endif()
+
+  # A .nupkg is a zip archive; extract only what the Windows x64 build needs.
+  file(REMOVE_RECURSE "${ONNXRUNTIME_UNPACK_DIR}" "${ONNXRUNTIME_ROOT}")
+  file(MAKE_DIRECTORY "${ONNXRUNTIME_UNPACK_DIR}")
+  execute_process(
+    COMMAND ${CMAKE_COMMAND} -E tar xf "${ONNXRUNTIME_NUPKG}"
+            build/native/include runtimes/win-x64/native
+    WORKING_DIRECTORY "${ONNXRUNTIME_UNPACK_DIR}"
+    RESULT_VARIABLE ONNXRUNTIME_UNPACK_RESULT)
+  if(NOT ONNXRUNTIME_UNPACK_RESULT EQUAL 0)
+    message(FATAL_ERROR "Could not unpack ${ONNXRUNTIME_NUPKG}")
+  endif()
+  file(COPY "${ONNXRUNTIME_UNPACK_DIR}/build/native/include"
+       DESTINATION "${ONNXRUNTIME_ROOT}")
+  file(COPY "${ONNXRUNTIME_UNPACK_DIR}/runtimes/win-x64/native/onnxruntime.dll"
+            "${ONNXRUNTIME_UNPACK_DIR}/runtimes/win-x64/native/onnxruntime.lib"
+       DESTINATION "${ONNXRUNTIME_ROOT}/lib")
+  file(REMOVE_RECURSE "${ONNXRUNTIME_UNPACK_DIR}")
+  file(REMOVE "${ONNXRUNTIME_NUPKG}")
+endif()
+
+# Forced cache entries: the plugin reads these through find_library/find_path,
+# which keep whatever an earlier configure cached.
+set(ONNXRUNTIME_ROOT_DIR "${ONNXRUNTIME_ROOT}" CACHE PATH
+    "ONNX Runtime root directory" FORCE)
+set(ONNXRUNTIME_LIBRARY "${ONNXRUNTIME_ROOT}/lib/onnxruntime.lib" CACHE FILEPATH
+    "ONNX Runtime library" FORCE)
+set(ONNXRUNTIME_INCLUDE_DIR "${ONNXRUNTIME_ROOT}/include" CACHE PATH
+    "ONNX Runtime include directory" FORCE)
 
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.
@@ -105,6 +158,10 @@ if(PLUGIN_BUNDLED_LIBRARIES)
     DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
     COMPONENT Runtime)
 endif()
+
+# The plugin bundles onnxruntime.dll only when it downloaded the runtime itself.
+install(FILES "${ONNXRUNTIME_DLL}" DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
+  COMPONENT Runtime)
 
 # Copy the native assets provided by the build.dart from all packages.
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")

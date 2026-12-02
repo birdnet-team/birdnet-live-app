@@ -16,7 +16,7 @@ runs:
   using: composite
   steps:
     - name: Remove conflicting asset names
-      uses: actions/github-script@v8
+      uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
       env:
         RELEASE_FILES: ${{ inputs.files }}
         RELEASE_TAG: ${{ inputs.tag-name }}
@@ -50,7 +50,7 @@ runs:
           }
 
     - name: Upload files
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
       with:
         tag_name: ${{ inputs.tag-name }}
         token: ${{ inputs.token }}
