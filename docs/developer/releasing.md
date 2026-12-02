@@ -38,7 +38,11 @@ version heading and group them into Added / Changed / Fixed.
    temporal pooling, a location filter, or audio decoding, run the
    [test set evaluation](test-set.md) on Windows. It must pass against the
    committed baseline, or the new baseline must be part of the release.
-7. Sanity-check the app on a physical Android device with `flutter run
+7. Review the dependency changes since the last release as a whole
+   (`git diff <previous tag> -- pubspec.lock`) and confirm that the last
+   weekly CI run is green; see
+   [Third-Party Dependencies](dependencies.md).
+8. Sanity-check the app on a physical Android device with `flutter run
    --release` (the release build behaves differently from debug for ONNX
    Runtime memory mapping and ProGuard). Launch it cold at least once: R8
    breakage surfaces at process start, before any Flutter code runs, and a

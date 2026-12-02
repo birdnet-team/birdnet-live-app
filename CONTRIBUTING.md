@@ -108,6 +108,8 @@ App-wide infrastructure lives in `lib/core/`, shared models, providers, and widg
 
 BirdNET Live runs entirely on-device. Prefer a small, purpose-built solution over a third-party package that does much more than the task needs. Only propose a new package after checking that it neither accesses private user data nor communicates with the internet, and explain in the pull request why it is needed.
 
+Versions are locked: CI installs exactly what `pubspec.lock` lists and fails otherwise, so commit the lock file changes that belong to your pull request and nothing else. Package updates wait until a release has been public for 7 days. The full policy, including what to check before adding or updating a package, is in `docs/developer/dependencies.md`.
+
 ### Settings
 
 When you add or change a setting:

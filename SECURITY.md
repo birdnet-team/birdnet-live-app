@@ -38,3 +38,5 @@ This security policy covers:
 Out of scope:
 - The BirdNET model itself (report to Cornell Lab)
 - Third-party dependencies (report to respective maintainers)
+
+How the project selects, locks, and monitors third-party packages is described in [docs/developer/dependencies.md](docs/developer/dependencies.md). If you believe a dependency the app ships is compromised, report it to the address above.

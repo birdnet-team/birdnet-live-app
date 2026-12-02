@@ -28,6 +28,7 @@
 
 - Use American English in code, comments, docs, and UI strings.
 - Read `AGENTS.md` and `CONTRIBUTING.md`; their rules apply here too, including the full checklist for adding a new language.
+- Third-party code follows `docs/developer/dependencies.md`: never widen a pin, remove a hash, or drop `--enforce-lockfile` to make a build pass, and never fetch a dependency from a mirror or fork.
 - Keep user-facing strings in all 13 locales: `en`, `de`, `cs`, `es`, `fr`, `it`, `pt`, `nl`, `nb`, `pl`, `ru`, `zh`, `ko`.
 - Use `l10n.keyName` in widgets; after ARB edits run `flutter gen-l10n` and ensure 0 untranslated messages.
 - Keep technical terms in English across locales: Point Count, Survey, Session, Live Mode, WAV, FLAC, CSV, JSON, GPX, Raven Selection Table, Smart.
