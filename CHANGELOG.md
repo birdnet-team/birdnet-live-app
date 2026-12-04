@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. Tap the credit to open the license, or the photo's page for Macaulay Library photos. The About screen says where the species photos come from (#343).
+- The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. Tap the credit to open the license, or the photo's page for Macaulay Library photos. The About screen says where the species photos come from, and the HTML report credits the photo on each species card (#343).
 
 ## [1.4.0] - 2026-12-01
 
