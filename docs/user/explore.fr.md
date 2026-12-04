@@ -58,7 +58,7 @@ Les niveaux sont **relatifs au lieu actuel**. Ils s'adaptent à la force avec la
 La fiche peut afficher :
 
 - une image plus grande
-- le crédit de l'image
+- le crédit de l'image avec l'auteur, la licence et la source ; un appui ouvre la licence ou, pour les photos de la Macaulay Library, la page de la photo
 - les noms commun et scientifique
 - le texte descriptif fourni lorsqu'il est disponible
 - le graphique hebdomadaire des fréquences attendues

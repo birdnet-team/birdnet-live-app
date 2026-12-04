@@ -58,7 +58,7 @@ Los niveles son **relativos a la ubicación actual**. Se adaptan a la fuerza con
 El panel puede mostrar:
 
 - imagen más grande
-- crédito de la imagen
+- crédito de la imagen con autoría, licencia y fuente; al tocarlo se abre la licencia o, en las fotos de la Macaulay Library, la página de la foto
 - nombres común y científico
 - texto de descripción incluido cuando está disponible
 - gráfico semanal de frecuencia esperada

@@ -58,7 +58,7 @@ De klassen zijn **relatief ten opzichte van de huidige locatie**. Ze schalen mee
 De overlay kan het volgende tonen:
 
 - een grotere afbeelding
-- de bronvermelding van de afbeelding
+- de bronvermelding van de afbeelding met maker, licentie en bron; tikken opent de licentie of, bij foto's van de Macaulay Library, de pagina van de foto
 - de gewone en de wetenschappelijke naam
 - meegeleverde beschrijvende tekst wanneer die beschikbaar is
 - grafiek met de wekelijks verwachte frequentie

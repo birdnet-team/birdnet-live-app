@@ -58,7 +58,7 @@ Die Stufen sind **relativ zum aktuellen Standort**. Sie passen sich daran an, wi
 Die Detailansicht kann Folgendes anzeigen:
 
 - größeres Bild
-- Bildnachweis
+- Bildnachweis mit Urheberschaft, Lizenz und Quelle; ein Tippen darauf öffnet die Lizenz, bei Fotos der Macaulay Library die Seite des Fotos
 - gebräuchliche und wissenschaftliche Namen
 - mitgelieferter Beschreibungstext, sofern verfügbar
 - wöchentliches Diagramm mit der erwarteten Häufigkeit

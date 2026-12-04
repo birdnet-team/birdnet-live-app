@@ -180,6 +180,30 @@ class AboutScreen extends ConsumerWidget {
 
             const SizedBox(height: 12),
 
+            // Species photos: where they come from, and that each keeps its
+            // own license (the species details credit each one)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.aboutSpeciesPhotos,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(l10n.aboutSpeciesPhotosDescription),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
             // Funding
             Card(
               child: Padding(
