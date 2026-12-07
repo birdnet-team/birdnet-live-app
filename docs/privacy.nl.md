@@ -1,6 +1,6 @@
 # Privacybeleid voor BirdNET Live
 
-**Laatst bijgewerkt:** 29 oktober 2026
+**Laatst bijgewerkt:** 7 december 2026
 
 Dit Privacybeleid is van toepassing op **BirdNET Live** (de **app**). De app wordt ontwikkeld en aangeboden door **BirdNET-Team** (de **ontwikkelaar**, **wij** of **ons**).
 
@@ -38,6 +38,8 @@ BirdNET-Team beheert geen app-backend en ontvangt via BirdNET Live geen opnamen,
 | Weersnapshot (optioneel) | Eenmalige opname van temperatuur, neerslag, wind, bewolking en weercode per sessie wanneer **Weer opzoeken toestaan** aanstaat | Lokale JSON-sessiebestanden |
 | App-instellingen | Gebruikersvoorkeuren | SharedPreferences |
 
+Als je de back-up van je apparaat gebruikt (bijvoorbeeld de Android-back-up naar Google Drive of de iCloud-reservekopie), kan het besturingssysteem deze lokale gegevens in de back-up opnemen, onder je account bij die aanbieder.
+
 ### Meegeleverde offline gegevens
 
 Soortafbeeldingen, beschrijvingen en taxonomische gegevens zijn **in de app meegeleverd** en worden uit lokale bestanden geladen. Er worden geen netwerkverzoeken gedaan voor soortinformatie.
@@ -57,6 +59,8 @@ Verzoeken om kaarttegels zijn HTTPS GET-verzoeken naar `tile.openstreetmap.org`.
 Reverse-geocodingverzoeken sturen de breedte- en lengtegraad van de sessie via HTTPS naar `nominatim.openstreetmap.org`, samen met de BirdNET Live user-agent zoals vereist door het [Nominatim-gebruiksbeleid](https://operations.osmfoundation.org/policies/nominatim/). De opgeloste plaatsnaam wordt lokaal bij de sessie opgeslagen, zodat een sessie maar één keer wordt gegeocodeerd. Er wordt geen verzoek gedaan als de sessie geen GPS-coördinaten heeft of het apparaat offline is.
 
 Weerverzoeken sturen de breedte-/lengtegraad van de sessie en de eindtijdstempel via HTTPS naar `api.open-meteo.com`, samen met de BirdNET Live user-agent. [Open-Meteo](https://open-meteo.com/) is een gratis dienst en vereist geen account of API-sleutel. De teruggegeven weersnapshot wordt lokaal bij de sessie opgeslagen en ook weggeschreven naar de JSON-export, het `metadata.json`-blok per sessie en het HTML-rapport.
+
+Verzoeken voor plaatsnamen en weer sturen de coördinaten afgerond op twee decimalen (ongeveer 1 km); de exacte positie blijft op je apparaat.
 
 **Verwerking en bewaring door derden:** BirdNET-Team beheert deze diensten niet en ontvangt hun aanvraaggegevens niet. OpenStreetMap Foundation kan netwerktoegangsgegevens en aanvraagdetails verwerken volgens haar [Privacybeleid](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo stelt dat serverlogs van de gratis API IP-adressen en geografische coördinaten kunnen bevatten en na 90 dagen worden verwijderd; zie de [Voorwaarden en Privacy](https://open-meteo.com/en/terms). Deze aanbieders kunnen gegevens in andere landen verwerken. Teruggegeven waarden worden lokaal in de Session opgeslagen en komen alleen in een export terecht wanneer je die maakt.
 
@@ -80,9 +84,13 @@ De app gebruikt GPS-locatie voor:
 
 GPS-gegevens worden lokaal opgeslagen en alleen in exports opgenomen wanneer je een sessie expliciet deelt of exporteert. Locatietoegang vereist je toestemming en kan op elk moment worden ingetrokken via de systeeminstellingen.
 
+Als je locatietoegang altijd toestaat, legt de app tijdens een Survey je positie ook vast als het scherm uit staat of de app op de achtergrond draait. Deze track wordt lokaal opgeslagen, net als alle andere locatiegegevens.
+
 ## Gegevens exporteren
 
 Je kunt sessiegegevens exporteren in meerdere formaten (Raven Selection Tables, CSV, JSON, GPX) en onder **Instellingen → Exporteren en synchroniseren → Formaten** elke combinatie van formaten tegelijk aanvinken; de geselecteerde formaten worden samen in één ZIP gebundeld, naast de audioclips en het optionele zelfstandige HTML-rapport. Exports worden lokaal gegenereerd en gedeeld via het deelvenster van het systeem. De app uploadt geen exportgegevens naar een server, behalve naar uploadbestemmingen die je zelf hebt toegevoegd (zie hieronder).
+
+Een HTML-rapport met een kaart laadt bij het openen in een browser de kaartbibliotheek (Leaflet, van `unpkg.com`) en kaarttegels (van `tile.openstreetmap.org`). Daardoor zien die diensten het IP-adres van wie het rapport opent. Zonder internetverbinding werkt het rapport zonder kaart.
 
 ## Uploadbestemmingen
 

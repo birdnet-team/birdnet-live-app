@@ -1,6 +1,6 @@
 # BirdNET Live 隐私政策
 
-**最后更新：** 2026 年 10 月 29 日
+**最后更新：** 2026 年 12 月 7 日
 
 本隐私政策适用于 **BirdNET Live**（以下简称“**本应用**”）。本应用由 **BirdNET-Team**（以下简称“**开发者**”或“**我们**”）开发并提供。
 
@@ -38,6 +38,8 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 | 天气快照（可选） | 开启**允许天气查询**时，每个 Session 记录一次气温、降水、风力、云量和天气代码 | 本地 JSON Session 文件 |
 | 应用设置 | 用户偏好 | SharedPreferences |
 
+如果您开启了设备备份（例如 Android 备份到 Google 云端硬盘或 iCloud 云备份），操作系统可能会将这些本地数据纳入备份，存储在您在该服务商的账户下。
+
 ### 内置离线数据
 
 物种图片、描述和分类数据均**内置于应用中**，从本地资源加载。获取物种信息不会发起任何网络请求。
@@ -57,6 +59,8 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 反向地理编码请求会通过 HTTPS 将该 Session 的经纬度发送至 `nominatim.openstreetmap.org`，并按 [Nominatim 使用政策](https://operations.osmfoundation.org/policies/nominatim/)的要求附带 BirdNET Live 的 user-agent 字符串。解析出的地名会与该 Session 一起保存在本地，因此每个 Session 只会进行一次地理编码。若 Session 没有 GPS 坐标或设备处于离线状态，则不会发起请求。
 
 天气请求会通过 HTTPS 将该 Session 的经纬度和结束时间戳发送至 `api.open-meteo.com`，并附带 BirdNET Live 的 user-agent 字符串。[Open-Meteo](https://open-meteo.com/) 是免费服务，无需账号或 API 密钥。返回的天气快照会与该 Session 一起保存在本地，同时也会写入 JSON 导出文件、每个 Session 的 `metadata.json` 区块以及 HTML 报告。
+
+地名和天气请求发送的坐标会四舍五入到小数点后两位（约 1 公里）；精确位置保留在您的设备上。
 
 **第三方处理与留存：** BirdNET-Team 不运营这些服务，也不会接收相关请求数据。OpenStreetMap Foundation 可依据其[隐私政策](https://osmfoundation.org/wiki/Privacy_Policy)处理网络访问数据和请求详情。Open-Meteo 表示，其免费 API 的服务器日志可能包含 IP 地址和地理坐标，并会在 90 天后删除；请参阅其[条款与隐私说明](https://open-meteo.com/en/terms)。这些提供商可能在您所在国家或地区以外处理数据。返回的地名和天气快照保存在设备本地的 Session 记录中，只有在您主动创建导出文件时才会进入导出内容。
 
@@ -80,9 +84,13 @@ BirdNET Live 包含一些您可以选择打开的第三方网站链接 —— �
 
 GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包含在导出文件中。使用位置需要您的授权，并可随时通过系统设置撤销。
 
+如果您允许始终访问位置信息，应用在 Survey 期间也会在屏幕关闭或后台运行时记录您的位置。该轨迹与其他所有位置数据一样保存在本地。
+
 ## 数据导出
 
 您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。
+
+包含地图的 HTML 报告在浏览器中打开时，会加载地图库（Leaflet，来自 `unpkg.com`）和地图瓦片（来自 `tile.openstreetmap.org`），因此这些服务会获知打开报告者的 IP 地址。没有网络连接时，报告仍可打开，只是不显示地图。
 
 ## 上传目标
 

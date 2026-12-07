@@ -1,6 +1,6 @@
 # Política de Privacidad de BirdNET Live
 
-**Última actualización:** 29 de octubre de 2026
+**Última actualización:** 7 de diciembre de 2026
 
 Esta Política de Privacidad se aplica a **BirdNET Live** (la **app**). La app es desarrollada y ofrecida por **BirdNET-Team** (el **desarrollador**, **nosotros** o **nuestro**).
 
@@ -38,6 +38,8 @@ BirdNET-Team no opera un backend para la app y no recibe a través de BirdNET Li
 | Instantánea meteorológica (opcional) | Captura puntual de temperatura, precipitación, viento, nubosidad y código del tiempo por sesión cuando **Permitir consulta del clima** está activo | Archivos JSON de sesión locales |
 | Ajustes de la app | Preferencias del usuario | SharedPreferences |
 
+Si activa la copia de seguridad del dispositivo (por ejemplo, la copia de seguridad de Android en Google Drive o la copia de seguridad de iCloud), el sistema operativo puede incluir estos datos locales en la copia, bajo su cuenta con ese proveedor.
+
 ### Datos offline integrados
 
 Las imágenes, descripciones y datos taxonómicos de las especies están **integrados en la app** y se cargan desde recursos locales. No se realizan solicitudes de red para obtener información de especies.
@@ -57,6 +59,8 @@ Las solicitudes de mosaicos de mapa son solicitudes HTTPS GET a `tile.openstreet
 Las solicitudes de geocodificación inversa envían la latitud y longitud de la sesión a `nominatim.openstreetmap.org` por HTTPS, junto con el user-agent de BirdNET Live tal como exige la [Política de uso de Nominatim](https://operations.osmfoundation.org/policies/nominatim/). El nombre de lugar resuelto se almacena localmente con la sesión, de modo que una sesión solo se geocodifica una vez. No se realiza ninguna solicitud si la sesión no tiene coordenadas GPS o el dispositivo está sin conexión.
 
 Las solicitudes meteorológicas envían la latitud/longitud de la sesión y la marca temporal de fin a `api.open-meteo.com` por HTTPS, junto con el user-agent de BirdNET Live. [Open-Meteo](https://open-meteo.com/) es un servicio gratuito y no requiere ni cuenta ni clave API. La instantánea meteorológica devuelta se almacena localmente con la sesión y también se escribe en la exportación JSON, en el bloque `metadata.json` por sesión y en el informe HTML.
+
+Las solicitudes de nombre de lugar y de tiempo meteorológico envían las coordenadas redondeadas a dos decimales (aprox. 1 km); la posición exacta permanece en su dispositivo.
 
 **Tratamiento y retención por terceros:** BirdNET-Team no opera estos servicios ni recibe los datos de sus solicitudes. OpenStreetMap Foundation puede tratar datos de acceso a la red y detalles de las solicitudes conforme a su [Política de Privacidad](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo indica que los registros de su API gratuita pueden contener direcciones IP y coordenadas geográficas y que se eliminan tras 90 días; consulte sus [Términos y Privacidad](https://open-meteo.com/en/terms). Estos proveedores pueden tratar datos en otros países. Los valores devueltos se guardan localmente en la Session y solo se incluyen en una exportación cuando usted la crea.
 
@@ -80,9 +84,13 @@ La app usa la ubicación GPS para:
 
 Los datos GPS se almacenan localmente y se incluyen en las exportaciones solo cuando usted comparte o exporta explícitamente una sesión. El acceso a la ubicación requiere su permiso y puede revocarse en cualquier momento desde los ajustes del sistema.
 
+Si permite el acceso a la ubicación en todo momento, la app también registra su posición durante un Survey con la pantalla apagada o en segundo plano. Este recorrido se almacena localmente como el resto de los datos de ubicación.
+
 ## Exportación de datos
 
 Puede exportar los datos de sesión en varios formatos (Raven Selection Tables, CSV, JSON, GPX) y marcar cualquier combinación de formatos a la vez bajo **Ajustes → Exportación y sincronización → Formatos**; los formatos seleccionados se agrupan en un único ZIP junto con los clips de audio y el informe HTML autónomo opcional. Las exportaciones se generan localmente y se comparten mediante la hoja de compartir del sistema. La app no sube los datos de exportación a ningún servidor, salvo a los destinos de subida que usted mismo haya añadido (véase más abajo).
+
+Un informe HTML que contiene un mapa carga, al abrirse en un navegador, la biblioteca de mapas (Leaflet, desde `unpkg.com`) y teselas de mapa (desde `tile.openstreetmap.org`), lo que revela a esos servicios la dirección IP de quien lo abre. Sin conexión a internet, el informe funciona sin el mapa.
 
 ## Destinos de subida
 

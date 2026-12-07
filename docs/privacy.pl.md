@@ -1,6 +1,6 @@
 # Polityka prywatności BirdNET Live
 
-**Ostatnia aktualizacja:** 29 października 2026 r.
+**Ostatnia aktualizacja:** 7 grudnia 2026 r.
 
 Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). Aplikacja jest rozwijana i oferowana przez **BirdNET-Team** (dalej **deweloper** lub **my**).
 
@@ -38,6 +38,8 @@ BirdNET-Team nie prowadzi zaplecza serwerowego aplikacji i nie otrzymuje za poś
 | Migawka pogody (opcjonalnie) | Jednorazowy zapis temperatury, opadów, wiatru, zachmurzenia i kodu pogody na sesję, gdy **Zezwalaj na pobieranie pogody** jest włączone | Lokalne pliki JSON sesji |
 | Ustawienia aplikacji | Preferencje użytkownika | SharedPreferences |
 
+Jeśli korzystasz z kopii zapasowej urządzenia (np. kopii zapasowej Androida na Dysku Google lub kopii w iCloud), system operacyjny może dołączyć te lokalne dane do kopii zapasowej na Twoim koncie u tego dostawcy.
+
 ### Dołączone dane offline
 
 Zdjęcia gatunków, opisy i dane taksonomiczne są **dołączone do aplikacji** i ładowane z lokalnych zasobów. Nie są wykonywane żadne żądania sieciowe w celu pobrania informacji o gatunkach.
@@ -57,6 +59,8 @@ Aplikacja może uzyskiwać dostęp do następujących zasobów zewnętrznych. Ka
 Żądania odwrotnego geokodowania wysyłają szerokość i długość geograficzną sesji do `nominatim.openstreetmap.org` przez HTTPS, wraz z user-agentem BirdNET Live zgodnie z [Zasadami korzystania z Nominatim](https://operations.osmfoundation.org/policies/nominatim/). Rozpoznana nazwa miejsca jest zapisywana lokalnie z sesją, więc każda sesja jest geokodowana tylko raz. Żadne żądanie nie jest wysyłane, jeśli sesja nie ma współrzędnych GPS lub urządzenie jest offline.
 
 Żądania pogody wysyłają szerokość/długość geograficzną sesji i znacznik czasu zakończenia do `api.open-meteo.com` przez HTTPS, wraz z user-agentem BirdNET Live. [Open-Meteo](https://open-meteo.com/) to bezpłatna usługa, która nie wymaga konta ani klucza API. Zwrócona migawka pogody jest zapisywana lokalnie z sesją, a także zapisywana w eksporcie JSON, bloku `metadata.json` sesji oraz raporcie HTML.
+
+Zapytania o nazwę miejsca i pogodę wysyłają współrzędne zaokrąglone do dwóch miejsc po przecinku (ok. 1 km); dokładna pozycja pozostaje na Twoim urządzeniu.
 
 **Przetwarzanie i przechowywanie przez strony trzecie:** BirdNET-Team nie obsługuje tych usług ani nie otrzymuje danych z ich żądań. OpenStreetMap Foundation może przetwarzać dane dostępu do sieci i szczegóły żądań zgodnie ze swoją [Polityką prywatności](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo podaje, że logi bezpłatnego API mogą zawierać adresy IP i współrzędne geograficzne i są usuwane po 90 dniach; zobacz [Warunki i Prywatność](https://open-meteo.com/en/terms). Dostawcy mogą przetwarzać dane w innych krajach. Zwrócone wartości są zapisywane lokalnie w Session i trafiają do eksportu tylko wtedy, gdy go utworzysz.
 
@@ -80,9 +84,13 @@ Aplikacja używa lokalizacji GPS do:
 
 Dane GPS są przechowywane lokalnie i dołączane do eksportów tylko wtedy, gdy jawnie udostępnisz lub wyeksportujesz sesję. Dostęp do lokalizacji wymaga Twojej zgody i można go cofnąć w dowolnym momencie w ustawieniach systemu.
 
+Jeśli zezwolisz na dostęp do lokalizacji przez cały czas, aplikacja podczas trybu Survey rejestruje Twoją pozycję także przy wyłączonym ekranie lub w tle. Ta trasa jest przechowywana lokalnie, tak jak wszystkie inne dane lokalizacji.
+
 ## Eksport danych
 
 Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej).
+
+Raport HTML zawierający mapę po otwarciu w przeglądarce wczytuje bibliotekę map (Leaflet z `unpkg.com`) i kafelki mapy (z `tile.openstreetmap.org`), przez co te usługi poznają adres IP osoby, która go otwiera. Bez połączenia z internetem raport działa bez mapy.
 
 ## Miejsca docelowe przesyłania
 

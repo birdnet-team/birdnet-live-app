@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů pro BirdNET Live
 
-**Poslední aktualizace:** 29. října 2026
+**Poslední aktualizace:** 7. prosince 2026
 
 Tyto zásady ochrany osobních údajů se vztahují na **BirdNET Live** (dále jen **aplikace**). Aplikaci vyvíjí a nabízí **BirdNET-Team** (dále jen **vývojář** nebo **my**).
 
@@ -38,6 +38,8 @@ BirdNET-Team neprovozuje backend aplikace a prostřednictvím BirdNET Live nepř
 | Snapshot počasí (volitelný) | Jednorázový záznam teploty, srážek, větru, oblačnosti a kódu počasí na Session, když je **Povolit načítání počasí** zapnuto | Lokální JSON soubory Sessions |
 | Nastavení | Uživatelské předvolby | SharedPreferences |
 
+Pokud používáte zálohování zařízení (například zálohu Androidu na Disk Google nebo zálohu na iCloud), může operační systém tato lokální data zahrnout do zálohy pod vaším účtem u daného poskytovatele.
+
 ### Přibalená offline data
 
 Obrázky druhů, popisy a taxonomická data jsou **přibalena v aplikaci** a načítají se z lokálních souborů. Pro informace o druzích nejsou prováděny žádné síťové požadavky.
@@ -57,6 +59,8 @@ Požadavky na mapové dlaždice jsou HTTPS GET na `tile.openstreetmap.org`. Sou�
 Reverzní geokódování odesílá lat/lon Session na `nominatim.openstreetmap.org` přes HTTPS spolu s user-agentem BirdNET Live dle [Pravidel užívání Nominatim](https://operations.osmfoundation.org/policies/nominatim/). Výsledný název místa je uložen lokálně se Session, takže se každá Session geokóduje pouze jednou.
 
 Požadavky na počasí odesílají lat/lon Session a koncový čas na `api.open-meteo.com` přes HTTPS s user-agentem BirdNET Live. [Open-Meteo](https://open-meteo.com/) je bezplatná služba a nevyžaduje účet ani API klíč. Výsledný snapshot počasí je uložen lokálně se Session a také zapsán do JSON exportu, bloku `metadata.json` dané Session a HTML reportu.
+
+Požadavky na název místa a počasí odesílají souřadnice zaokrouhlené na dvě desetinná místa (asi 1 km); přesná poloha zůstává ve vašem zařízení.
 
 **Zpracování a uchovávání třetími stranami:** BirdNET-Team tyto služby neprovozuje a nepřijímá data z jejich požadavků. OpenStreetMap Foundation může zpracovávat údaje o přístupu k síti a podrobnosti požadavků podle svých [zásad ochrany osobních údajů](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo uvádí, že protokoly bezplatného API mohou obsahovat IP adresy a zeměpisné souřadnice a jsou po 90 dnech smazány; viz [Podmínky a soukromí](https://open-meteo.com/en/terms). Poskytovatelé mohou údaje zpracovávat v jiných zemích. Vrácené hodnoty se uloží lokálně do Session a do exportu se dostanou pouze tehdy, když jej vytvoříte.
 
@@ -80,9 +84,13 @@ Aplikace používá polohu GPS pro:
 
 Data GPS jsou uložena lokálně a do exportů jsou zahrnuta pouze tehdy, když Session výslovně sdílíte nebo exportujete. Přístup k poloze vyžaduje vaše povolení a lze jej kdykoliv odvolat v nastavení systému.
 
+Pokud povolíte přístup k poloze vždy, aplikace během režimu Survey zaznamenává vaši polohu i při vypnuté obrazovce nebo na pozadí. Tato trasa se ukládá lokálně jako všechna ostatní data o poloze.
+
 ## Export dat
 
 Data Session lze exportovat ve více formátech (Raven Selection Tables, CSV, JSON, GPX); pod **Nastavení → Export a synchronizace → Formáty** můžete zaškrtnout libovolnou kombinaci formátů naráz. Vybrané formáty jsou sbaleny do jediného ZIPu spolu s audio klipy a volitelným samostatným HTML reportem. Exporty se generují lokálně a sdílejí přes systémový panel sdílení. Aplikace nenahrává žádná exportovaná data na server, s výjimkou cílů nahrávání, které jste si sami přidali (viz níže).
+
+HTML report s mapou při otevření v prohlížeči načte mapovou knihovnu (Leaflet z `unpkg.com`) a mapové dlaždice (z `tile.openstreetmap.org`), čímž se těmto službám odhalí IP adresa toho, kdo report otevře. Bez připojení k internetu report funguje bez mapy.
 
 ## Cíle nahrávání
 
