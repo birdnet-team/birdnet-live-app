@@ -1,6 +1,6 @@
 # Personvernerklæring for BirdNET Live
 
-**Sist oppdatert:** 29. oktober 2026
+**Sist oppdatert:** 7. desember 2026
 
 Denne personvernerklæringen gjelder for **BirdNET Live** (**appen**). Appen utvikles og tilbys av **BirdNET-Team** (**utvikleren**, **vi** eller **oss**).
 
@@ -38,6 +38,8 @@ BirdNET-Team driver ingen serverløsning for appen og mottar ikke opptakene dine
 | Værøyeblikksbilde (valgfritt) | Engangsregistrering av temperatur, nedbør, vind, skydekke og værkode per Session når **Tillat væroppslag** er på | Lokale JSON-filer for Session |
 | Appinnstillinger | Brukerinnstillinger | SharedPreferences |
 
+Hvis du bruker sikkerhetskopiering av enheten (for eksempel Android-sikkerhetskopi til Google Disk eller iCloud-sikkerhetskopi), kan operativsystemet ta med disse lokale dataene i sikkerhetskopien, under kontoen din hos den leverandøren.
+
 ### Data som følger med appen
 
 Artsbilder, beskrivelser og taksonomidata er **inkludert i appen** og lastes fra lokale ressurser. Det gjøres ingen nettverksforespørsler for artsinformasjon.
@@ -57,6 +59,8 @@ Kartflisforespørsler er HTTPS GET-forespørsler til `tile.openstreetmap.org`. F
 Forespørsler om omvendt geokoding sender Session-ens bredde- og lengdegrad til `nominatim.openstreetmap.org` over HTTPS, sammen med BirdNET Live-user-agent-strengen som kreves av [retningslinjene for bruk av Nominatim](https://operations.osmfoundation.org/policies/nominatim/). Det returnerte stedsnavnet lagres lokalt i Session-en, slik at hver Session bare geokodes én gang. Ingen forespørsel gjøres hvis Session-en mangler GPS-koordinater eller enheten er uten nett.
 
 Værforespørsler sender Session-ens bredde- og lengdegrad og sluttidspunkt til `api.open-meteo.com` over HTTPS, sammen med BirdNET Live-user-agent-strengen. [Open-Meteo](https://open-meteo.com/) er en gratis tjeneste og krever verken konto eller API-nøkkel. Det returnerte værøyeblikksbildet lagres lokalt i Session-en og skrives også til JSON-eksporten, Session-ens `metadata.json`-blokk og HTML-rapporten.
+
+Forespørsler om stedsnavn og vær sender koordinatene avrundet til to desimaler (omtrent 1 km); den nøyaktige posisjonen blir på enheten din.
 
 **Tredjepartsbehandling og lagring:** BirdNET-Team driver ikke disse tjenestene og mottar ikke forespørselsdataene deres. OpenStreetMap Foundation kan behandle nettverkstilgangsdata og forespørselsdetaljer i henhold til sin [personvernerklæring](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo opplyser at webserverlogger for det gratis API-et kan inneholde IP-adresser og geografiske koordinater, og at loggene slettes etter 90 dager. Se deres [vilkår og personverninformasjon](https://open-meteo.com/en/terms). Leverandørene kan behandle data i andre land enn ditt. Returnerte stedsnavn og værdata lagres lokalt i Session-en og blir bare med i en eksport når du oppretter den.
 
@@ -80,9 +84,13 @@ Appen bruker GPS-posisjon til:
 
 GPS-data lagres lokalt og tas bare med i eksporter når du uttrykkelig deler eller eksporterer en Session. Posisjonstilgang krever tillatelse fra deg og kan når som helst trekkes tilbake i systeminnstillingene.
 
+Hvis du tillater posisjonstilgang hele tiden, registrerer appen også posisjonen din under en Survey når skjermen er av eller appen er i bakgrunnen. Dette sporet lagres lokalt som alle andre posisjonsdata.
+
 ## Dataeksport
 
 Du kan eksportere Session-data i flere formater (Raven Selection Tables, CSV, JSON, GPX) og velge en hvilken som helst kombinasjon under **Innstillinger → Eksport og synk → Formater**. De valgte formatene samles i én ZIP-fil sammen med eventuelle lydklipp og den valgfrie HTML-rapporten. Eksporter opprettes lokalt og deles via systemets delingsmeny. Appen laster ikke opp eksportdata til noen server, bortsett fra til opplastingsmål du selv har lagt til (se nedenfor).
+
+En HTML-rapport med kart laster inn kartbiblioteket (Leaflet, fra `unpkg.com`) og kartfliser (fra `tile.openstreetmap.org`) når den åpnes i en nettleser, slik at disse tjenestene ser IP-adressen til den som åpner rapporten. Uten internettforbindelse fungerer rapporten uten kart.
 
 ## Opplastingsmål
 

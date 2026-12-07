@@ -1,6 +1,6 @@
 # Política de Privacidade do BirdNET Live
 
-**Última atualização:** 29 de outubro de 2026
+**Última atualização:** 7 de dezembro de 2026
 
 Esta Política de Privacidade se aplica ao **BirdNET Live** (o **app**). O app é desenvolvido e oferecido por **BirdNET-Team** (o **desenvolvedor**, **nós** ou **nosso**).
 
@@ -38,6 +38,8 @@ O BirdNET-Team não opera um backend do app e não recebe pelo BirdNET Live suas
 | Snapshot do clima (opcional) | Captura única de temperatura, precipitação, vento, nuvens e código do tempo por sessão quando **Permitir consulta de clima** está ativo | Arquivos JSON de sessão locais |
 | Configurações do app | Preferências do usuário | SharedPreferences |
 
+Se você ativar o backup do dispositivo (por exemplo, o backup do Android no Google Drive ou o backup do iCloud), o sistema operacional pode incluir esses dados locais no backup, na sua conta com esse provedor.
+
 ### Dados offline integrados
 
 Imagens, descrições e dados taxonômicos das espécies são **integrados ao app** e carregados de recursos locais. Nenhuma requisição de rede é feita para obter informações sobre espécies.
@@ -57,6 +59,8 @@ As requisições de tiles de mapa são requisições HTTPS GET para `tile.openst
 As requisições de geocodificação reversa enviam a latitude e a longitude da sessão para `nominatim.openstreetmap.org` via HTTPS, junto com o user-agent BirdNET Live conforme exige a [Política de uso do Nominatim](https://operations.osmfoundation.org/policies/nominatim/). O nome de lugar resolvido é armazenado localmente com a sessão, de modo que uma sessão só é geocodificada uma vez. Nenhuma requisição é feita se a sessão não tiver coordenadas GPS ou o dispositivo estiver offline.
 
 As requisições de clima enviam a latitude/longitude da sessão e o timestamp de fim para `api.open-meteo.com` via HTTPS, junto com o user-agent BirdNET Live. O [Open-Meteo](https://open-meteo.com/) é um serviço gratuito e não exige conta nem chave de API. O snapshot de clima retornado é armazenado localmente com a sessão e também é gravado na exportação JSON, no bloco `metadata.json` da sessão e no relatório HTML.
+
+As solicitações de nome do local e de clima enviam as coordenadas arredondadas para duas casas decimais (cerca de 1 km); a posição exata permanece no seu dispositivo.
 
 **Tratamento e retenção por terceiros:** o BirdNET-Team não opera esses serviços nem recebe os dados das requisições. A OpenStreetMap Foundation pode tratar dados de acesso à rede e detalhes das requisições conforme sua [Política de Privacidade](https://osmfoundation.org/wiki/Privacy_Policy). A Open-Meteo informa que os logs da API gratuita podem conter endereços IP e coordenadas geográficas e são excluídos após 90 dias; consulte os [Termos e Privacidade](https://open-meteo.com/en/terms). Esses provedores podem tratar dados em outros países. Os valores retornados são armazenados localmente na Session e entram em uma exportação somente quando você a cria.
 
@@ -80,9 +84,13 @@ O app usa a localização GPS para:
 
 Os dados GPS são armazenados localmente e incluídos nas exportações apenas quando você compartilha ou exporta explicitamente uma sessão. O acesso à localização requer sua permissão e pode ser revogado a qualquer momento nas configurações do sistema.
 
+Se você permitir o acesso à localização o tempo todo, o app também registra sua posição durante um Survey com a tela desligada ou em segundo plano. Essa trilha é armazenada localmente como todos os outros dados de localização.
+
 ## Exportação de Dados
 
 Você pode exportar os dados de sessão em vários formatos (Raven Selection Tables, CSV, JSON, GPX) e marcar qualquer combinação de formatos ao mesmo tempo em **Configurações → Exportação e sincronização → Formatos**; os formatos selecionados são agrupados em um único ZIP junto com os clipes de áudio e o relatório HTML autônomo opcional. As exportações são geradas localmente e compartilhadas pela folha de compartilhamento do sistema. O app não envia dados de exportação para nenhum servidor, exceto para destinos de envio que você mesmo adicionou (veja abaixo).
+
+Um relatório HTML que contém um mapa carrega, ao ser aberto em um navegador, a biblioteca de mapas (Leaflet, de `unpkg.com`) e os blocos do mapa (de `tile.openstreetmap.org`), o que revela a esses serviços o endereço IP de quem o abre. Sem conexão com a internet, o relatório funciona sem o mapa.
 
 ## Destinos de envio
 

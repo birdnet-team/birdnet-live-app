@@ -1,6 +1,6 @@
 # Politique de Confidentialité de BirdNET Live
 
-**Dernière mise à jour :** 29 octobre 2026
+**Dernière mise à jour :** 7 décembre 2026
 
 La présente Politique de Confidentialité s'applique à **BirdNET Live** (l'**application**). L'application est développée et proposée par **BirdNET-Team** (le **développeur**, **nous** ou **notre**).
 
@@ -38,6 +38,8 @@ BirdNET-Team n'exploite aucun serveur applicatif et ne reçoit par BirdNET Live 
 | Instantané météo (optionnel) | Capture ponctuelle de température, précipitations, vent, nébulosité et code météo par session quand **Autoriser la recherche météo** est activé | Fichiers JSON de session locaux |
 | Réglages de l'app | Préférences utilisateur | SharedPreferences |
 
+Si vous activez la sauvegarde de l'appareil (par exemple la sauvegarde Android sur Google Drive ou la sauvegarde iCloud), le système d'exploitation peut inclure ces données locales dans la sauvegarde, sous votre compte auprès de ce fournisseur.
+
 ### Données hors-ligne intégrées
 
 Les images, descriptions et données taxonomiques des espèces sont **intégrées à l'application** et chargées depuis des ressources locales. Aucune requête réseau n'est effectuée pour les informations sur les espèces.
@@ -57,6 +59,8 @@ Les requêtes de tuiles de carte sont des requêtes HTTPS GET vers `tile.openstr
 Les requêtes de géocodage inverse envoient la latitude et la longitude de la session à `nominatim.openstreetmap.org` par HTTPS, avec le user-agent BirdNET Live comme l'exige la [Politique d'usage Nominatim](https://operations.osmfoundation.org/policies/nominatim/). Le nom de lieu résolu est stocké localement avec la session, de sorte qu'une session n'est géocodée qu'une seule fois. Aucune requête n'est effectuée si la session n'a pas de coordonnées GPS ou si l'appareil est hors ligne.
 
 Les requêtes météo envoient la latitude/longitude de la session et l'horodatage de fin à `api.open-meteo.com` par HTTPS, avec le user-agent BirdNET Live. [Open-Meteo](https://open-meteo.com/) est un service gratuit qui n'exige ni compte ni clé API. L'instantané météo renvoyé est stocké localement avec la session et également écrit dans l'export JSON, dans le bloc `metadata.json` de la session et dans le rapport HTML.
+
+Les requêtes de nom de lieu et de météo envoient les coordonnées arrondies à deux décimales (environ 1 km) ; la position exacte reste sur votre appareil.
 
 **Traitement et conservation par des tiers :** BirdNET-Team n'exploite pas ces services et ne reçoit pas les données de leurs requêtes. OpenStreetMap Foundation peut traiter les données d'accès réseau et les détails des requêtes conformément à sa [Politique de Confidentialité](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo indique que les journaux de son API gratuite peuvent contenir des adresses IP et des coordonnées géographiques et sont supprimés après 90 jours ; consultez ses [Conditions et règles de confidentialité](https://open-meteo.com/en/terms). Ces fournisseurs peuvent traiter les données dans d'autres pays. Les valeurs renvoyées sont stockées localement dans la Session et n'entrent dans un export que lorsque vous le créez.
 
@@ -80,9 +84,13 @@ L'application utilise la localisation GPS pour :
 
 Les données GPS sont stockées localement et incluses dans les exports uniquement lorsque vous partagez ou exportez explicitement une session. L'accès à la localisation nécessite votre autorisation et peut être révoqué à tout moment via les réglages du système.
 
+Si vous autorisez l'accès à la localisation en permanence, l'application enregistre aussi votre position pendant un Survey lorsque l'écran est éteint ou que l'application est en arrière-plan. Ce tracé est stocké localement comme toutes les autres données de localisation.
+
 ## Export de Données
 
 Vous pouvez exporter les données de session dans plusieurs formats (Raven Selection Tables, CSV, JSON, GPX) et cocher n'importe quelle combinaison de formats à la fois sous **Paramètres → Export et synchronisation → Formats** ; les formats sélectionnés sont regroupés dans un ZIP unique avec les clips audio et le rapport HTML autonome optionnel. Les exports sont générés localement et partagés via la feuille de partage du système. L'application ne téléverse aucune donnée d'export sur un serveur, sauf vers les destinations d'envoi que vous avez ajoutées vous-même (voir ci-dessous).
+
+Un rapport HTML contenant une carte charge, à l'ouverture dans un navigateur, la bibliothèque cartographique (Leaflet, depuis `unpkg.com`) et les tuiles de carte (depuis `tile.openstreetmap.org`), ce qui révèle à ces services l'adresse IP de la personne qui l'ouvre. Sans connexion Internet, le rapport fonctionne sans la carte.
 
 ## Destinations d'envoi
 
