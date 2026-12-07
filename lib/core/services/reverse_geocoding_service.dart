@@ -96,9 +96,11 @@ Future<String?> reverseGeocode({
       prefs.getBool(PrefKeys.privacyAllowReverseGeocoding) ?? false;
   if (!hasConsent) return null;
 
+  // Two decimals (~1 km) are plenty for a city-level (zoom 10) label and keep
+  // the exact position on the device.
   final uri = Uri.https('nominatim.openstreetmap.org', '/reverse', {
-    'lat': latitude.toString(),
-    'lon': longitude.toString(),
+    'lat': latitude.toStringAsFixed(2),
+    'lon': longitude.toStringAsFixed(2),
     'format': 'json',
     'zoom': '10',
     'addressdetails': '1',

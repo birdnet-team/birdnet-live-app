@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position. The HTML report checks the integrity of the map library it loads, and the privacy policy now covers background location in Survey, device backups, and the report's map requests.
 - The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. Tap the credit to open the license, or the photo's page for Macaulay Library photos. The About screen says where the species photos come from, and the HTML report credits the photo on each species card (#343).
 
 ## [1.4.0] - 2026-12-01

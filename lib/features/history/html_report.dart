@@ -139,7 +139,7 @@ String buildHtmlReport(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title - BirdNET Live Report</title>
 <script>document.documentElement.classList.add('player-js');</script>
-${hasMap ? '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">' : ''}
+${hasMap ? '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">' : ''}
 <style>
 :root {
   --bg: #f7f7f9;
@@ -800,7 +800,7 @@ ${extendedRows.isEmpty ? '' : '''<section class="card">
 </div>
 
 <script>window.SESSION_DATA = $dataJson;</script>
-${hasMap ? '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>' : ''}
+${hasMap ? '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>' : ''}
 <script defer>
 /* -- Timeline bar chart ------------------------------------------ */
 function initTimeline() {

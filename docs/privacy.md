@@ -1,6 +1,6 @@
 # Privacy Policy for BirdNET Live
 
-**Last updated:** October 29, 2026
+**Last updated:** December 7, 2026
 
 This Privacy Policy applies to **BirdNET Live** (the **app**). The app is developed and offered by **BirdNET-Team** (the **developer**, **we**, or **us**).
 
@@ -38,6 +38,8 @@ BirdNET-Team does **not** operate an app backend and does not receive your recor
 | Weather snapshot (optional) | One-shot temperature, precipitation, wind, cloud cover, weather code captured per session when **Allow weather lookup** is on | Local JSON session files |
 | App settings | User preferences | SharedPreferences |
 
+If you turn on your device's backup (for example Android backup to Google Drive or iCloud Backup), the operating system may include this local data in the backup, under your account with that provider.
+
 ### Bundled offline data
 
 Species images, descriptions, and taxonomy data are **bundled in the app** and loaded from local assets. No network requests are made for species information.
@@ -57,6 +59,8 @@ Map tile requests are HTTPS GET requests to `tile.openstreetmap.org`. The tile c
 Reverse-geocoding requests send the session's latitude and longitude to `nominatim.openstreetmap.org` over HTTPS, together with the BirdNET Live user-agent string as required by the [Nominatim Usage Policy](https://operations.osmfoundation.org/policies/nominatim/). The resolved place name is stored locally with the session so a session is only geocoded once. No request is made if the session has no GPS coordinates or the device is offline.
 
 Weather requests send the session's latitude / longitude and end timestamp to `api.open-meteo.com` over HTTPS, together with the BirdNET Live user-agent string. [Open-Meteo](https://open-meteo.com/) is a free service and requires neither an account nor an API key. The returned weather snapshot is stored locally with the session and is also written into the JSON export, the per-session `metadata.json` block, and the HTML report.
+
+Place-name and weather requests send the coordinates rounded to two decimal places (about 1 km); the exact position stays on your device.
 
 **Third-party processing and retention:** BirdNET-Team does not operate these services and does not receive their request data. The OpenStreetMap Foundation may process network access data and request details under its [Privacy Policy](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo states that its free API web-server logs may contain IP addresses and geographic coordinates and are deleted after 90 days; see its [Terms & Privacy](https://open-meteo.com/en/terms). These providers may process data in countries other than yours. Returned values (place name and weather snapshot) are stored in the local Session record on your device and enter an export only when you create one.
 
@@ -80,9 +84,13 @@ The app uses GPS location for:
 
 GPS data is stored locally and included in exports only when you explicitly share or export a session. Location access requires your permission and can be revoked at any time via system settings.
 
+During a Survey, if you allow location access all the time, the app also records your position while the screen is off or the app is in the background. This track is stored locally like all other location data.
+
 ## Data Export
 
 You can export session data in multiple formats (Raven Selection Tables, CSV, JSON, GPX) and tick any combination of formats at once under **Settings → Export & Sync → Formats**; selected formats are bundled together inside a single ZIP next to any audio clips and the optional self-contained HTML report. Exports are generated locally and shared via the system share sheet. The app does not upload export data to any server, except to upload destinations you added yourself (see below).
+
+An HTML report that contains a map loads the map library (Leaflet, from `unpkg.com`) and map tiles (from `tile.openstreetmap.org`) when it is opened in a browser, which exposes the IP address of whoever opens it to those services. Without an internet connection, the report works without the map.
 
 ## Upload Destinations
 

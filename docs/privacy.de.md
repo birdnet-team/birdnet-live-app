@@ -1,6 +1,6 @@
 # Datenschutzerklärung für BirdNET Live
 
-**Zuletzt aktualisiert:** 29. Oktober 2026
+**Zuletzt aktualisiert:** 7. Dezember 2026
 
 Diese Datenschutzerklärung gilt für **BirdNET Live** (die **App**). Die App wird von **BirdNET-Team** (dem **Entwickler**, **wir** oder **uns**) entwickelt und angeboten.
 
@@ -38,6 +38,8 @@ BirdNET-Team betreibt kein App-Backend und erhält über BirdNET Live weder Ihre
 | Wetter-Snapshot (optional) | Einmalige Aufnahme von Temperatur, Niederschlag, Wind, Bewölkung und Wettercode pro Sitzung, wenn **Wetterabfrage erlauben** aktiv ist | Lokale JSON-Sitzungsdateien |
 | App-Einstellungen | Einstellungen der App | SharedPreferences |
 
+Wenn Sie die Gerätesicherung nutzen (zum Beispiel die Android-Sicherung in Google Drive oder iCloud-Backup), kann das Betriebssystem diese lokalen Daten in die Sicherung aufnehmen, unter Ihrem Konto bei diesem Anbieter.
+
 ### Gebündelte Offline-Daten
 
 Artenbilder, Beschreibungen und Taxonomie-Daten sind **in die App integriert** und werden aus lokalen Assets geladen. Es werden keine Netzwerkanfragen für Arteninformationen gestellt.
@@ -57,6 +59,8 @@ Kartenkachel-Anfragen sind HTTPS-GET-Anfragen an `tile.openstreetmap.org`. Die K
 Reverse-Geocoding-Anfragen senden Breiten- und Längengrad der Sitzung über HTTPS an `nominatim.openstreetmap.org`, zusammen mit dem BirdNET-Live-User-Agent gemäß den [Nominatim-Nutzungsbedingungen](https://operations.osmfoundation.org/policies/nominatim/). Der ermittelte Ortsname wird lokal mit der Sitzung gespeichert, sodass eine Sitzung nur einmal geokodiert wird. Es erfolgt keine Anfrage, wenn die Sitzung keine GPS-Koordinaten enthält oder das Gerät offline ist.
 
 Wetteranfragen senden Lat/Lon der Sitzung und den Endzeitstempel über HTTPS an `api.open-meteo.com`, zusammen mit dem BirdNET-Live-User-Agent. [Open-Meteo](https://open-meteo.com/) ist ein kostenloser Dienst und benötigt weder Konto noch API-Schlüssel. Der zurückgegebene Wetter-Snapshot wird lokal mit der Sitzung gespeichert und in den JSON-Export, den `metadata.json`-Block der Sitzung sowie den HTML-Bericht geschrieben.
+
+Anfragen für Ortsnamen und Wetter senden die Koordinaten auf zwei Nachkommastellen gerundet (etwa 1 km); die genaue Position bleibt auf Ihrem Gerät.
 
 **Verarbeitung und Aufbewahrung durch Dritte:** BirdNET-Team betreibt diese Dienste nicht und erhält deren Anfragedaten nicht. Die OpenStreetMap Foundation kann Netzwerkzugriffsdaten und Anfragedetails gemäß ihrer [Datenschutzrichtlinie](https://osmfoundation.org/wiki/Privacy_Policy) verarbeiten. Laut [Nutzungsbedingungen und Datenschutzangaben](https://open-meteo.com/en/terms) von Open-Meteo können Serverprotokolle der kostenlosen API IP-Adressen und geografische Koordinaten enthalten und werden nach 90 Tagen gelöscht. Diese Anbieter können Daten in anderen Ländern als Ihrem verarbeiten. Rückgabewerte werden lokal in der Session gespeichert und gelangen nur dann in einen Export, wenn Sie ihn erstellen.
 
@@ -80,9 +84,13 @@ Die App verwendet den GPS-Standort für:
 
 GPS-Daten werden lokal gespeichert und nur dann in Exporte einbezogen, wenn Sie eine Sitzung ausdrücklich teilen oder exportieren. Der Standortzugriff erfordert Ihre Erlaubnis und kann jederzeit über die Systemeinstellungen widerrufen werden.
 
+Wenn Sie den Standortzugriff „immer“ erlauben, zeichnet die App während eines Survey Ihre Position auch bei ausgeschaltetem Bildschirm oder im Hintergrund auf. Dieser Track wird wie alle anderen Standortdaten lokal gespeichert.
+
 ## Datenexport
 
 Sie können Sitzungsdaten in verschiedenen Formaten exportieren (Raven Selection Tables, CSV, JSON, GPX) und unter **Einstellungen → Export & Sync → Formate** beliebig viele Formate gleichzeitig anhaken; ausgewählte Formate werden in einem einzigen ZIP zusammen mit Audioclips und dem optionalen, eigenständigen HTML-Bericht gebündelt. Exporte werden lokal generiert und über das Teilen-Menü des Systems geteilt. Die App lädt keine Exportdaten auf Server hoch, außer auf Upload-Ziele, die Sie selbst hinzugefügt haben (siehe unten).
+
+Ein HTML-Bericht mit Karte lädt beim Öffnen im Browser die Kartenbibliothek (Leaflet, von `unpkg.com`) und Kartenkacheln (von `tile.openstreetmap.org`). Dabei erfahren diese Dienste die IP-Adresse der Person, die den Bericht öffnet. Ohne Internetverbindung funktioniert der Bericht ohne Karte.
 
 ## Upload-Ziele
 
