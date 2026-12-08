@@ -1299,8 +1299,5 @@
   "uploadDestinationPauseSubtitle": "Finché è in pausa, nulla viene inviato a questa destinazione. I caricamenti in coda attendono e le Sessions concluse non vengono messe in coda automaticamente.",
   "uploadDestinationPaused": "In pausa",
   "uploadStatusDestinationPaused": "Destinazione in pausa",
-  "settingsAndroidBackup": "Backup del dispositivo",
-  "settingsAndroidBackupDescription": "Includi le impostazioni nel backup di Android",
-  "settingsHelpAndroidBackup": "Se attivo, il backup di Android (ad esempio sul tuo account Google) e il trasferimento su un nuovo telefono includono le tue impostazioni. Session, registrazioni e destinazioni di caricamento non sono incluse. Disattivalo per tenere tutto fuori dal backup.",
   "uploadProbeRedirected": "Questo indirizzo reindirizza a un altro server e BirdNET Live non segue il reindirizzamento. Chiedi l'indirizzo del server che conserva effettivamente i file."
 }

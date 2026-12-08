@@ -1,6 +1,6 @@
 # Política de Privacidade do BirdNET Live
 
-**Última atualização:** 7 de dezembro de 2026
+**Última atualização:** 8 de dezembro de 2026
 
 Esta Política de Privacidade se aplica ao **BirdNET Live** (o **app**). O app é desenvolvido e oferecido por **BirdNET-Team** (o **desenvolvedor**, **nós** ou **nosso**).
 
@@ -10,11 +10,11 @@ Esta Política de Privacidade se aplica ao **BirdNET Live** (o **app**). O app �
 |---|---|
 | **Nome do app** | BirdNET Live |
 | **Nome do desenvolvedor** | BirdNET-Team |
-| **Contato de privacidade** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Dúvidas e solicitações** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
 | **Controlador** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Alemanha |
-| **Encarregado de proteção de dados** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
+| **Encarregado de proteção de dados da TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-O BirdNET-Team fornece esta política em seu próprio nome. Ela explica como o BirdNET Live protege e trata informações pessoais.
+O BirdNET-Team desenvolve o BirdNET Live; o controlador nos termos do GDPR é a Technische Universität Chemnitz. Envie dúvidas sobre esta política e solicitações sobre seus dados para o endereço da equipe indicado acima, que a equipe lê e responde. Você também pode entrar em contato diretamente com o encarregado de proteção de dados da TU Chemnitz.
 
 ## Processamento no Dispositivo
 
@@ -40,7 +40,7 @@ O BirdNET-Team não opera um backend do app e não recebe pelo BirdNET Live suas
 | Snapshot do clima (opcional) | Captura única de temperatura, precipitação, vento, nuvens e código do tempo por sessão quando **Permitir consulta de clima** está ativo | Arquivos JSON de sessão locais |
 | Configurações do app | Preferências do usuário | SharedPreferences |
 
-Se você ativar o backup do dispositivo (por exemplo, o backup do Android no Google Drive ou o backup do iCloud), o sistema operacional pode incluir esses dados locais no backup, na sua conta com esse provedor. No Android, o backup contém apenas o arquivo de configurações do BirdNET Live (suas preferências e o que é guardado com elas: o último nome de observador, seu ID de envio e identificador de participante, as espécies detectadas até agora e os nomes de locais e dados de clima em cache), não Sessions, gravações ou destinos de envio; desative **Configurações → Exportação e sincronização → Backup do dispositivo** para deixar também as configurações de fora.
+O BirdNET Live não faz parte do backup em nuvem do Android. No iOS, esses dados locais fazem parte do seu backup do iCloud, se você o usar.
 
 ### Dados offline integrados
 
@@ -62,7 +62,7 @@ As requisições de geocodificação reversa enviam a latitude e a longitude da 
 
 As requisições de clima enviam a latitude/longitude da sessão e o timestamp de fim para `api.open-meteo.com` via HTTPS, junto com o user-agent BirdNET Live. O [Open-Meteo](https://open-meteo.com/) é um serviço gratuito e não exige conta nem chave de API. O snapshot de clima retornado é armazenado localmente com a sessão e também é gravado na exportação JSON, no bloco `metadata.json` da sessão e no relatório HTML.
 
-As solicitações de nome do local e de clima enviam as coordenadas arredondadas para duas casas decimais (cerca de 1 km); a posição exata permanece no seu dispositivo. As solicitações de nome do local também enviam o idioma do app, para que o nome volte nesse idioma. O clima de Sessions com mais de 90 dias vem de `archive-api.open-meteo.com`.
+As solicitações de nome do local e de clima enviam as coordenadas arredondadas para duas casas decimais (cerca de 1 km); a posição exata permanece no seu dispositivo.
 
 **Tratamento e retenção por terceiros:** o BirdNET-Team não opera esses serviços nem recebe os dados das requisições. A OpenStreetMap Foundation pode tratar dados de acesso à rede e detalhes das requisições conforme sua [Política de Privacidade](https://osmfoundation.org/wiki/Privacy_Policy). A Open-Meteo informa que os logs da API gratuita podem conter endereços IP e coordenadas geográficas e são excluídos após 90 dias; consulte os [Termos e Privacidade](https://open-meteo.com/en/terms). Esses provedores podem tratar dados em outros países. Os valores retornados são armazenados localmente na Session e entram em uma exportação somente quando você a cria.
 
@@ -92,7 +92,7 @@ Se você permitir o acesso à localização o tempo todo, o app também registra
 
 Você pode exportar os dados de sessão em vários formatos (Raven Selection Tables, CSV, JSON, GPX) e marcar qualquer combinação de formatos ao mesmo tempo em **Configurações → Exportação e sincronização → Formatos**; os formatos selecionados são agrupados em um único ZIP junto com os clipes de áudio e o relatório HTML autônomo opcional. As exportações são geradas localmente e compartilhadas pela folha de compartilhamento do sistema. O app não envia dados de exportação para nenhum servidor, exceto para destinos de envio que você mesmo adicionou (veja abaixo). As exportações e os envios também informam o modelo do dispositivo, a versão do sistema operacional e a versão do app.
 
-Um relatório HTML que contém um mapa carrega, ao ser aberto em um navegador, a biblioteca de mapas (Leaflet, de `unpkg.com`) e os blocos do mapa (de `tile.openstreetmap.org`), o que revela a esses serviços o endereço IP de quem o abre. Sem conexão com a internet, o relatório funciona sem o mapa. As imagens de espécies do relatório são carregadas de `birdnet.cornell.edu`, o servidor de taxonomia do BirdNET, que assim também fica sabendo esse endereço IP e quais espécies o relatório mostra.
+Ao ser aberto em um navegador, um relatório HTML carrega as imagens de espécies de `birdnet.cornell.edu` e, se contiver um mapa, a biblioteca de mapas de `unpkg.com` e os blocos do mapa de `tile.openstreetmap.org`. Esses serviços veem o endereço IP de quem abre o relatório; o servidor do BirdNET também vê quais espécies ele mostra. Sem conexão com a internet, o relatório abre sem imagens e sem mapa.
 
 ## Destinos de envio
 
@@ -110,8 +110,8 @@ Sessões individuais e suas gravações podem ser excluídas na Biblioteca de Se
 
 O BirdNET-Team não recebe dados pessoais por meio do app e, portanto, não guarda nada sobre você que possa fornecer, corrigir ou excluir; os dados ficam no seu dispositivo, sob o seu controle. As consultas opcionais descritas em **Serviços Externos** e os envios para um destino de envio só acontecem com o seu consentimento (art. 6.º, n.º 1, alínea a) do GDPR). Você pode retirá-lo a qualquer momento desativando o recurso ou removendo o destino; isso não afeta o tratamento anterior.
 
-De acordo com o GDPR, você tem direito de acesso, retificação, exclusão, limitação do tratamento, portabilidade dos dados e oposição. Para dados já enviados a um serviço de terceiros ou a um destino de envio, entre em contato com esse provedor ou com o organizador do projeto. Você também pode apresentar uma reclamação a uma autoridade de proteção de dados, por exemplo a [Comissária de Proteção de Dados e Transparência da Saxônia](https://www.datenschutz.sachsen.de/).
+De acordo com o GDPR, você tem direito de acesso, retificação, exclusão, limitação do tratamento, portabilidade dos dados e oposição. Para exercer esses direitos, escreva para o endereço da equipe; você também pode entrar em contato com o encarregado de proteção de dados. Para dados já enviados a um serviço de terceiros ou a um destino de envio, entre em contato com esse provedor ou com o organizador do projeto. Você também pode apresentar uma reclamação a uma autoridade de proteção de dados, por exemplo a [Comissária de Proteção de Dados e Transparência da Saxônia](https://www.datenschutz.sachsen.de/).
 
 ## Contato
 
-Para dúvidas sobre privacidade: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Dúvidas e solicitações: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Encarregado de proteção de dados da TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

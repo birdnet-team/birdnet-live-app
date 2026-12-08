@@ -1299,8 +1299,5 @@
   "uploadDestinationPauseSubtitle": "Mens målet er satt på pause, sendes ingenting dit. Opplastinger i køen venter, og fullførte økter legges ikke i køen automatisk.",
   "uploadDestinationPaused": "På pause",
   "uploadStatusDestinationPaused": "Målet er på pause",
-  "settingsAndroidBackup": "Sikkerhetskopi av enheten",
-  "settingsAndroidBackupDescription": "Ta med innstillinger i Android-sikkerhetskopien",
-  "settingsHelpAndroidBackup": "Når dette er på, tar Android-sikkerhetskopien (for eksempel til Google-kontoen din) og overføringen til en ny telefon med innstillingene dine. Session, opptak og opplastingsmål tas ikke med. Slå det av for å holde alt utenfor sikkerhetskopien.",
   "uploadProbeRedirected": "Denne adressen videresender til en annen server, og BirdNET Live følger ikke det. Be om adressen til serveren som faktisk lagrer filene."
 }

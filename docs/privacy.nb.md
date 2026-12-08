@@ -1,6 +1,6 @@
 # Personvernerklæring for BirdNET Live
 
-**Sist oppdatert:** 7. desember 2026
+**Sist oppdatert:** 8. desember 2026
 
 Denne personvernerklæringen gjelder for **BirdNET Live** (**appen**). Appen utvikles og tilbys av **BirdNET-Team** (**utvikleren**, **vi** eller **oss**).
 
@@ -10,11 +10,11 @@ Denne personvernerklæringen gjelder for **BirdNET Live** (**appen**). Appen utv
 |---|---|
 | **Appnavn** | BirdNET Live |
 | **Utviklernavn** | BirdNET-Team |
-| **Personvernkontakt** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Spørsmål og forespørsler** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
 | **Behandlingsansvarlig** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Tyskland |
-| **Personvernombud** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
+| **Personvernombud ved TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team gir denne erklæringen i eget navn. Den forklarer hvordan BirdNET Live beskytter og behandler personopplysninger.
+BirdNET-Team utvikler BirdNET Live; behandlingsansvarlig etter GDPR er Technische Universität Chemnitz. Send spørsmål om denne erklæringen og forespørsler om dataene dine til teamadressen ovenfor, som teamet leser og svarer på. Du kan også kontakte personvernombudet ved TU Chemnitz direkte.
 
 ## Behandling på enheten
 
@@ -40,7 +40,7 @@ BirdNET-Team driver ingen serverløsning for appen og mottar ikke opptakene dine
 | Værøyeblikksbilde (valgfritt) | Engangsregistrering av temperatur, nedbør, vind, skydekke og værkode per Session når **Tillat væroppslag** er på | Lokale JSON-filer for Session |
 | Appinnstillinger | Brukerinnstillinger | SharedPreferences |
 
-Hvis du bruker sikkerhetskopiering av enheten (for eksempel Android-sikkerhetskopi til Google Disk eller iCloud-sikkerhetskopi), kan operativsystemet ta med disse lokale dataene i sikkerhetskopien, under kontoen din hos den leverandøren. På Android inneholder sikkerhetskopien bare innstillingsfilen til BirdNET Live (innstillingene dine og det som er lagret sammen med dem: siste observatørnavn, opplastings-ID-en og deltaker-ID-en din, artene som er registrert så langt, og bufrede stedsnavn og værdata), ikke Session, opptak eller opplastingsmål; slå av **Innstillinger → Eksport og synk → Sikkerhetskopi av enheten** for å holde også innstillingene utenfor.
+BirdNET Live er ikke med i Androids skysikkerhetskopi. På iOS er disse lokale dataene med i iCloud-sikkerhetskopien din hvis du bruker den.
 
 ### Data som følger med appen
 
@@ -62,7 +62,7 @@ Forespørsler om omvendt geokoding sender Session-ens bredde- og lengdegrad til 
 
 Værforespørsler sender Session-ens bredde- og lengdegrad og sluttidspunkt til `api.open-meteo.com` over HTTPS, sammen med BirdNET Live-user-agent-strengen. [Open-Meteo](https://open-meteo.com/) er en gratis tjeneste og krever verken konto eller API-nøkkel. Det returnerte værøyeblikksbildet lagres lokalt i Session-en og skrives også til JSON-eksporten, Session-ens `metadata.json`-blokk og HTML-rapporten.
 
-Forespørsler om stedsnavn og vær sender koordinatene avrundet til to desimaler (omtrent 1 km); den nøyaktige posisjonen blir på enheten din. Forespørsler om stedsnavn sender også appspråket, slik at navnet kommer tilbake på det språket. Vær for Session som er eldre enn 90 dager, hentes fra `archive-api.open-meteo.com`.
+Forespørsler om stedsnavn og vær sender koordinatene avrundet til to desimaler (omtrent 1 km); den nøyaktige posisjonen blir på enheten din.
 
 **Tredjepartsbehandling og lagring:** BirdNET-Team driver ikke disse tjenestene og mottar ikke forespørselsdataene deres. OpenStreetMap Foundation kan behandle nettverkstilgangsdata og forespørselsdetaljer i henhold til sin [personvernerklæring](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo opplyser at webserverlogger for det gratis API-et kan inneholde IP-adresser og geografiske koordinater, og at loggene slettes etter 90 dager. Se deres [vilkår og personverninformasjon](https://open-meteo.com/en/terms). Leverandørene kan behandle data i andre land enn ditt. Returnerte stedsnavn og værdata lagres lokalt i Session-en og blir bare med i en eksport når du oppretter den.
 
@@ -92,7 +92,7 @@ Hvis du tillater posisjonstilgang hele tiden, registrerer appen også posisjonen
 
 Du kan eksportere Session-data i flere formater (Raven Selection Tables, CSV, JSON, GPX) og velge en hvilken som helst kombinasjon under **Innstillinger → Eksport og synk → Formater**. De valgte formatene samles i én ZIP-fil sammen med eventuelle lydklipp og den valgfrie HTML-rapporten. Eksporter opprettes lokalt og deles via systemets delingsmeny. Appen laster ikke opp eksportdata til noen server, bortsett fra til opplastingsmål du selv har lagt til (se nedenfor). Eksporter og opplastinger oppgir også enhetsmodell, operativsystemversjon og appversjon.
 
-En HTML-rapport med kart laster inn kartbiblioteket (Leaflet, fra `unpkg.com`) og kartfliser (fra `tile.openstreetmap.org`) når den åpnes i en nettleser, slik at disse tjenestene ser IP-adressen til den som åpner rapporten. Uten internettforbindelse fungerer rapporten uten kart. Artsbildene i rapporten lastes fra `birdnet.cornell.edu`, BirdNETs taksonomiserver, som dermed også får vite denne IP-adressen og hvilke arter rapporten viser.
+En HTML-rapport laster inn artsbildene fra `birdnet.cornell.edu` når den åpnes i en nettleser, og hvis den inneholder et kart, også kartbiblioteket fra `unpkg.com` og kartfliser fra `tile.openstreetmap.org`. Disse tjenestene ser IP-adressen til den som åpner rapporten; BirdNET-serveren ser i tillegg hvilke arter den viser. Uten internettforbindelse åpnes rapporten uten bilder og kart.
 
 ## Opplastingsmål
 
@@ -110,8 +110,8 @@ Enkeltstående Sessions og tilhørende opptak kan slettes fra Session-biblioteke
 
 BirdNET-Team mottar ingen personopplysninger gjennom appen, og har derfor ingenting om deg som kan utleveres, rettes eller slettes; dataene blir på enheten din, under din kontroll. De valgfrie oppslagene under **Eksterne ressurser** og opplastinger til et opplastingsmål skjer bare med ditt samtykke (GDPR art. 6 nr. 1 bokstav a). Du kan når som helst trekke det tilbake ved å slå av funksjonen eller fjerne målet; tidligere behandling påvirkes ikke.
 
-Etter GDPR har du rett til innsyn, retting, sletting, begrensning av behandlingen, dataportabilitet og til å protestere. For data som allerede er sendt til en tredjepartstjeneste eller et opplastingsmål, kontakter du den leverandøren eller prosjektarrangøren. Du kan også klage til en tilsynsmyndighet for personvern, for eksempel [Sachsens personvern- og åpenhetsombud](https://www.datenschutz.sachsen.de/).
+Etter GDPR har du rett til innsyn, retting, sletting, begrensning av behandlingen, dataportabilitet og til å protestere. For å bruke disse rettighetene skriver du til teamadressen; du kan også kontakte personvernombudet. For data som allerede er sendt til en tredjepartstjeneste eller et opplastingsmål, kontakter du den leverandøren eller prosjektarrangøren. Du kan også klage til en tilsynsmyndighet for personvern, for eksempel [Sachsens personvern- og åpenhetsombud](https://www.datenschutz.sachsen.de/).
 
 ## Kontakt
 
-For spørsmål om personvern: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Spørsmål og forespørsler: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Personvernombud ved TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

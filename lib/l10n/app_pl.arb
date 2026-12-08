@@ -1299,8 +1299,5 @@
   "uploadDestinationPauseSubtitle": "Gdy miejsce docelowe jest wstrzymane, nic nie jest do niego wysyłane. Przesyłania w kolejce czekają, a zakończone Sessions nie są dodawane do kolejki automatycznie.",
   "uploadDestinationPaused": "Wstrzymane",
   "uploadStatusDestinationPaused": "Miejsce docelowe wstrzymane",
-  "settingsAndroidBackup": "Kopia zapasowa urządzenia",
-  "settingsAndroidBackupDescription": "Dołącz ustawienia do kopii zapasowej Androida",
-  "settingsHelpAndroidBackup": "Gdy opcja jest włączona, kopia zapasowa Androida (na przykład na koncie Google) i przenoszenie danych na nowy telefon obejmują ustawienia. Session, nagrania i miejsca docelowe przesyłania nie są dołączane. Wyłącz opcję, aby nic nie trafiało do kopii.",
   "uploadProbeRedirected": "Ten adres przekierowuje na inny serwer, a BirdNET Live za nim nie podąża. Poproś o adres serwera, który faktycznie przechowuje pliki."
 }

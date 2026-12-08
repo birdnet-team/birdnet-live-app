@@ -1299,8 +1299,5 @@
   "uploadDestinationPauseSubtitle": "暂停期间不会向此目标发送任何内容。队列中的上传会等待，已完成的 Session 不会自动加入队列。",
   "uploadDestinationPaused": "已暂停",
   "uploadStatusDestinationPaused": "目标已暂停",
-  "settingsAndroidBackup": "设备备份",
-  "settingsAndroidBackupDescription": "将设置纳入 Android 备份",
-  "settingsHelpAndroidBackup": "开启时，Android 备份（例如备份到您的 Google 账号）以及向新手机的数据迁移会包含您的设置。Session、录音和上传目标不会包含在内。关闭后，任何数据都不会进入备份。",
   "uploadProbeRedirected": "此地址会重定向到另一台服务器，BirdNET Live 不会跟随该重定向。请索取实际存储文件的服务器地址。"
 }

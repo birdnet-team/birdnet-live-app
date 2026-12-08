@@ -1,6 +1,6 @@
 # Politique de Confidentialité de BirdNET Live
 
-**Dernière mise à jour :** 7 décembre 2026
+**Dernière mise à jour :** 8 décembre 2026
 
 La présente Politique de Confidentialité s'applique à **BirdNET Live** (l'**application**). L'application est développée et proposée par **BirdNET-Team** (le **développeur**, **nous** ou **notre**).
 
@@ -10,11 +10,11 @@ La présente Politique de Confidentialité s'applique à **BirdNET Live** (l'**a
 |---|---|
 | **Nom de l'application** | BirdNET Live |
 | **Nom du développeur** | BirdNET-Team |
-| **Contact confidentialité** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Questions et demandes** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
 | **Responsable du traitement** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Allemagne |
-| **Délégué à la protection des données** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
+| **Délégué à la protection des données de la TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team fournit cette politique en son propre nom. Elle explique comment BirdNET Live protège et traite les informations personnelles.
+BirdNET-Team développe BirdNET Live ; le responsable du traitement au sens du RGPD est la Technische Universität Chemnitz. Envoyez vos questions sur cette politique et vos demandes concernant vos données à l'adresse de l'équipe ci-dessus, que l'équipe lit et à laquelle elle répond. Vous pouvez aussi contacter directement le délégué à la protection des données de la TU Chemnitz.
 
 ## Traitement sur l'Appareil
 
@@ -40,7 +40,7 @@ BirdNET-Team n'exploite aucun serveur applicatif et ne reçoit par BirdNET Live 
 | Instantané météo (optionnel) | Capture ponctuelle de température, précipitations, vent, nébulosité et code météo par session quand **Autoriser la recherche météo** est activé | Fichiers JSON de session locaux |
 | Réglages de l'app | Préférences utilisateur | SharedPreferences |
 
-Si vous activez la sauvegarde de l'appareil (par exemple la sauvegarde Android sur Google Drive ou la sauvegarde iCloud), le système d'exploitation peut inclure ces données locales dans la sauvegarde, sous votre compte auprès de ce fournisseur. Sous Android, la sauvegarde ne contient que le fichier de réglages de BirdNET Live (vos préférences et ce qui est enregistré avec elles : le dernier nom d'observateur, votre identifiant d'envoi et votre identifiant de participant, les espèces détectées jusqu'ici, ainsi que les noms de lieux et la météo mis en cache), pas les Sessions, les enregistrements ni les destinations d'envoi ; désactivez **Paramètres → Export et synchronisation → Sauvegarde de l'appareil** pour exclure aussi les réglages.
+BirdNET Live ne fait pas partie de la sauvegarde cloud d'Android. Sous iOS, ces données locales sont incluses dans votre sauvegarde iCloud si vous l'utilisez.
 
 ### Données hors-ligne intégrées
 
@@ -62,7 +62,7 @@ Les requêtes de géocodage inverse envoient la latitude et la longitude de la s
 
 Les requêtes météo envoient la latitude/longitude de la session et l'horodatage de fin à `api.open-meteo.com` par HTTPS, avec le user-agent BirdNET Live. [Open-Meteo](https://open-meteo.com/) est un service gratuit qui n'exige ni compte ni clé API. L'instantané météo renvoyé est stocké localement avec la session et également écrit dans l'export JSON, dans le bloc `metadata.json` de la session et dans le rapport HTML.
 
-Les requêtes de nom de lieu et de météo envoient les coordonnées arrondies à deux décimales (environ 1 km) ; la position exacte reste sur votre appareil. Les requêtes de nom de lieu envoient aussi la langue de l'application, afin que le nom soit renvoyé dans cette langue. La météo des Session de plus de 90 jours provient de `archive-api.open-meteo.com`.
+Les requêtes de nom de lieu et de météo envoient les coordonnées arrondies à deux décimales (environ 1 km) ; la position exacte reste sur votre appareil.
 
 **Traitement et conservation par des tiers :** BirdNET-Team n'exploite pas ces services et ne reçoit pas les données de leurs requêtes. OpenStreetMap Foundation peut traiter les données d'accès réseau et les détails des requêtes conformément à sa [Politique de Confidentialité](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo indique que les journaux de son API gratuite peuvent contenir des adresses IP et des coordonnées géographiques et sont supprimés après 90 jours ; consultez ses [Conditions et règles de confidentialité](https://open-meteo.com/en/terms). Ces fournisseurs peuvent traiter les données dans d'autres pays. Les valeurs renvoyées sont stockées localement dans la Session et n'entrent dans un export que lorsque vous le créez.
 
@@ -92,7 +92,7 @@ Si vous autorisez l'accès à la localisation en permanence, l'application enreg
 
 Vous pouvez exporter les données de session dans plusieurs formats (Raven Selection Tables, CSV, JSON, GPX) et cocher n'importe quelle combinaison de formats à la fois sous **Paramètres → Export et synchronisation → Formats** ; les formats sélectionnés sont regroupés dans un ZIP unique avec les clips audio et le rapport HTML autonome optionnel. Les exports sont générés localement et partagés via la feuille de partage du système. L'application ne téléverse aucune donnée d'export sur un serveur, sauf vers les destinations d'envoi que vous avez ajoutées vous-même (voir ci-dessous). Les exports et les envois indiquent aussi le modèle de l'appareil, la version du système d'exploitation et la version de l'application.
 
-Un rapport HTML contenant une carte charge, à l'ouverture dans un navigateur, la bibliothèque cartographique (Leaflet, depuis `unpkg.com`) et les tuiles de carte (depuis `tile.openstreetmap.org`), ce qui révèle à ces services l'adresse IP de la personne qui l'ouvre. Sans connexion Internet, le rapport fonctionne sans la carte. Les images d'espèces du rapport sont chargées depuis `birdnet.cornell.edu`, le serveur de taxonomie de BirdNET, qui apprend ainsi lui aussi cette adresse IP et les espèces que le rapport affiche.
+À l'ouverture dans un navigateur, un rapport HTML charge les images d'espèces depuis `birdnet.cornell.edu` et, s'il contient une carte, la bibliothèque cartographique depuis `unpkg.com` et les tuiles de carte depuis `tile.openstreetmap.org`. Ces services voient l'adresse IP de la personne qui ouvre le rapport ; le serveur BirdNET voit en outre les espèces qu'il affiche. Sans connexion Internet, le rapport s'ouvre sans images ni carte.
 
 ## Destinations d'envoi
 
@@ -110,8 +110,8 @@ Les sessions individuelles et leurs enregistrements peuvent être supprimés dep
 
 BirdNET-Team ne reçoit aucune donnée personnelle par l'intermédiaire de l'application et ne détient donc rien à votre sujet qu'elle pourrait communiquer, rectifier ou effacer ; les données restent sur votre appareil, sous votre contrôle. Les consultations facultatives décrites sous **Ressources Externes** et les envois vers une destination d'envoi n'ont lieu qu'avec votre consentement (art. 6, paragraphe 1, point a) du RGPD). Vous pouvez le retirer à tout moment en désactivant la fonction ou en supprimant la destination ; cela n'affecte pas le traitement antérieur.
 
-En vertu du RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité des données et d'opposition. Pour les données déjà envoyées à un service tiers ou à une destination d'envoi, adressez-vous à ce fournisseur ou à l'organisateur du projet. Vous pouvez aussi introduire une réclamation auprès d'une autorité de contrôle de la protection des données, par exemple la [Commissaire à la protection des données et à la transparence de Saxe](https://www.datenschutz.sachsen.de/).
+En vertu du RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, de portabilité des données et d'opposition. Pour exercer ces droits, écrivez à l'adresse de l'équipe ; vous pouvez aussi contacter le délégué à la protection des données. Pour les données déjà envoyées à un service tiers ou à une destination d'envoi, adressez-vous à ce fournisseur ou à l'organisateur du projet. Vous pouvez aussi introduire une réclamation auprès d'une autorité de contrôle de la protection des données, par exemple la [Commissaire à la protection des données et à la transparence de Saxe](https://www.datenschutz.sachsen.de/).
 
 ## Contact
 
-Pour toute question de confidentialité : [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Questions et demandes : [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Délégué à la protection des données de la TU Chemnitz : [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

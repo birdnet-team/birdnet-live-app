@@ -256,10 +256,6 @@ abstract final class PrefKeys {
   static const String exportSelection = 'export_selection';
 
   static const String includeAudio = 'include_audio';
-
-  /// Android only: include the settings in the device backup (default true). Read natively by AppBackupAgent.kt under the
-  /// `flutter.` prefix; keep the key in sync with it.
-  static const String androidBackup = 'android_backup_enabled';
   static const String shareAudioAsWav = 'share_audio_as_wav';
   static const String exportHtmlReport = 'export_html_report';
   static const String includeAppMetadata = 'include_app_metadata';

@@ -5668,18 +5668,6 @@
   "@uploadStatusDestinationPaused": {
     "description": "Upload status line when the job waits because its destination is paused"
   },
-  "settingsAndroidBackup": "Device backup",
-  "@settingsAndroidBackup": {
-    "description": "Android-only switch in Settings > Export & Sync that includes the settings in the Android device backup"
-  },
-  "settingsAndroidBackupDescription": "Include settings in Android's backup",
-  "@settingsAndroidBackupDescription": {
-    "description": "Subtitle of the Device backup switch"
-  },
-  "settingsHelpAndroidBackup": "When on, Android's backup (for example to your Google account) and the transfer to a new phone include your settings. Sessions, recordings, and upload destinations are not included. Turn this off to keep everything out of the backup.",
-  "@settingsHelpAndroidBackup": {
-    "description": "Help text for the Device backup switch"
-  },
   "uploadProbeRedirected": "This address redirects to a different server, which BirdNET Live does not follow. Ask for the address of the server that actually stores the files.",
   "@uploadProbeRedirected": {
     "description": "Probe failure: the server answered with a redirect to a different host, which is not followed"

@@ -622,14 +622,6 @@ final includeAudioProvider = StateNotifierProvider<BoolSettingNotifier, bool>((
   return BoolSettingNotifier(prefs, PrefKeys.includeAudio, true);
 });
 
-/// Android only: include the settings in the device backup (default true). Enforced natively by AppBackupAgent.kt.
-final androidBackupProvider = StateNotifierProvider<BoolSettingNotifier, bool>((
-  ref,
-) {
-  final prefs = ref.watch(sharedPreferencesProvider);
-  return BoolSettingNotifier(prefs, PrefKeys.androidBackup, true);
-});
-
 /// Convert FLAC recordings to WAV before sharing/exporting (default false).
 /// WAV is universally compatible but larger; FLAC is lossless compressed.
 final shareAudioAsWavProvider =

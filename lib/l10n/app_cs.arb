@@ -1299,8 +1299,5 @@
   "uploadDestinationPauseSubtitle": "Dokud je cíl pozastaven, nic se do něj neodesílá. Položky ve frontě čekají a dokončené Sessions se automaticky nezařazují.",
   "uploadDestinationPaused": "Pozastaveno",
   "uploadStatusDestinationPaused": "Cíl pozastaven",
-  "settingsAndroidBackup": "Záloha zařízení",
-  "settingsAndroidBackupDescription": "Zahrnout nastavení do zálohy Androidu",
-  "settingsHelpAndroidBackup": "Když je zapnuto, záloha Androidu (například do vašeho účtu Google) a přenos do nového telefonu obsahují vaše nastavení. Session, nahrávky a cíle nahrávání zahrnuty nejsou. Vypnutím ponecháte mimo zálohu vše.",
   "uploadProbeRedirected": "Tato adresa přesměrovává na jiný server, což BirdNET Live nenásleduje. Vyžádejte si adresu serveru, který soubory skutečně ukládá."
 }
