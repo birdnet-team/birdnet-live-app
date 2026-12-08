@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů pro BirdNET Live
 
-**Poslední aktualizace:** 7. prosince 2026
+**Poslední aktualizace:** 8. prosince 2026
 
 Tyto zásady ochrany osobních údajů se vztahují na **BirdNET Live** (dále jen **aplikace**). Aplikaci vyvíjí a nabízí **BirdNET-Team** (dále jen **vývojář** nebo **my**).
 
@@ -10,9 +10,11 @@ Tyto zásady ochrany osobních údajů se vztahují na **BirdNET Live** (dále j
 |---|---|
 | **Název aplikace** | BirdNET Live |
 | **Název vývojáře** | BirdNET-Team |
-| **Kontakt pro ochranu soukromí** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Dotazy a žádosti** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Správce** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Německo |
+| **Pověřenec pro ochranu osobních údajů TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team poskytuje tyto zásady vlastním jménem. Vysvětlují, jak BirdNET Live chrání osobní údaje a nakládá s nimi.
+BirdNET Live vyvíjí BirdNET-Team; správcem podle GDPR je Technische Universität Chemnitz. Dotazy k těmto zásadám a žádosti týkající se vašich údajů posílejte na výše uvedenou adresu týmu, kterou tým čte a odpovídá na ni. Můžete se také obrátit přímo na pověřence pro ochranu osobních údajů TU Chemnitz.
 
 ## Zpracování na zařízení
 
@@ -38,7 +40,7 @@ BirdNET-Team neprovozuje backend aplikace a prostřednictvím BirdNET Live nepř
 | Snapshot počasí (volitelný) | Jednorázový záznam teploty, srážek, větru, oblačnosti a kódu počasí na Session, když je **Povolit načítání počasí** zapnuto | Lokální JSON soubory Sessions |
 | Nastavení | Uživatelské předvolby | SharedPreferences |
 
-Pokud používáte zálohování zařízení (například zálohu Androidu na Disk Google nebo zálohu na iCloud), může operační systém tato lokální data zahrnout do zálohy pod vaším účtem u daného poskytovatele.
+BirdNET Live není součástí cloudové zálohy Androidu. V iOS jsou tato lokální data součástí vaší zálohy na iCloud, pokud ji používáte.
 
 ### Přibalená offline data
 
@@ -88,9 +90,9 @@ Pokud povolíte přístup k poloze vždy, aplikace během režimu Survey zazname
 
 ## Export dat
 
-Data Session lze exportovat ve více formátech (Raven Selection Tables, CSV, JSON, GPX); pod **Nastavení → Export a synchronizace → Formáty** můžete zaškrtnout libovolnou kombinaci formátů naráz. Vybrané formáty jsou sbaleny do jediného ZIPu spolu s audio klipy a volitelným samostatným HTML reportem. Exporty se generují lokálně a sdílejí přes systémový panel sdílení. Aplikace nenahrává žádná exportovaná data na server, s výjimkou cílů nahrávání, které jste si sami přidali (viz níže).
+Data Session lze exportovat ve více formátech (Raven Selection Tables, CSV, JSON, GPX); pod **Nastavení → Export a synchronizace → Formáty** můžete zaškrtnout libovolnou kombinaci formátů naráz. Vybrané formáty jsou sbaleny do jediného ZIPu spolu s audio klipy a volitelným samostatným HTML reportem. Exporty se generují lokálně a sdílejí přes systémový panel sdílení. Aplikace nenahrává žádná exportovaná data na server, s výjimkou cílů nahrávání, které jste si sami přidali (viz níže). Exporty a nahrání uvádějí také model zařízení, verzi operačního systému a verzi aplikace.
 
-HTML report s mapou při otevření v prohlížeči načte mapovou knihovnu (Leaflet z `unpkg.com`) a mapové dlaždice (z `tile.openstreetmap.org`), čímž se těmto službám odhalí IP adresa toho, kdo report otevře. Bez připojení k internetu report funguje bez mapy.
+HTML report při otevření v prohlížeči načte obrázky druhů z `birdnet.cornell.edu`, a pokud obsahuje mapu, také mapovou knihovnu z `unpkg.com` a mapové dlaždice z `tile.openstreetmap.org`. Tyto služby se dozví IP adresu toho, kdo report otevře; server BirdNET se navíc dozví, které druhy report zobrazuje. Bez připojení k internetu se report otevře bez obrázků a mapy.
 
 ## Cíle nahrávání
 
@@ -104,6 +106,12 @@ Cíle provozují organizátoři projektů, nikoli BirdNET-Team, podle vlastních
 
 Jednotlivé Sessions a jejich nahrávky lze odstranit v Knihovně Sessions. Pro místní vymazání Sessions, nahrávek, hlasových poznámek, vlastních seznamů druhů, nastavení a mezipamětí BirdNET Live přímo v aplikaci použijte **Nastavení → Nebezpečná zóna → Smazat všechna data**. Úložiště aplikace BirdNET Live můžete také vymazat v nastavení operačního systému nebo aplikaci odinstalovat.
 
+## Právní základ a vaše práva
+
+BirdNET-Team prostřednictvím aplikace nezískává žádné osobní údaje, a proto o vás neuchovává nic, co by mohl zpřístupnit, opravit nebo vymazat; data zůstávají ve vašem zařízení pod vaší kontrolou. Volitelné dotazy uvedené v části **Externí zdroje** a nahrávání do cíle nahrávání probíhají pouze s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR). Souhlas můžete kdykoli odvolat vypnutím funkce nebo odebráním cíle; dřívější zpracování tím není dotčeno.
+
+Podle GDPR máte právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost údajů a právo vznést námitku. Pro uplatnění těchto práv napište na adresu týmu; můžete se také obrátit na pověřence pro ochranu osobních údajů. Ohledně dat, která již byla odeslána službě třetí strany nebo do cíle nahrávání, se obraťte na příslušného poskytovatele nebo organizátora projektu. Můžete také podat stížnost u dozorového úřadu pro ochranu osobních údajů, například u [saské pověřenkyně pro ochranu údajů a transparentnost](https://www.datenschutz.sachsen.de/).
+
 ## Kontakt
 
-Otázky ohledně soukromí: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Dotazy a žádosti: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Pověřenec pro ochranu osobních údajů TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

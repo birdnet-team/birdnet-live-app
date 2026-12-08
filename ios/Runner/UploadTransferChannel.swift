@@ -119,7 +119,15 @@ final class UploadTransferChannel: NSObject, URLSessionDataDelegate {
     guard let transferId = task.taskDescription else { return }
     // 0 means the request never got an answer (cancelled, dropped); the
     // queue treats it like any network failure and retries.
-    let status = error == nil ? ((task.response as? HTTPURLResponse)?.statusCode ?? 0) : 0
+    var status = error == nil ? ((task.response as? HTTPURLResponse)?.statusCode ?? 0) : 0
+    // A background session follows redirects on its own (the redirect
+    // delegate below is never asked), so a transfer that ended on another
+    // server is caught here: it is reported as refused (403), which is not
+    // retried, and never as uploaded.
+    if let from = task.originalRequest?.url, let to = task.currentRequest?.url,
+       !Self.sameServer(from, to) {
+      status = 403
+    }
     var finished = Self.finishedResults()
     finished[transferId] = status
     Self.store(finished)
@@ -144,8 +152,14 @@ final class UploadTransferChannel: NSObject, URLSessionDataDelegate {
     completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
   ) {
     let method = challenge.protectionSpace.authenticationMethod
+    // Only the server the user added gets the credential, never one the
+    // request was redirected to.
+    let space = challenge.protectionSpace
     guard method == NSURLAuthenticationMethodHTTPBasic || method == NSURLAuthenticationMethodHTTPDigest,
           challenge.previousFailureCount == 0,
+          let origin = task.originalRequest?.url,
+          space.host.lowercased() == origin.host?.lowercased(),
+          space.port == Self.port(of: origin),
           let credential = credentials[task.taskIdentifier] else {
       completionHandler(.performDefaultHandling, nil)
       return
@@ -153,8 +167,30 @@ final class UploadTransferChannel: NSObject, URLSessionDataDelegate {
     completionHandler(.useCredential, credential)
   }
 
+  /// Same host and port over the same scheme, or upgraded from http to https.
+  /// Mirrors `_sameServer` in webdav_auth.dart.
+  private static func sameServer(_ from: URL, _ to: URL) -> Bool {
+    guard let fromHost = from.host?.lowercased(), fromHost == to.host?.lowercased() else {
+      return false
+    }
+    let fromScheme = from.scheme?.lowercased()
+    let toScheme = to.scheme?.lowercased()
+    if fromScheme == toScheme { return port(of: from) == port(of: to) }
+    return fromScheme == "http" && toScheme == "https"
+  }
+
+  /// The URL's port, with the scheme's default when none is written.
+  private static func port(of url: URL) -> Int {
+    url.port ?? (url.scheme?.lowercased() == "http" ? 80 : 443)
+  }
+
   /// Follows one redirect with the same method and headers, as the Dart
   /// client does; URLSession on its own would turn a 301/302 PUT into a GET.
+  /// A redirect to another server is not followed: the request carries the
+  /// credential and the Session data. URLSession asks this only in default
+  /// and ephemeral sessions; the background session used here follows
+  /// redirects by itself, which `didCompleteWithError` and the challenge
+  /// handler account for.
   func urlSession(
     _ session: URLSession,
     task: URLSessionTask,
@@ -163,7 +199,8 @@ final class UploadTransferChannel: NSObject, URLSessionDataDelegate {
     completionHandler: @escaping (URLRequest?) -> Void
   ) {
     guard let original = task.originalRequest, task.currentRequest?.url == original.url,
-          let url = request.url else {
+          let url = request.url, let from = original.url,
+          Self.sameServer(from, url) else {
       completionHandler(nil)
       return
     }

@@ -1300,5 +1300,6 @@
   "uploadDestinationPause": "Sett opplastinger på pause",
   "uploadDestinationPauseSubtitle": "Mens målet er satt på pause, sendes ingenting dit. Opplastinger i køen venter, og fullførte økter legges ikke i køen automatisk.",
   "uploadDestinationPaused": "På pause",
-  "uploadStatusDestinationPaused": "Målet er på pause"
+  "uploadStatusDestinationPaused": "Målet er på pause",
+  "uploadProbeRedirected": "Denne adressen videresender til en annen server, og BirdNET Live følger ikke det. Be om adressen til serveren som faktisk lagrer filene."
 }

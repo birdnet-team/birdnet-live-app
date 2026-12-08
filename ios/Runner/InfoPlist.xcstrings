@@ -25,18 +25,6 @@
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Privacy - Camera Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "BirdNET Live can use the camera to attach optional photos to your recorded bird observations."
-          }
-        }
-      }
-    },
     "NSLocationAlwaysAndWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location Always and When In Use Usage Description",
       "extractionState" : "extracted_with_value",
@@ -69,18 +57,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "BirdNET Live needs microphone access to listen for bird and animal sounds for identification."
-          }
-        }
-      }
-    },
-    "NSPhotoLibraryUsageDescription" : {
-      "comment" : "Privacy - Photo Library Usage Description",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "BirdNET Live needs access to your photo library to select audio files for analysis or to save exported session data."
           }
         }
       }

@@ -1300,5 +1300,6 @@
   "uploadDestinationPause": "Приостановить загрузки",
   "uploadDestinationPauseSubtitle": "Пока назначение приостановлено, в него ничего не отправляется. Загрузки в очереди ждут, а завершённые Sessions не добавляются в очередь автоматически.",
   "uploadDestinationPaused": "Приостановлено",
-  "uploadStatusDestinationPaused": "Назначение приостановлено"
+  "uploadStatusDestinationPaused": "Назначение приостановлено",
+  "uploadProbeRedirected": "Этот адрес перенаправляет на другой сервер, а BirdNET Live за ним не следует. Запросите адрес сервера, на котором действительно хранятся файлы."
 }

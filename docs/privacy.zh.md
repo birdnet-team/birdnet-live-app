@@ -1,6 +1,6 @@
 # BirdNET Live 隐私政策
 
-**最后更新：** 2026 年 12 月 7 日
+**最后更新：** 2026 年 12 月 8 日
 
 本隐私政策适用于 **BirdNET Live**（以下简称“**本应用**”）。本应用由 **BirdNET-Team**（以下简称“**开发者**”或“**我们**”）开发并提供。
 
@@ -10,9 +10,11 @@
 |---|---|
 | **应用名称** | BirdNET Live |
 | **开发者名称** | BirdNET-Team |
-| **隐私问题联系方式** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **问题与请求** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **数据控制者** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, 德国 |
+| **TU Chemnitz 数据保护官** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-本政策由 BirdNET-Team 以自身名义发布，说明 BirdNET Live 如何保护和处理个人信息。
+BirdNET Live 由 BirdNET-Team 开发；根据 GDPR，数据控制者为 Technische Universität Chemnitz。有关本政策的问题以及与您的数据相关的请求，请发送至上方的团队邮箱，团队会阅读并回复。您也可以直接联系 TU Chemnitz 的数据保护官。
 
 ## 设备端处理
 
@@ -38,7 +40,7 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 | 天气快照（可选） | 开启**允许天气查询**时，每个 Session 记录一次气温、降水、风力、云量和天气代码 | 本地 JSON Session 文件 |
 | 应用设置 | 用户偏好 | SharedPreferences |
 
-如果您开启了设备备份（例如 Android 备份到 Google 云端硬盘或 iCloud 云备份），操作系统可能会将这些本地数据纳入备份，存储在您在该服务商的账户下。
+BirdNET Live 不包含在 Android 云备份中。在 iOS 上，如果您使用 iCloud 云备份，这些本地数据会包含在其中。
 
 ### 内置离线数据
 
@@ -88,9 +90,9 @@ GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包�
 
 ## 数据导出
 
-您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。
+您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。导出和上传的内容还会注明设备型号、操作系统版本和应用版本。
 
-包含地图的 HTML 报告在浏览器中打开时，会加载地图库（Leaflet，来自 `unpkg.com`）和地图瓦片（来自 `tile.openstreetmap.org`），因此这些服务会获知打开报告者的 IP 地址。没有网络连接时，报告仍可打开，只是不显示地图。
+HTML 报告在浏览器中打开时，会从 `birdnet.cornell.edu` 加载物种图片；如果报告包含地图，还会从 `unpkg.com` 加载地图库，并从 `tile.openstreetmap.org` 加载地图瓦片。这些服务会获知打开报告者的 IP 地址，BirdNET 服务器还会获知报告中显示的物种。没有网络连接时，报告仍可打开，但不显示图片和地图。
 
 ## 上传目标
 
@@ -104,6 +106,12 @@ GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包�
 
 单个 Session 及其录音可在 Session 列表中删除。若要在应用内清除 BirdNET Live 的本地 Session、录音、语音备忘、自定义物种列表、偏好设置和缓存，请使用**设置 → 危险操作 → 清除所有数据**。您也可以在操作系统设置中清除 BirdNET Live 的应用存储，或直接卸载本应用。
 
+## 法律依据与您的权利
+
+BirdNET-Team 不会通过本应用接收任何个人数据，因此没有可供查阅、更正或删除的关于您的信息；数据保留在您的设备上，由您自行掌控。**外部资源**中所述的可选查询以及向上传目标的上传，仅在您同意的情况下进行（GDPR 第 6 条第 1 款 (a) 项）。您可以随时关闭相应功能或移除上传目标以撤回同意；撤回不影响此前的处理。
+
+根据 GDPR，您享有查阅、更正、删除、限制处理、数据可携带以及反对的权利。如需行使这些权利，请写信至团队邮箱；您也可以联系数据保护官。对于已发送给第三方服务或上传目标的数据，请联系该服务提供方或项目组织者。您还可以向数据保护监管机构投诉，例如[萨克森州数据保护与透明事务专员](https://www.datenschutz.sachsen.de/)。
+
 ## 联系方式
 
-隐私相关问题请联系：[ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+问题与请求：[ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · TU Chemnitz 数据保护官：[datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

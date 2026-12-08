@@ -1,6 +1,6 @@
 # Polityka prywatności BirdNET Live
 
-**Ostatnia aktualizacja:** 7 grudnia 2026 r.
+**Ostatnia aktualizacja:** 8 grudnia 2026 r.
 
 Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). Aplikacja jest rozwijana i oferowana przez **BirdNET-Team** (dalej **deweloper** lub **my**).
 
@@ -10,9 +10,11 @@ Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). 
 |---|---|
 | **Nazwa aplikacji** | BirdNET Live |
 | **Nazwa dewelopera** | BirdNET-Team |
-| **Kontakt w sprawach prywatności** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Pytania i wnioski** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Administrator danych** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Niemcy |
+| **Inspektor ochrony danych TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team udostępnia tę politykę we własnym imieniu. Wyjaśnia ona, jak BirdNET Live chroni i przetwarza dane osobowe.
+BirdNET Live rozwija BirdNET-Team; administratorem danych w rozumieniu RODO jest Technische Universität Chemnitz. Pytania dotyczące tej polityki i wnioski dotyczące Twoich danych wysyłaj na podany wyżej adres zespołu, który zespół czyta i na który odpowiada. Możesz też skontaktować się bezpośrednio z inspektorem ochrony danych TU Chemnitz.
 
 ## Przetwarzanie na urządzeniu
 
@@ -38,7 +40,7 @@ BirdNET-Team nie prowadzi zaplecza serwerowego aplikacji i nie otrzymuje za poś
 | Migawka pogody (opcjonalnie) | Jednorazowy zapis temperatury, opadów, wiatru, zachmurzenia i kodu pogody na sesję, gdy **Zezwalaj na pobieranie pogody** jest włączone | Lokalne pliki JSON sesji |
 | Ustawienia aplikacji | Preferencje użytkownika | SharedPreferences |
 
-Jeśli korzystasz z kopii zapasowej urządzenia (np. kopii zapasowej Androida na Dysku Google lub kopii w iCloud), system operacyjny może dołączyć te lokalne dane do kopii zapasowej na Twoim koncie u tego dostawcy.
+BirdNET Live nie jest objęty kopią zapasową Androida w chmurze. W iOS te lokalne dane są częścią Twojej kopii zapasowej iCloud, jeśli z niej korzystasz.
 
 ### Dołączone dane offline
 
@@ -88,9 +90,9 @@ Jeśli zezwolisz na dostęp do lokalizacji przez cały czas, aplikacja podczas t
 
 ## Eksport danych
 
-Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej).
+Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej). Eksporty i przesyłane pliki podają też model urządzenia, wersję systemu operacyjnego i wersję aplikacji.
 
-Raport HTML zawierający mapę po otwarciu w przeglądarce wczytuje bibliotekę map (Leaflet z `unpkg.com`) i kafelki mapy (z `tile.openstreetmap.org`), przez co te usługi poznają adres IP osoby, która go otwiera. Bez połączenia z internetem raport działa bez mapy.
+Raport HTML po otwarciu w przeglądarce wczytuje zdjęcia gatunków z `birdnet.cornell.edu`, a jeśli zawiera mapę — także bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają adres IP osoby, która otwiera raport; serwer BirdNET poznaje ponadto pokazane w nim gatunki. Bez połączenia z internetem raport otwiera się bez zdjęć i mapy.
 
 ## Miejsca docelowe przesyłania
 
@@ -104,6 +106,12 @@ Miejsca docelowe są prowadzone przez organizatorów projektów, nie przez BirdN
 
 Pojedyncze sesje i ich nagrania można usunąć z Biblioteki sesji. Aby z poziomu aplikacji wymazać lokalne sesje, nagrania, notatki głosowe, niestandardowe listy gatunków, preferencje i pamięci podręczne BirdNET Live, użyj **Ustawienia → Strefa zagrożenia → Wyczyść wszystkie dane**. Możesz też wyczyścić pamięć aplikacji BirdNET Live w ustawieniach systemu operacyjnego lub odinstalować aplikację.
 
+## Podstawa prawna i Twoje prawa
+
+BirdNET-Team nie otrzymuje za pośrednictwem aplikacji żadnych danych osobowych, nie przechowuje więc o Tobie niczego, co mógłby udostępnić, sprostować lub usunąć; dane pozostają na Twoim urządzeniu, pod Twoją kontrolą. Opcjonalne zapytania opisane w części **Zasoby zewnętrzne** oraz przesyłanie do miejsca docelowego odbywają się wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO). Możesz ją wycofać w dowolnej chwili, wyłączając funkcję lub usuwając miejsce docelowe; nie wpływa to na wcześniejsze przetwarzanie.
+
+Na podstawie RODO masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz sprzeciwu. Aby skorzystać z tych praw, napisz na adres zespołu; możesz też skontaktować się z inspektorem ochrony danych. W sprawie danych już wysłanych do usługi zewnętrznej lub miejsca docelowego skontaktuj się z tym dostawcą lub organizatorem projektu. Możesz też wnieść skargę do organu nadzorczego ds. ochrony danych, na przykład do [Saksońskiej Pełnomocniczki ds. Ochrony Danych i Przejrzystości](https://www.datenschutz.sachsen.de/).
+
 ## Kontakt
 
-W sprawach dotyczących prywatności: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Pytania i wnioski: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Inspektor ochrony danych TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

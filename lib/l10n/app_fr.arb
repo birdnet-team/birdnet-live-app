@@ -1300,5 +1300,6 @@
   "uploadDestinationPause": "Mettre les envois en pause",
   "uploadDestinationPauseSubtitle": "Tant que la destination est en pause, rien ne lui est envoyé. Les envois en file d'attente patientent et les Sessions terminées ne sont pas mises en file automatiquement.",
   "uploadDestinationPaused": "En pause",
-  "uploadStatusDestinationPaused": "Destination en pause"
+  "uploadStatusDestinationPaused": "Destination en pause",
+  "uploadProbeRedirected": "Cette adresse redirige vers un autre serveur, ce que BirdNET Live ne suit pas. Demandez l'adresse du serveur qui stocke réellement les fichiers."
 }

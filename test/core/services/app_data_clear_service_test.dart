@@ -46,6 +46,7 @@ void main() {
       await writeFile('${temporaryDir.path}/birdnet_norm_cache/clip.wav');
       await writeFile('${temporaryDir.path}/birdnet_spec_wav/session.wav');
       await writeFile('${temporaryDir.path}/shared_clips/clip.flac');
+      await writeFile('${temporaryDir.path}/shared_audio/shared.wav');
       await writeFile('${temporaryDir.path}/other_cache/keep.tmp');
 
       var mapTileCacheCleared = false;
@@ -76,6 +77,10 @@ void main() {
       );
       expect(
         Directory('${temporaryDir.path}/birdnet_spec_wav').existsSync(),
+        isFalse,
+      );
+      expect(
+        Directory('${temporaryDir.path}/shared_audio').existsSync(),
         isFalse,
       );
       expect(

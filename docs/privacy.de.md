@@ -1,6 +1,6 @@
 # Datenschutzerklärung für BirdNET Live
 
-**Zuletzt aktualisiert:** 7. Dezember 2026
+**Zuletzt aktualisiert:** 8. Dezember 2026
 
 Diese Datenschutzerklärung gilt für **BirdNET Live** (die **App**). Die App wird von **BirdNET-Team** (dem **Entwickler**, **wir** oder **uns**) entwickelt und angeboten.
 
@@ -10,9 +10,11 @@ Diese Datenschutzerklärung gilt für **BirdNET Live** (die **App**). Die App wi
 |---|---|
 | **App-Name** | BirdNET Live |
 | **Entwicklername** | BirdNET-Team |
-| **Datenschutzkontakt** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Fragen und Anfragen** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Verantwortlicher** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Deutschland |
+| **Datenschutzbeauftragter der TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team stellt diese Erklärung im eigenen Namen bereit. Sie erläutert, wie BirdNET Live personenbezogene Daten schützt und verarbeitet.
+BirdNET-Team entwickelt BirdNET Live; Verantwortlicher im Sinne der DSGVO ist die Technische Universität Chemnitz. Fragen zu dieser Erklärung und Anfragen zu Ihren Daten senden Sie bitte an die oben genannte Team-Adresse, die das Team liest und beantwortet. Sie können sich auch direkt an den Datenschutzbeauftragten der TU Chemnitz wenden.
 
 ## Lokale Verarbeitung auf dem Gerät
 
@@ -38,7 +40,7 @@ BirdNET-Team betreibt kein App-Backend und erhält über BirdNET Live weder Ihre
 | Wetter-Snapshot (optional) | Einmalige Aufnahme von Temperatur, Niederschlag, Wind, Bewölkung und Wettercode pro Sitzung, wenn **Wetterabfrage erlauben** aktiv ist | Lokale JSON-Sitzungsdateien |
 | App-Einstellungen | Einstellungen der App | SharedPreferences |
 
-Wenn Sie die Gerätesicherung nutzen (zum Beispiel die Android-Sicherung in Google Drive oder iCloud-Backup), kann das Betriebssystem diese lokalen Daten in die Sicherung aufnehmen, unter Ihrem Konto bei diesem Anbieter.
+BirdNET Live ist nicht Teil der Android-Cloud-Sicherung. Unter iOS sind diese lokalen Daten in Ihrem iCloud-Backup enthalten, wenn Sie es nutzen.
 
 ### Gebündelte Offline-Daten
 
@@ -88,9 +90,9 @@ Wenn Sie den Standortzugriff „immer“ erlauben, zeichnet die App während ein
 
 ## Datenexport
 
-Sie können Sitzungsdaten in verschiedenen Formaten exportieren (Raven Selection Tables, CSV, JSON, GPX) und unter **Einstellungen → Export & Sync → Formate** beliebig viele Formate gleichzeitig anhaken; ausgewählte Formate werden in einem einzigen ZIP zusammen mit Audioclips und dem optionalen, eigenständigen HTML-Bericht gebündelt. Exporte werden lokal generiert und über das Teilen-Menü des Systems geteilt. Die App lädt keine Exportdaten auf Server hoch, außer auf Upload-Ziele, die Sie selbst hinzugefügt haben (siehe unten).
+Sie können Sitzungsdaten in verschiedenen Formaten exportieren (Raven Selection Tables, CSV, JSON, GPX) und unter **Einstellungen → Export & Sync → Formate** beliebig viele Formate gleichzeitig anhaken; ausgewählte Formate werden in einem einzigen ZIP zusammen mit Audioclips und dem optionalen, eigenständigen HTML-Bericht gebündelt. Exporte werden lokal generiert und über das Teilen-Menü des Systems geteilt. Die App lädt keine Exportdaten auf Server hoch, außer auf Upload-Ziele, die Sie selbst hinzugefügt haben (siehe unten). Exporte und Uploads nennen außerdem das Gerätemodell, die Betriebssystemversion und die App-Version.
 
-Ein HTML-Bericht mit Karte lädt beim Öffnen im Browser die Kartenbibliothek (Leaflet, von `unpkg.com`) und Kartenkacheln (von `tile.openstreetmap.org`). Dabei erfahren diese Dienste die IP-Adresse der Person, die den Bericht öffnet. Ohne Internetverbindung funktioniert der Bericht ohne Karte.
+Ein HTML-Bericht lädt beim Öffnen im Browser die Artenbilder von `birdnet.cornell.edu` und, wenn er eine Karte enthält, die Kartenbibliothek von `unpkg.com` und Kartenkacheln von `tile.openstreetmap.org`. Diese Dienste erfahren die IP-Adresse der Person, die den Bericht öffnet; der BirdNET-Server erfährt außerdem, welche Arten er zeigt. Ohne Internetverbindung öffnet sich der Bericht ohne Bilder und Karte.
 
 ## Upload-Ziele
 
@@ -104,6 +106,12 @@ Ziele werden von Projektleitungen betrieben, nicht von BirdNET-Team, nach deren 
 
 Einzelne Sitzungen und ihre Aufnahmen können in der Session Library gelöscht werden. Um lokale BirdNET-Live-Sessions, Aufnahmen, Sprachnotizen, eigene Artenlisten, Einstellungen und Caches direkt in der App zu löschen, verwenden Sie **Einstellungen → Gefahrenzone → Alle Daten löschen**. Alternativ können Sie den BirdNET-Live-App-Speicher in den Systemeinstellungen löschen oder die App deinstallieren.
 
+## Rechtsgrundlage und Ihre Rechte
+
+BirdNET-Team erhält über die App keine personenbezogenen Daten und hat daher nichts über Sie gespeichert, das es beauskunften, berichtigen oder löschen könnte; die Daten bleiben auf Ihrem Gerät und unter Ihrer Kontrolle. Die optionalen Abfragen unter **Externe Ressourcen** und Uploads an ein Upload-Ziel erfolgen nur mit Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können sie jederzeit widerrufen, indem Sie die Funktion ausschalten oder das Ziel entfernen; die frühere Verarbeitung bleibt davon unberührt.
+
+Nach der DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Um diese Rechte auszuüben, schreiben Sie an die Team-Adresse; Sie können sich auch an den Datenschutzbeauftragten wenden. Für Daten, die bereits an einen Drittanbieter oder ein Upload-Ziel gesendet wurden, wenden Sie sich an diesen Anbieter oder die Projektorganisation. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der [Sächsischen Datenschutz- und Transparenzbeauftragten](https://www.datenschutz.sachsen.de/).
+
 ## Kontakt
 
-Für Fragen zum Datenschutz: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Fragen und Anfragen: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Datenschutzbeauftragter der TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

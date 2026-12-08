@@ -5675,5 +5675,9 @@
   "uploadStatusDestinationPaused": "Destination paused",
   "@uploadStatusDestinationPaused": {
     "description": "Upload status line when the job waits because its destination is paused"
+  },
+  "uploadProbeRedirected": "This address redirects to a different server, which BirdNET Live does not follow. Ask for the address of the server that actually stores the files.",
+  "@uploadProbeRedirected": {
+    "description": "Probe failure: the server answered with a redirect to a different host, which is not followed"
   }
 }
