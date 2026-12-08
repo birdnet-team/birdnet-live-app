@@ -263,6 +263,18 @@ class AboutScreen extends ConsumerWidget {
                   openExternalUrl(context, AppConstants.birdnetDonateUrl),
             ),
 
+            // Species photos: where they come from, and that each keeps its
+            // own license (the species details credit each one)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Text(
+                l10n.aboutSpeciesPhotosDescription,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+
             const SizedBox(height: 32),
           ],
         ),

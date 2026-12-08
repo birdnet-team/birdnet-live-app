@@ -7,7 +7,7 @@
 //   • Common name + scientific name
 //   • Wikipedia excerpt (if available from API)
 //   • External links (eBird, iNaturalist)
-//   • Image credit
+//   • Image credit: photographer, license, and source
 //
 // ### Usage
 //
@@ -26,11 +26,13 @@ import '../../../shared/models/taxonomy_species.dart';
 import '../../../shared/providers/settings_providers.dart';
 import '../../../shared/services/link_launcher.dart';
 import '../../../shared/utils/app_icons.dart';
+import '../../../shared/utils/photo_credit.dart';
 import '../explore_providers.dart';
 import '../explore_tier.dart';
 import '../../inference/geo_model.dart';
 import '../../history/global_species_history.dart';
 import '../../live/live_providers.dart';
+import 'photo_credit_line.dart';
 import 'pick_wikipedia_url.dart';
 
 /// Shows a modal bottom sheet with detailed species information.
@@ -191,19 +193,17 @@ class _SpeciesInfoSheetState extends ConsumerState<_SpeciesInfoSheet> {
               ),
 
               // ── Image credit (below photo) ────────────────────
-              if (_detail?.imageAuthor != null)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                  child: Text(
-                    '${l10n.speciesPhotoCreditLabel}: ${_detail!.imageAuthor}'
-                    '${_detail!.imageSource != null ? ' — ${_detail!.imageSource}' : ''}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: highContrast
-                          ? theme.colorScheme.onSurface
-                          : theme.colorScheme.onSurface.withAlpha(100),
+              // Photographer, license, and source, as the photo's license
+              // asks for.
+              if (_detail != null)
+                if (PhotoCredit.of(_detail!) case final credit?)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+                    child: PhotoCreditLine(
+                      credit: credit,
+                      highContrast: highContrast,
                     ),
                   ),
-                ),
 
               // ── Names ────────────────────────────────────────
               Padding(

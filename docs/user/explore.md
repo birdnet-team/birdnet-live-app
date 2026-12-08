@@ -58,7 +58,7 @@ Tiers are **relative to the current location**. They adapt to how strongly the g
 The overlay can show:
 
 - larger image
-- image credit
+- image credit: photographer, license, and source
 - common and scientific names
 - bundled description text when available
 - weekly expected-frequency chart

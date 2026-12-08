@@ -58,7 +58,7 @@ Os níveis são **relativos ao local atual**. Eles se adaptam à força com que 
 A sobreposição pode mostrar:
 
 - imagem maior
-- crédito da imagem
+- crédito da imagem com autoria, licença e fonte
 - nomes comum e científico
 - texto descritivo incluído no app, quando disponível
 - gráfico semanal de frequência esperada

@@ -425,6 +425,10 @@
   "@aboutCreditsDescription": {
     "description": "Credits description"
   },
+  "aboutSpeciesPhotosDescription": "Species photos from iNaturalist, Wikimedia Commons, and the Macaulay Library. Each photo keeps its own license, shown below the photo in the species details.",
+  "@aboutSpeciesPhotosDescription": {
+    "description": "About screen, small note below the links: sources and licensing of the bundled species photos. iNaturalist, Wikimedia Commons, and Macaulay Library stay in English"
+  },
   "aboutFunding": "Funding",
   "@aboutFunding": {
     "description": "Section title for the funding card on the About screen"
@@ -4701,6 +4705,10 @@
   "speciesPhotoCreditLabel": "Photo",
   "@speciesPhotoCreditLabel": {
     "description": "Label preceding the photo credit on the species detail sheet"
+  },
+  "speciesPhotoPublicDomain": "Public domain",
+  "@speciesPhotoPublicDomain": {
+    "description": "Shown in the photo credit on the species detail sheet in place of a license name, for a photo in the public domain"
   },
   "speciesChartNoData": "No probability data for this location.",
   "@speciesChartNoData": {

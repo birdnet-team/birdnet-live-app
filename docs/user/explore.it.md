@@ -58,7 +58,7 @@ I livelli sono **relativi alla posizione attuale**. Si adattano a quanto forteme
 Il pannello può mostrare:
 
 - un'immagine più grande
-- i crediti dell'immagine
+- i crediti dell'immagine con autore, licenza e fonte
 - nomi comuni e scientifici
 - testo descrittivo incluso nell'app, quando disponibile
 - il grafico settimanale della frequenza prevista

@@ -335,6 +335,91 @@ void main() {
       expect(bare, contains('Parus%20caeruleus?size=thumb'));
     });
 
+    test('species cards credit their photo', () {
+      final taxonomy = TaxonomyService()
+        ..loadFromCsv(
+          'birdnet_id,scientific_name,scientific_name_aliases,common_name,'
+          'image_author,image_license,image_source\n'
+          'BN07148,Turdus merula,,Eurasian Blackbird,'
+          'Kent <Ross>,cc-by-sa-3.0-au,iNaturalist\n'
+          'BN02030,Cyanistes caeruleus,,Eurasian Blue Tit,'
+          'Ryan Schain,© Macaulay Library,Macaulay Library ML68039391\n'
+          'BN00001,Erithacus rubecula,,European Robin,,pd,Wikimedia\n'
+          'BN00002,Sitta europaea,,Eurasian Nuthatch,,,',
+        );
+      DetectionRecord det(String sci, int minute) => DetectionRecord(
+        scientificName: sci,
+        commonName: sci,
+        confidence: 0.8,
+        timestamp: DateTime.utc(2026, 5, 28, 10, minute),
+      );
+      final session = LiveSession(
+        id: 'credit-session',
+        startTime: DateTime.utc(2026, 5, 28, 10),
+        endTime: DateTime.utc(2026, 5, 28, 10, 10),
+        settings: const SessionSettings(
+          windowDuration: 3,
+          confidenceThreshold: 25,
+          inferenceRate: 1.0,
+          speciesFilterMode: 'off',
+        ),
+        detections: [
+          det('Turdus merula', 1),
+          det('Cyanistes caeruleus', 2),
+          det('Erithacus rubecula', 3),
+          det('Sitta europaea', 4),
+        ],
+      );
+
+      final html = buildHtmlReport(session, taxonomy: taxonomy);
+
+      expect(
+        html,
+        contains(
+          'Photo: Kent &lt;Ross&gt; &middot; '
+          '<a href="https://creativecommons.org/licenses/by-sa/3.0/au/"'
+          ' target="_blank" rel="noopener">CC\u00A0BY-SA\u00A03.0\u00A0AU</a>'
+          ' &middot; iNaturalist</div>',
+        ),
+      );
+      expect(
+        html,
+        contains(
+          'Photo: <a href="https://macaulaylibrary.org/asset/68039391"'
+          ' target="_blank" rel="noopener">© Ryan Schain / Macaulay Library</a>'
+          '</div>',
+        ),
+      );
+      expect(html, contains('Photo: Public domain &middot; Wikimedia</div>'));
+      // The nuthatch has no credit data, so its card has no credit line.
+      expect('<div class="photo-credit"'.allMatches(html), hasLength(3));
+      expect(html, contains('each is credited on its species card'));
+
+      // Without a taxonomy there is nothing to credit the photos with.
+      final bare = buildHtmlReport(session);
+      expect(bare, isNot(contains('<div class="photo-credit"')));
+      expect(bare, isNot(contains('Species photos by their photographers')));
+    });
+
+    test('a report without detections has no photo note', () {
+      final session = LiveSession(
+        id: 'empty-session',
+        startTime: DateTime.utc(2026, 5, 28, 10),
+        endTime: DateTime.utc(2026, 5, 28, 10, 10),
+        settings: const SessionSettings(
+          windowDuration: 3,
+          confidenceThreshold: 25,
+          inferenceRate: 1.0,
+          speciesFilterMode: 'off',
+        ),
+      );
+
+      final html = buildHtmlReport(session);
+
+      expect(html, isNot(contains('Species photos by their photographers')));
+      expect(html, contains('Species data &copy;'));
+    });
+
     test(
       'defaults report cards to collapsed confidence order with audio first',
       () {
