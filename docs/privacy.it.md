@@ -1,6 +1,6 @@
 # Informativa sulla Privacy di BirdNET Live
 
-**Ultimo aggiornamento:** 7 dicembre 2026
+**Ultimo aggiornamento:** 8 dicembre 2026
 
 Questa Informativa sulla Privacy si applica a **BirdNET Live** (l'**app**). L'app è sviluppata e offerta da **BirdNET-Team** (lo **sviluppatore**, **noi** o **nostro**).
 
@@ -10,9 +10,11 @@ Questa Informativa sulla Privacy si applica a **BirdNET Live** (l'**app**). L'ap
 |---|---|
 | **Nome dell'app** | BirdNET Live |
 | **Nome dello sviluppatore** | BirdNET-Team |
-| **Contatto privacy** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Domande e richieste** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Titolare del trattamento** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Germania |
+| **Responsabile della protezione dei dati della TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team fornisce questa informativa a proprio nome. Essa spiega come BirdNET Live protegge e tratta le informazioni personali.
+BirdNET-Team sviluppa BirdNET Live; il titolare del trattamento ai sensi del GDPR è la Technische Universität Chemnitz. Invia domande su questa informativa e richieste relative ai tuoi dati all'indirizzo del team indicato sopra, che il team legge e a cui risponde. Puoi anche contattare direttamente il responsabile della protezione dei dati della TU Chemnitz.
 
 ## Elaborazione sul Dispositivo
 
@@ -38,7 +40,7 @@ BirdNET-Team non gestisce un backend dell'app e non riceve tramite BirdNET Live 
 | Snapshot meteo (opzionale) | Cattura una tantum di temperatura, precipitazioni, vento, nuvolosità e codice meteo per sessione quando **Consenti ricerca meteo** è attivo | File JSON di sessione locali |
 | Impostazioni dell'app | Preferenze utente | SharedPreferences |
 
-Se attivi il backup del dispositivo (ad esempio il backup Android su Google Drive o il backup iCloud), il sistema operativo può includere questi dati locali nel backup, con il tuo account presso quel fornitore.
+BirdNET Live non fa parte del backup su cloud di Android. Su iOS questi dati locali sono inclusi nel tuo backup iCloud, se lo usi.
 
 ### Dati offline integrati
 
@@ -88,9 +90,9 @@ Se consenti sempre l'accesso alla posizione, durante un Survey l'app registra la
 
 ## Esportazione Dati
 
-Puoi esportare i dati di sessione in più formati (Raven Selection Tables, CSV, JSON, GPX) e spuntare qualsiasi combinazione di formati contemporaneamente sotto **Impostazioni → Esportazione e sincronizzazione → Formati**; i formati selezionati vengono raggruppati in un unico ZIP insieme alle clip audio e al report HTML autonomo opzionale. Le esportazioni sono generate localmente e condivise tramite il pannello di condivisione del sistema. L'app non carica alcun dato di esportazione su server, tranne verso le destinazioni di caricamento che hai aggiunto tu stesso (vedi sotto).
+Puoi esportare i dati di sessione in più formati (Raven Selection Tables, CSV, JSON, GPX) e spuntare qualsiasi combinazione di formati contemporaneamente sotto **Impostazioni → Esportazione e sincronizzazione → Formati**; i formati selezionati vengono raggruppati in un unico ZIP insieme alle clip audio e al report HTML autonomo opzionale. Le esportazioni sono generate localmente e condivise tramite il pannello di condivisione del sistema. L'app non carica alcun dato di esportazione su server, tranne verso le destinazioni di caricamento che hai aggiunto tu stesso (vedi sotto). Le esportazioni e i caricamenti indicano anche il modello del dispositivo, la versione del sistema operativo e la versione dell'app.
 
-Un report HTML che contiene una mappa, quando viene aperto in un browser, carica la libreria della mappa (Leaflet, da `unpkg.com`) e le tessere della mappa (da `tile.openstreetmap.org`), rivelando a questi servizi l'indirizzo IP di chi lo apre. Senza connessione a Internet il report funziona senza la mappa.
+Quando viene aperto in un browser, un report HTML carica le immagini delle specie da `birdnet.cornell.edu` e, se contiene una mappa, la libreria della mappa da `unpkg.com` e le tessere della mappa da `tile.openstreetmap.org`. Questi servizi vedono l'indirizzo IP di chi apre il report; il server BirdNET vede inoltre quali specie mostra. Senza connessione a Internet il report si apre senza immagini né mappa.
 
 ## Destinazioni di caricamento
 
@@ -104,6 +106,12 @@ Le destinazioni sono gestite da chi organizza i progetti, non da BirdNET-Team, s
 
 Le singole sessioni e le loro registrazioni possono essere eliminate dalla Libreria delle sessioni. Per cancellare dall'app le sessioni locali, le registrazioni, le note vocali, le liste di specie personalizzate, le preferenze e le cache di BirdNET Live, usa **Impostazioni → Zona di pericolo → Elimina tutti i dati**. Puoi anche cancellare lo spazio di archiviazione dell'app BirdNET Live nelle impostazioni del tuo sistema operativo o disinstallare l'app.
 
+## Base giuridica e i tuoi diritti
+
+BirdNET-Team non riceve dati personali tramite l'app e quindi non conserva nulla su di te che possa comunicare, rettificare o cancellare; i dati restano sul tuo dispositivo, sotto il tuo controllo. Le ricerche facoltative descritte in **Servizi di Terze Parti** e i caricamenti verso una destinazione di caricamento avvengono solo con il tuo consenso (art. 6, par. 1, lett. a) del GDPR). Puoi revocarlo in qualsiasi momento disattivando la funzione o rimuovendo la destinazione; ciò non incide sul trattamento precedente.
+
+In base al GDPR hai il diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione. Per esercitare questi diritti scrivi all'indirizzo del team; puoi anche contattare il responsabile della protezione dei dati. Per i dati già inviati a un servizio di terze parti o a una destinazione di caricamento, rivolgiti a quel fornitore o all'organizzatore del progetto. Puoi inoltre presentare reclamo a un'autorità di controllo per la protezione dei dati, ad esempio alla [Commissaria per la protezione dei dati e la trasparenza della Sassonia](https://www.datenschutz.sachsen.de/).
+
 ## Contatti
 
-Per domande sulla privacy: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Domande e richieste: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Responsabile della protezione dei dati della TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

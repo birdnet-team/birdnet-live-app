@@ -13,7 +13,9 @@
 //
 // [sendWithAuth] is the one place that performs the retry, and also follows a
 // single redirect for every method, so a server that answers PUT or MKCOL
-// with 301/307 (an alias host, a canonical path) is not reported as broken.
+// with 301/307 (a canonical path, http to https) is not reported as broken.
+// A redirect to another host is not followed: it would hand the credential
+// and the upload to a server the user never added.
 // =============================================================================
 
 import 'dart:convert';
@@ -293,13 +295,25 @@ Future<http.StreamedResponse> sendWithAuth(
     }
     final location = response.headers['location'];
     if (!redirected && location != null && _isRedirect(response.statusCode)) {
+      final next = target.resolve(location);
+      // The request carries the credential and the Session data, so it only
+      // follows a redirect that stays on the server the user added.
+      if (!_sameServer(target, next)) return response;
       redirected = true;
-      target = target.resolve(location);
+      target = next;
       await response.stream.drain<void>().timeout(timeout);
       continue;
     }
     return response;
   }
+}
+
+/// Whether [to] is on the same host and port as [from], over the same scheme
+/// or upgraded from http to https.
+bool _sameServer(Uri from, Uri to) {
+  if (to.host.toLowerCase() != from.host.toLowerCase()) return false;
+  if (to.scheme == from.scheme) return to.port == from.port;
+  return from.scheme == 'http' && to.scheme == 'https';
 }
 
 bool _isRedirect(int status) =>

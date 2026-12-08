@@ -1,6 +1,6 @@
 # Personvernerklæring for BirdNET Live
 
-**Sist oppdatert:** 7. desember 2026
+**Sist oppdatert:** 8. desember 2026
 
 Denne personvernerklæringen gjelder for **BirdNET Live** (**appen**). Appen utvikles og tilbys av **BirdNET-Team** (**utvikleren**, **vi** eller **oss**).
 
@@ -10,9 +10,11 @@ Denne personvernerklæringen gjelder for **BirdNET Live** (**appen**). Appen utv
 |---|---|
 | **Appnavn** | BirdNET Live |
 | **Utviklernavn** | BirdNET-Team |
-| **Personvernkontakt** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Spørsmål og forespørsler** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Behandlingsansvarlig** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Tyskland |
+| **Personvernombud ved TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team gir denne erklæringen i eget navn. Den forklarer hvordan BirdNET Live beskytter og behandler personopplysninger.
+BirdNET-Team utvikler BirdNET Live; behandlingsansvarlig etter GDPR er Technische Universität Chemnitz. Send spørsmål om denne erklæringen og forespørsler om dataene dine til teamadressen ovenfor, som teamet leser og svarer på. Du kan også kontakte personvernombudet ved TU Chemnitz direkte.
 
 ## Behandling på enheten
 
@@ -38,7 +40,7 @@ BirdNET-Team driver ingen serverløsning for appen og mottar ikke opptakene dine
 | Værøyeblikksbilde (valgfritt) | Engangsregistrering av temperatur, nedbør, vind, skydekke og værkode per Session når **Tillat væroppslag** er på | Lokale JSON-filer for Session |
 | Appinnstillinger | Brukerinnstillinger | SharedPreferences |
 
-Hvis du bruker sikkerhetskopiering av enheten (for eksempel Android-sikkerhetskopi til Google Disk eller iCloud-sikkerhetskopi), kan operativsystemet ta med disse lokale dataene i sikkerhetskopien, under kontoen din hos den leverandøren.
+BirdNET Live er ikke med i Androids skysikkerhetskopi. På iOS er disse lokale dataene med i iCloud-sikkerhetskopien din hvis du bruker den.
 
 ### Data som følger med appen
 
@@ -88,9 +90,9 @@ Hvis du tillater posisjonstilgang hele tiden, registrerer appen også posisjonen
 
 ## Dataeksport
 
-Du kan eksportere Session-data i flere formater (Raven Selection Tables, CSV, JSON, GPX) og velge en hvilken som helst kombinasjon under **Innstillinger → Eksport og synk → Formater**. De valgte formatene samles i én ZIP-fil sammen med eventuelle lydklipp og den valgfrie HTML-rapporten. Eksporter opprettes lokalt og deles via systemets delingsmeny. Appen laster ikke opp eksportdata til noen server, bortsett fra til opplastingsmål du selv har lagt til (se nedenfor).
+Du kan eksportere Session-data i flere formater (Raven Selection Tables, CSV, JSON, GPX) og velge en hvilken som helst kombinasjon under **Innstillinger → Eksport og synk → Formater**. De valgte formatene samles i én ZIP-fil sammen med eventuelle lydklipp og den valgfrie HTML-rapporten. Eksporter opprettes lokalt og deles via systemets delingsmeny. Appen laster ikke opp eksportdata til noen server, bortsett fra til opplastingsmål du selv har lagt til (se nedenfor). Eksporter og opplastinger oppgir også enhetsmodell, operativsystemversjon og appversjon.
 
-En HTML-rapport med kart laster inn kartbiblioteket (Leaflet, fra `unpkg.com`) og kartfliser (fra `tile.openstreetmap.org`) når den åpnes i en nettleser, slik at disse tjenestene ser IP-adressen til den som åpner rapporten. Uten internettforbindelse fungerer rapporten uten kart.
+En HTML-rapport laster inn artsbildene fra `birdnet.cornell.edu` når den åpnes i en nettleser, og hvis den inneholder et kart, også kartbiblioteket fra `unpkg.com` og kartfliser fra `tile.openstreetmap.org`. Disse tjenestene ser IP-adressen til den som åpner rapporten; BirdNET-serveren ser i tillegg hvilke arter den viser. Uten internettforbindelse åpnes rapporten uten bilder og kart.
 
 ## Opplastingsmål
 
@@ -104,6 +106,12 @@ Opplastingsmål drives av prosjektledere, ikke av BirdNET-Team, etter deres egne
 
 Enkeltstående Sessions og tilhørende opptak kan slettes fra Session-biblioteket. For å slette BirdNET Lives lokale Sessions, opptak, talenotater, egendefinerte artslister, innstillinger og hurtigbuffere fra appen bruker du **Innstillinger → Faresone → Slett alle data**. Du kan også tømme BirdNET Lives applagring i operativsystemets innstillinger eller avinstallere appen.
 
+## Rettslig grunnlag og rettighetene dine
+
+BirdNET-Team mottar ingen personopplysninger gjennom appen, og har derfor ingenting om deg som kan utleveres, rettes eller slettes; dataene blir på enheten din, under din kontroll. De valgfrie oppslagene under **Eksterne ressurser** og opplastinger til et opplastingsmål skjer bare med ditt samtykke (GDPR art. 6 nr. 1 bokstav a). Du kan når som helst trekke det tilbake ved å slå av funksjonen eller fjerne målet; tidligere behandling påvirkes ikke.
+
+Etter GDPR har du rett til innsyn, retting, sletting, begrensning av behandlingen, dataportabilitet og til å protestere. For å bruke disse rettighetene skriver du til teamadressen; du kan også kontakte personvernombudet. For data som allerede er sendt til en tredjepartstjeneste eller et opplastingsmål, kontakter du den leverandøren eller prosjektarrangøren. Du kan også klage til en tilsynsmyndighet for personvern, for eksempel [Sachsens personvern- og åpenhetsombud](https://www.datenschutz.sachsen.de/).
+
 ## Kontakt
 
-For spørsmål om personvern: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Spørsmål og forespørsler: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Personvernombud ved TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

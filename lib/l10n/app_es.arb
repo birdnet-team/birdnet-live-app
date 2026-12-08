@@ -1298,5 +1298,6 @@
   "uploadDestinationPause": "Pausar subidas",
   "uploadDestinationPauseSubtitle": "Mientras está en pausa no se envía nada a este destino. Las subidas en cola esperan y las Sessions terminadas no se ponen en cola automáticamente.",
   "uploadDestinationPaused": "En pausa",
-  "uploadStatusDestinationPaused": "Destino en pausa"
+  "uploadStatusDestinationPaused": "Destino en pausa",
+  "uploadProbeRedirected": "Esta dirección redirige a otro servidor y BirdNET Live no sigue esa redirección. Pide la dirección del servidor que realmente guarda los archivos."
 }

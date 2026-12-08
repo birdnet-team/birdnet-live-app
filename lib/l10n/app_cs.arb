@@ -1298,5 +1298,6 @@
   "uploadDestinationPause": "Pozastavit odesílání",
   "uploadDestinationPauseSubtitle": "Dokud je cíl pozastaven, nic se do něj neodesílá. Položky ve frontě čekají a dokončené Sessions se automaticky nezařazují.",
   "uploadDestinationPaused": "Pozastaveno",
-  "uploadStatusDestinationPaused": "Cíl pozastaven"
+  "uploadStatusDestinationPaused": "Cíl pozastaven",
+  "uploadProbeRedirected": "Tato adresa přesměrovává na jiný server, což BirdNET Live nenásleduje. Vyžádejte si adresu serveru, který soubory skutečně ukládá."
 }

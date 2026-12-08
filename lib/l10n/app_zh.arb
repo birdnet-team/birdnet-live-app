@@ -1298,5 +1298,6 @@
   "uploadDestinationPause": "暂停上传",
   "uploadDestinationPauseSubtitle": "暂停期间不会向此目标发送任何内容。队列中的上传会等待，已完成的 Session 不会自动加入队列。",
   "uploadDestinationPaused": "已暂停",
-  "uploadStatusDestinationPaused": "目标已暂停"
+  "uploadStatusDestinationPaused": "目标已暂停",
+  "uploadProbeRedirected": "此地址会重定向到另一台服务器，BirdNET Live 不会跟随该重定向。请索取实际存储文件的服务器地址。"
 }

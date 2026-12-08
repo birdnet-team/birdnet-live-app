@@ -19,6 +19,7 @@
 		5E1A2B3C4D5E6F7080900013 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5E1A2B3C4D5E6F7080900012 /* Localizable.xcstrings */; };
 		5E1A2B3C4D5E6F7080900015 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5E1A2B3C4D5E6F7080900014 /* AppShortcuts.strings */; };
 		5E1A2B3C4D5E6F7080900017 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5E1A2B3C4D5E6F7080900016 /* InfoPlist.xcstrings */; };
+		5E1A2B3C4D5E6F7080900019 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5E1A2B3C4D5E6F7080900018 /* PrivacyInfo.xcprivacy */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
@@ -65,6 +66,7 @@
 		5E1A2B3C4D5E6F7080900060 /* UploadTransferChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadTransferChannel.swift; sourceTree = "<group>"; };
 		5E1A2B3C4D5E6F7080900012 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		5E1A2B3C4D5E6F7080900016 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		5E1A2B3C4D5E6F7080900018 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		5E1A2B3C4D5E6F70809000A0 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		5E1A2B3C4D5E6F70809000A1 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		5E1A2B3C4D5E6F70809000A2 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
@@ -171,6 +173,7 @@
 				5E1A2B3C4D5E6F7080900012 /* Localizable.xcstrings */,
 				5E1A2B3C4D5E6F7080900014 /* AppShortcuts.strings */,
 				5E1A2B3C4D5E6F7080900016 /* InfoPlist.xcstrings */,
+				5E1A2B3C4D5E6F7080900018 /* PrivacyInfo.xcprivacy */,
 				1A2B3C4D5E6F708192A3B4C4 /* NativeAudioDecoder.swift */,
 				1A2B3C4D5E6F708192A3B4C6 /* TtsChannel.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -295,6 +298,7 @@
 				5E1A2B3C4D5E6F7080900013 /* Localizable.xcstrings in Resources */,
 				5E1A2B3C4D5E6F7080900015 /* AppShortcuts.strings in Resources */,
 				5E1A2B3C4D5E6F7080900017 /* InfoPlist.xcstrings in Resources */,
+				5E1A2B3C4D5E6F7080900019 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

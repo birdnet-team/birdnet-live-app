@@ -9,7 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position. The HTML report checks the integrity of the map library it loads, and the privacy policy now covers background location in Survey, device backups, and the report's map requests.
+- Android: BirdNET Live is no longer part of Android's cloud backup.
+- Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position, and the HTML report checks the integrity of the map library it loads.
+- The privacy policy now names the controller and data protection officer, the legal basis, and your rights under the GDPR, and covers background location in Survey, device backups, and what an HTML report loads.
+
+### Fixed
+
+- Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
+- **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
+- iOS: the app no longer declares camera and photo library access it never used.
 
 ## [1.4.0] - 2026-12-01
 

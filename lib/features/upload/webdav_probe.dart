@@ -49,6 +49,9 @@ enum ProbeFailure {
   timeout,
   unauthorized,
   notWebDav,
+
+  /// The server redirects to another server, which is not followed.
+  redirected,
   uploadForbidden,
   notFound,
   quotaExceeded,
@@ -474,6 +477,9 @@ class WebDavProbe {
         return ProbeFailure.serverError;
     }
     if (status >= 500) return ProbeFailure.serverError;
+    // sendWithAuth follows a redirect within the same server, so a 3xx that
+    // arrives here points somewhere else.
+    if (status >= 300 && status < 400) return ProbeFailure.redirected;
     if (step == _Step.options) {
       // Many servers answer OPTIONS loosely; only hard failures count here.
       return status == 404 ? ProbeFailure.notFound : null;
