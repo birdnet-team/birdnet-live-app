@@ -7,7 +7,7 @@
 //   • Common name + scientific name
 //   • Wikipedia excerpt (if available from API)
 //   • External links (eBird, iNaturalist)
-//   • Image credit: photographer, license (linked), and source
+//   • Image credit: photographer, license, and source
 //
 // ### Usage
 //
@@ -193,8 +193,8 @@ class _SpeciesInfoSheetState extends ConsumerState<_SpeciesInfoSheet> {
               ),
 
               // ── Image credit (below photo) ────────────────────
-              // Photographer, license (linked), and source, as the photo's
-              // license asks for.
+              // Photographer, license, and source, as the photo's license
+              // asks for.
               if (_detail != null)
                 if (PhotoCredit.of(_detail!) case final credit?)
                   Padding(

@@ -30,7 +30,7 @@ void main() {
       .text
       .toPlainText();
 
-  testWidgets('photographer, license, and source, with the license linked', (
+  testWidgets('photographer, license, and source, as plain text', (
     tester,
   ) async {
     final credit = PhotoCredit.fromFields(
@@ -41,19 +41,8 @@ void main() {
     await pump(tester, credit);
 
     expect(lineText(tester), 'Photo: Kent Ross · CC\u00A0BY-NC · iNaturalist');
-    expect(find.byType(InkWell), findsOneWidget);
-    final handle = tester.ensureSemantics();
-    expect(
-      tester.getSemantics(find.byType(InkWell)),
-      matchesSemantics(
-        label: 'Photo: Kent Ross · CC\u00A0BY-NC · iNaturalist',
-        isLink: true,
-        isFocusable: true,
-        hasTapAction: true,
-        hasFocusAction: true,
-      ),
-    );
-    handle.dispose();
+    // The app links to no license page.
+    expect(find.byType(InkWell), findsNothing);
   });
 
   testWidgets('a Macaulay Library photo as Macaulay credits it', (
@@ -67,10 +56,10 @@ void main() {
     await pump(tester, credit);
 
     expect(lineText(tester), 'Photo: © Ryan Schain / Macaulay Library');
-    expect(find.byType(InkWell), findsOneWidget);
+    expect(find.byType(InkWell), findsNothing);
   });
 
-  testWidgets('public domain is localized, and has no link', (tester) async {
+  testWidgets('public domain is localized', (tester) async {
     final credit = PhotoCredit.fromFields(
       author: 'Adrian Pingstone',
       license: 'pd',

@@ -425,13 +425,9 @@
   "@aboutCreditsDescription": {
     "description": "Credits description"
   },
-  "aboutSpeciesPhotos": "Species photos",
-  "@aboutSpeciesPhotos": {
-    "description": "Section title on the About screen for where the species photos come from"
-  },
-  "aboutSpeciesPhotosDescription": "The species photos come from iNaturalist, Wikimedia Commons, and the Macaulay Library through the BirdNET taxonomy, and are cropped and resized. Each photo keeps its own license. The photographer, license, and source are shown below the photo in each species' details.",
+  "aboutSpeciesPhotosDescription": "Species photos from iNaturalist, Wikimedia Commons, and the Macaulay Library. Each photo keeps its own license, shown below the photo in the species details.",
   "@aboutSpeciesPhotosDescription": {
-    "description": "About screen: sources and licensing of the bundled species photos. iNaturalist, Wikimedia Commons, Macaulay Library, and BirdNET stay in English"
+    "description": "About screen, small note below the links: sources and licensing of the bundled species photos. iNaturalist, Wikimedia Commons, and Macaulay Library stay in English"
   },
   "aboutFunding": "Funding",
   "@aboutFunding": {

@@ -45,10 +45,7 @@ void main() {
       expect(pd.url, isNull);
 
       expect(PhotoLicense.parse('gfdl')!.name, 'GFDL');
-      expect(
-        PhotoLicense.parse('gfdl')!.url,
-        'https://www.gnu.org/licenses/fdl-1.3.html',
-      );
+      expect(PhotoLicense.parse('gfdl')!.url, isNull);
       expect(PhotoLicense.parse('gfdl-1.2')!.name, 'GFDL 1.2');
       expect(
         PhotoLicense.parse('gfdl-1.2')!.url,

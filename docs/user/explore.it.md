@@ -58,7 +58,7 @@ I livelli sono **relativi alla posizione attuale**. Si adattano a quanto forteme
 Il pannello può mostrare:
 
 - un'immagine più grande
-- i crediti dell'immagine con autore, licenza e fonte; un tocco apre la licenza o, per le foto della Macaulay Library, la pagina della foto
+- i crediti dell'immagine con autore, licenza e fonte
 - nomi comuni e scientifici
 - testo descrittivo incluso nell'app, quando disponibile
 - il grafico settimanale della frequenza prevista

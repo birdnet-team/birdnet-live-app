@@ -58,7 +58,7 @@ Klasy są **względne wobec bieżącej lokalizacji**. Dostosowują się do tego,
 Nakładka może pokazywać:
 
 - większe zdjęcie
-- informację o autorze, licencji i źródle zdjęcia; dotknięcie otwiera licencję, a w przypadku zdjęć z Macaulay Library stronę zdjęcia
+- informację o autorze, licencji i źródle zdjęcia
 - nazwę zwyczajową i naukową
 - dołączony opis, jeśli jest dostępny
 - wykres spodziewanej częstości tygodniowej

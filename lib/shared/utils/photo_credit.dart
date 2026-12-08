@@ -5,9 +5,10 @@
 // The bundled species photos come from the BirdNET taxonomy: most from
 // iNaturalist under Creative Commons licenses, the rest from Wikimedia Commons
 // or © Macaulay Library. Their licenses ask for the photographer and the
-// license, with a link to it, wherever a photo is shown. [PhotoCredit.of]
-// turns a taxonomy entry's `image_author`, `image_license`, and
-// `image_source` into the credit the species details show.
+// license wherever a photo is shown. [PhotoCredit.of] turns a taxonomy
+// entry's `image_author`, `image_license`, and `image_source` into the credit
+// the species details and the HTML report show. Only the report links the
+// license; the app shows it as plain text.
 //
 // ### Usage
 //
@@ -84,7 +85,10 @@ class PhotoLicense {
       final version = gfdl.group(1);
       return PhotoLicense(
         name: version != null ? 'GFDL $version' : 'GFDL',
-        url: 'https://www.gnu.org/licenses/fdl-${version ?? '1.3'}.html',
+        // Without a version there is no one license text to link to.
+        url: version != null
+            ? 'https://www.gnu.org/licenses/fdl-$version.html'
+            : null,
       );
     }
     return PhotoLicense(name: text);

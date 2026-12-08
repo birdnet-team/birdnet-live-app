@@ -398,6 +398,7 @@ void main() {
       // Without a taxonomy there is nothing to credit the photos with.
       final bare = buildHtmlReport(session);
       expect(bare, isNot(contains('<div class="photo-credit"')));
+      expect(bare, isNot(contains('Species photos by their photographers')));
     });
 
     test('a report without detections has no photo note', () {

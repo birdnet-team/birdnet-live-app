@@ -58,7 +58,7 @@ Stupně jsou **relativní k aktuálnímu místu**. Přizpůsobují se tomu, jak 
 Překryvný panel může zobrazovat:
 
 - větší obrázek
-- autora obrázku, licenci a zdroj; klepnutím se otevře licence, u fotografií z Macaulay Library stránka fotografie
+- autora obrázku, licenci a zdroj
 - běžný a vědecký název
 - přibalený popisný text, je-li k dispozici
 - týdenní graf očekávané četnosti
