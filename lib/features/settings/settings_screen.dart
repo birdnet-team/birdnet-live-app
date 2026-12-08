@@ -410,6 +410,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         l10n.settingsExportFormatsTitle,
         l10n.settingsExportContentTitle,
         l10n.uploadDestinations,
+        if (defaultTargetPlatform == TargetPlatform.android)
+          l10n.settingsAndroidBackup,
       ],
       'privacy': [
         l10n.settingsPrivacyAllowMap,
@@ -1466,6 +1468,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                   );
                                 },
                               ),
+                              if (defaultTargetPlatform ==
+                                  TargetPlatform.android)
+                                SwitchListTile(
+                                  title: SettingHelpTitle(
+                                    title: l10n.settingsAndroidBackup,
+                                    helpBody: l10n.settingsHelpAndroidBackup,
+                                  ),
+                                  subtitle: Text(
+                                    l10n.settingsAndroidBackupDescription,
+                                  ),
+                                  value: ref.watch(androidBackupProvider),
+                                  onChanged: (v) => ref
+                                      .read(androidBackupProvider.notifier)
+                                      .set(v),
+                                ),
                             ],
                           ),
 

@@ -1298,5 +1298,9 @@
   "uploadDestinationPause": "Pausar envios",
   "uploadDestinationPauseSubtitle": "Enquanto estiver pausado, nada é enviado a este destino. Os envios na fila aguardam e as Sessions concluídas não entram na fila automaticamente.",
   "uploadDestinationPaused": "Pausado",
-  "uploadStatusDestinationPaused": "Destino pausado"
+  "uploadStatusDestinationPaused": "Destino pausado",
+  "settingsAndroidBackup": "Backup do dispositivo",
+  "settingsAndroidBackupDescription": "Incluir as configurações no backup do Android",
+  "settingsHelpAndroidBackup": "Quando ativado, o backup do Android (por exemplo, na sua conta do Google) e a transferência para um novo telefone incluem suas configurações. Sessions, gravações e destinos de envio não são incluídos. Desative para manter tudo fora do backup.",
+  "uploadProbeRedirected": "Este endereço redireciona para outro servidor, e o BirdNET Live não segue esse redirecionamento. Peça o endereço do servidor que realmente armazena os arquivos."
 }

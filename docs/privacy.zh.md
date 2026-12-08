@@ -11,6 +11,8 @@
 | **应用名称** | BirdNET Live |
 | **开发者名称** | BirdNET-Team |
 | **隐私问题联系方式** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **数据控制者** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, 德国 |
+| **数据保护官** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
 本政策由 BirdNET-Team 以自身名义发布，说明 BirdNET Live 如何保护和处理个人信息。
 
@@ -38,7 +40,7 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 | 天气快照（可选） | 开启**允许天气查询**时，每个 Session 记录一次气温、降水、风力、云量和天气代码 | 本地 JSON Session 文件 |
 | 应用设置 | 用户偏好 | SharedPreferences |
 
-如果您开启了设备备份（例如 Android 备份到 Google 云端硬盘或 iCloud 云备份），操作系统可能会将这些本地数据纳入备份，存储在您在该服务商的账户下。
+如果您开启了设备备份（例如 Android 备份到 Google 云端硬盘或 iCloud 云备份），操作系统可能会将这些本地数据纳入备份，存储在您在该服务商的账户下。在 Android 上，备份仅包含 BirdNET Live 的设置文件（您的偏好设置以及与其一同保存的内容：最近使用的观察者姓名、您的上传 ID 和参与者标识、迄今检测到的物种，以及缓存的地名和天气），不包含 Session、录音或上传目标；关闭 **设置 → 导出与同步 → 设备备份** 后，设置也不会进入备份。
 
 ### 内置离线数据
 
@@ -60,7 +62,7 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 
 天气请求会通过 HTTPS 将该 Session 的经纬度和结束时间戳发送至 `api.open-meteo.com`，并附带 BirdNET Live 的 user-agent 字符串。[Open-Meteo](https://open-meteo.com/) 是免费服务，无需账号或 API 密钥。返回的天气快照会与该 Session 一起保存在本地，同时也会写入 JSON 导出文件、每个 Session 的 `metadata.json` 区块以及 HTML 报告。
 
-地名和天气请求发送的坐标会四舍五入到小数点后两位（约 1 公里）；精确位置保留在您的设备上。
+地名和天气请求发送的坐标会四舍五入到小数点后两位（约 1 公里）；精确位置保留在您的设备上。地名请求还会发送应用语言，以便以该语言返回地名。超过 90 天的 Session 的天气数据来自 `archive-api.open-meteo.com`。
 
 **第三方处理与留存：** BirdNET-Team 不运营这些服务，也不会接收相关请求数据。OpenStreetMap Foundation 可依据其[隐私政策](https://osmfoundation.org/wiki/Privacy_Policy)处理网络访问数据和请求详情。Open-Meteo 表示，其免费 API 的服务器日志可能包含 IP 地址和地理坐标，并会在 90 天后删除；请参阅其[条款与隐私说明](https://open-meteo.com/en/terms)。这些提供商可能在您所在国家或地区以外处理数据。返回的地名和天气快照保存在设备本地的 Session 记录中，只有在您主动创建导出文件时才会进入导出内容。
 
@@ -88,9 +90,9 @@ GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包�
 
 ## 数据导出
 
-您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。
+您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。导出和上传的内容还会注明设备型号、操作系统版本和应用版本。
 
-包含地图的 HTML 报告在浏览器中打开时，会加载地图库（Leaflet，来自 `unpkg.com`）和地图瓦片（来自 `tile.openstreetmap.org`），因此这些服务会获知打开报告者的 IP 地址。没有网络连接时，报告仍可打开，只是不显示地图。
+包含地图的 HTML 报告在浏览器中打开时，会加载地图库（Leaflet，来自 `unpkg.com`）和地图瓦片（来自 `tile.openstreetmap.org`），因此这些服务会获知打开报告者的 IP 地址。没有网络连接时，报告仍可打开，只是不显示地图。报告中的物种图片从 BirdNET 分类服务器 `birdnet.cornell.edu` 加载，因此该服务器也会获知该 IP 地址以及报告中显示的物种。
 
 ## 上传目标
 
@@ -103,6 +105,12 @@ GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包�
 ## 数据删除
 
 单个 Session 及其录音可在 Session 列表中删除。若要在应用内清除 BirdNET Live 的本地 Session、录音、语音备忘、自定义物种列表、偏好设置和缓存，请使用**设置 → 危险操作 → 清除所有数据**。您也可以在操作系统设置中清除 BirdNET Live 的应用存储，或直接卸载本应用。
+
+## 法律依据与您的权利
+
+BirdNET-Team 不会通过本应用接收任何个人数据，因此没有可供查阅、更正或删除的关于您的信息；数据保留在您的设备上，由您自行掌控。**外部资源**中所述的可选查询以及向上传目标的上传，仅在您同意的情况下进行（GDPR 第 6 条第 1 款 (a) 项）。您可以随时关闭相应功能或移除上传目标以撤回同意；撤回不影响此前的处理。
+
+根据 GDPR，您享有查阅、更正、删除、限制处理、数据可携带以及反对的权利。对于已发送给第三方服务或上传目标的数据，请联系该服务提供方或项目组织者。您还可以向数据保护监管机构投诉，例如[萨克森州数据保护与透明事务专员](https://www.datenschutz.sachsen.de/)。
 
 ## 联系方式
 

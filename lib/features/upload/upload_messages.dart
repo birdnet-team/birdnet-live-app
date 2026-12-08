@@ -26,6 +26,8 @@ String probeFailureMessage(AppLocalizations l10n, ProbeResult result) {
       return l10n.uploadProbeUnauthorized;
     case ProbeFailure.notWebDav:
       return l10n.uploadProbeNotWebDav;
+    case ProbeFailure.redirected:
+      return l10n.uploadProbeRedirected;
     case ProbeFailure.uploadForbidden:
       return l10n.uploadProbeUploadForbidden;
     case ProbeFailure.notFound:

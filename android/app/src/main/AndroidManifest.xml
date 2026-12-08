@@ -12,7 +12,15 @@
         android:label="BirdNET Live"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:backupAgent=".AppBackupAgent"
+        android:fullBackupOnly="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true">
+        <!-- The backup holds the settings only (see the two rule
+             files); AppBackupAgent backs up nothing once the user
+             switches off Settings > Export & Sync > Device backup. -->
         <!-- screenOrientation is "fullUser", not the default "unspecified":
              phones leave the 180° reverse-portrait position out of sensor
              rotation, so the app would never turn upside down even with

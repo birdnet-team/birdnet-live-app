@@ -7,9 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Added
+
+- Android: a **Device backup** switch under **Settings → Export & Sync**, on by default. Turn it off to keep BirdNET Live out of Android's backup and the transfer to a new phone.
+
 ### Changed
 
+- Android: the device backup now holds your settings only. Sessions, recordings, and upload destinations are no longer part of it.
 - Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position. The HTML report checks the integrity of the map library it loads, and the privacy policy now covers background location in Survey, device backups, and the report's map requests.
+- The privacy policy now names the controller and data protection officer, the legal basis, and your rights under the GDPR.
+
+### Fixed
+
+- Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
+- **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
+- iOS: the app no longer declares camera and photo library access it never used.
 
 ## [1.4.0] - 2026-12-01
 

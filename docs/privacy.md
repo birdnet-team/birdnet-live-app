@@ -11,6 +11,8 @@ This Privacy Policy applies to **BirdNET Live** (the **app**). The app is develo
 | **App name** | BirdNET Live |
 | **Developer name** | BirdNET-Team |
 | **Privacy contact** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Controller** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Germany |
+| **Data protection officer** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
 This policy is provided by BirdNET-Team in its own name and explains how BirdNET Live protects and handles personal information.
 
@@ -38,7 +40,7 @@ BirdNET-Team does **not** operate an app backend and does not receive your recor
 | Weather snapshot (optional) | One-shot temperature, precipitation, wind, cloud cover, weather code captured per session when **Allow weather lookup** is on | Local JSON session files |
 | App settings | User preferences | SharedPreferences |
 
-If you turn on your device's backup (for example Android backup to Google Drive or iCloud Backup), the operating system may include this local data in the backup, under your account with that provider.
+If you turn on your device's backup (for example Android backup to Google Drive or iCloud Backup), the operating system may include this local data in the backup, under your account with that provider. On Android, the backup holds only BirdNET Live's settings file (your preferences and what is stored with them: the last observer name, your upload ID and participant identifier, the species you have detected so far, and cached place names and weather), not Sessions, recordings, or upload destinations; turn off **Settings → Export & Sync → Device backup** to keep the settings out as well.
 
 ### Bundled offline data
 
@@ -60,7 +62,7 @@ Reverse-geocoding requests send the session's latitude and longitude to `nominat
 
 Weather requests send the session's latitude / longitude and end timestamp to `api.open-meteo.com` over HTTPS, together with the BirdNET Live user-agent string. [Open-Meteo](https://open-meteo.com/) is a free service and requires neither an account nor an API key. The returned weather snapshot is stored locally with the session and is also written into the JSON export, the per-session `metadata.json` block, and the HTML report.
 
-Place-name and weather requests send the coordinates rounded to two decimal places (about 1 km); the exact position stays on your device.
+Place-name and weather requests send the coordinates rounded to two decimal places (about 1 km); the exact position stays on your device. Place-name requests also send the app language, so that the name comes back in that language. Weather for Sessions older than 90 days comes from `archive-api.open-meteo.com`.
 
 **Third-party processing and retention:** BirdNET-Team does not operate these services and does not receive their request data. The OpenStreetMap Foundation may process network access data and request details under its [Privacy Policy](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo states that its free API web-server logs may contain IP addresses and geographic coordinates and are deleted after 90 days; see its [Terms & Privacy](https://open-meteo.com/en/terms). These providers may process data in countries other than yours. Returned values (place name and weather snapshot) are stored in the local Session record on your device and enter an export only when you create one.
 
@@ -88,9 +90,9 @@ During a Survey, if you allow location access all the time, the app also records
 
 ## Data Export
 
-You can export session data in multiple formats (Raven Selection Tables, CSV, JSON, GPX) and tick any combination of formats at once under **Settings → Export & Sync → Formats**; selected formats are bundled together inside a single ZIP next to any audio clips and the optional self-contained HTML report. Exports are generated locally and shared via the system share sheet. The app does not upload export data to any server, except to upload destinations you added yourself (see below).
+You can export session data in multiple formats (Raven Selection Tables, CSV, JSON, GPX) and tick any combination of formats at once under **Settings → Export & Sync → Formats**; selected formats are bundled together inside a single ZIP next to any audio clips and the optional self-contained HTML report. Exports are generated locally and shared via the system share sheet. The app does not upload export data to any server, except to upload destinations you added yourself (see below). Exports and uploads also name the device model, the operating system version, and the app version.
 
-An HTML report that contains a map loads the map library (Leaflet, from `unpkg.com`) and map tiles (from `tile.openstreetmap.org`) when it is opened in a browser, which exposes the IP address of whoever opens it to those services. Without an internet connection, the report works without the map.
+An HTML report that contains a map loads the map library (Leaflet, from `unpkg.com`) and map tiles (from `tile.openstreetmap.org`) when it is opened in a browser, which exposes the IP address of whoever opens it to those services. Without an internet connection, the report works without the map. The species pictures in the report are loaded from `birdnet.cornell.edu`, the BirdNET taxonomy server, which thereby also sees that IP address and which species the report shows.
 
 ## Upload Destinations
 
@@ -103,6 +105,12 @@ Destinations are run by project organizers, not by BirdNET-Team, under their own
 ## Data Deletion
 
 Individual sessions and their recordings can be deleted from Session Library. To wipe BirdNET Live's local sessions, recordings, voice memos, custom species lists, preferences, and caches from inside the app, use **Settings → Danger Zone → Clear All Data**. You can also clear BirdNET Live's app storage in your operating system settings or uninstall the app.
+
+## Legal Basis and Your Rights
+
+BirdNET-Team receives no personal data through the app, so it holds nothing about you that it could disclose, correct, or delete; the data stays on your device under your control. The optional lookups under **External Resources** and uploads to an upload destination take place only with your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time by switching the feature off or removing the destination; this does not affect earlier processing.
+
+Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability, and objection. For data already sent to a third-party service or an upload destination, contact that provider or the project organizer. You may also lodge a complaint with a data protection supervisory authority, for example the [Saxon Data Protection and Transparency Commissioner](https://www.datenschutz.sachsen.de/).
 
 ## Contact
 

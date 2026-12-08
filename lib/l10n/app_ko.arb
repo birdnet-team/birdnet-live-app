@@ -1298,5 +1298,9 @@
   "uploadDestinationPause": "업로드 일시정지",
   "uploadDestinationPauseSubtitle": "일시정지된 동안에는 이 대상으로 아무것도 전송되지 않습니다. 대기 중인 업로드는 그대로 기다리고, 완료된 Session은 자동으로 대기열에 추가되지 않습니다.",
   "uploadDestinationPaused": "일시정지됨",
-  "uploadStatusDestinationPaused": "대상 일시정지됨"
+  "uploadStatusDestinationPaused": "대상 일시정지됨",
+  "settingsAndroidBackup": "기기 백업",
+  "settingsAndroidBackupDescription": "설정을 Android 백업에 포함합니다",
+  "settingsHelpAndroidBackup": "켜면 Android 백업(예: Google 계정)과 새 휴대전화로의 데이터 이전에 설정이 포함됩니다. Session, 녹음, 업로드 대상은 포함되지 않습니다. 끄면 어떤 데이터도 백업에 포함되지 않습니다.",
+  "uploadProbeRedirected": "이 주소는 다른 서버로 리디렉션되며, BirdNET Live는 이를 따르지 않습니다. 파일을 실제로 저장하는 서버의 주소를 요청하십시오."
 }

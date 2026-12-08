@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android's backup holds while Settings > Export & Sync > Device
+     backup is on (AppBackupAgent.kt backs up nothing when it is off): the
+     settings, nothing else. Sessions, recordings, and models stay out: they
+     exceed Android's 25 MB quota. Upload destinations stay out because
+     their credentials (birdnet_secure_store.xml) can only be decrypted by
+     this device's Keystore.
+     Keep this file and data_extraction_rules.xml in sync. -->
+<full-backup-content>
+    <include domain="sharedpref" path="FlutterSharedPreferences.xml" />
+</full-backup-content>

@@ -1298,5 +1298,9 @@
   "uploadDestinationPause": "Uploads pauzeren",
   "uploadDestinationPauseSubtitle": "Zolang de bestemming gepauzeerd is, wordt er niets naartoe gestuurd. Uploads in de wachtrij wachten en afgeronde Sessions worden niet automatisch in de wachtrij gezet.",
   "uploadDestinationPaused": "Gepauzeerd",
-  "uploadStatusDestinationPaused": "Bestemming gepauzeerd"
+  "uploadStatusDestinationPaused": "Bestemming gepauzeerd",
+  "settingsAndroidBackup": "Apparaatback-up",
+  "settingsAndroidBackupDescription": "Instellingen opnemen in de Android-back-up",
+  "settingsHelpAndroidBackup": "Als dit aanstaat, bevatten de Android-back-up (bijvoorbeeld naar je Google-account) en de overdracht naar een nieuwe telefoon je instellingen. Sessions, opnamen en uploadbestemmingen gaan niet mee. Zet dit uit om alles buiten de back-up te houden.",
+  "uploadProbeRedirected": "Dit adres verwijst door naar een andere server en BirdNET Live volgt dat niet. Vraag om het adres van de server die de bestanden daadwerkelijk opslaat."
 }
