@@ -92,7 +92,7 @@ Pokud povolíte přístup k poloze vždy, aplikace během režimu Survey zazname
 
 Data Session lze exportovat ve více formátech (Raven Selection Tables, CSV, JSON, GPX); pod **Nastavení → Export a synchronizace → Formáty** můžete zaškrtnout libovolnou kombinaci formátů naráz. Vybrané formáty jsou sbaleny do jediného ZIPu spolu s audio klipy a volitelným samostatným HTML reportem. Exporty se generují lokálně a sdílejí přes systémový panel sdílení. Aplikace nenahrává žádná exportovaná data na server, s výjimkou cílů nahrávání, které jste si sami přidali (viz níže). Exporty a nahrání uvádějí také model zařízení, verzi operačního systému a verzi aplikace.
 
-HTML report při otevření v prohlížeči načte obrázky druhů z `birdnet.cornell.edu`, a pokud obsahuje mapu, také mapovou knihovnu z `unpkg.com` a mapové dlaždice z `tile.openstreetmap.org`. Tyto služby se dozví IP adresu toho, kdo report otevře; server BirdNET se navíc dozví, které druhy report zobrazuje. Bez připojení k internetu se report otevře bez obrázků a mapy.
+HTML report při otevření v prohlížeči nekontaktuje žádný server. Nejprve se zeptá; teprve po souhlasu načte obrázky druhů z `birdnet.cornell.edu`, a pokud obsahuje mapu, také mapovou knihovnu z `unpkg.com` a mapové dlaždice z `tile.openstreetmap.org`. Tyto služby se pak dozví IP adresu toho, kdo report otevřel; server BirdNET se navíc dozví, které druhy report zobrazuje. Odpověď si prohlížeč může zapamatovat pro další reporty. Bez připojení k internetu report nezobrazí obrázky ani mapu.
 
 ## Cíle nahrávání
 

@@ -92,7 +92,7 @@ Wenn Sie den Standortzugriff „immer“ erlauben, zeichnet die App während ein
 
 Sie können Sitzungsdaten in verschiedenen Formaten exportieren (Raven Selection Tables, CSV, JSON, GPX) und unter **Einstellungen → Export & Sync → Formate** beliebig viele Formate gleichzeitig anhaken; ausgewählte Formate werden in einem einzigen ZIP zusammen mit Audioclips und dem optionalen, eigenständigen HTML-Bericht gebündelt. Exporte werden lokal generiert und über das Teilen-Menü des Systems geteilt. Die App lädt keine Exportdaten auf Server hoch, außer auf Upload-Ziele, die Sie selbst hinzugefügt haben (siehe unten). Exporte und Uploads nennen außerdem das Gerätemodell, die Betriebssystemversion und die App-Version.
 
-Ein HTML-Bericht lädt beim Öffnen im Browser die Artenbilder von `birdnet.cornell.edu` und, wenn er eine Karte enthält, die Kartenbibliothek von `unpkg.com` und Kartenkacheln von `tile.openstreetmap.org`. Diese Dienste erfahren die IP-Adresse der Person, die den Bericht öffnet; der BirdNET-Server erfährt außerdem, welche Arten er zeigt. Ohne Internetverbindung öffnet sich der Bericht ohne Bilder und Karte.
+Ein HTML-Bericht kontaktiert beim Öffnen im Browser keinen Server. Er fragt zuerst; erst nach Zustimmung lädt er die Artenbilder von `birdnet.cornell.edu` und, wenn er eine Karte enthält, die Kartenbibliothek von `unpkg.com` und Kartenkacheln von `tile.openstreetmap.org`. Diese Dienste erfahren dann die IP-Adresse der Person, die den Bericht geöffnet hat; der BirdNET-Server erfährt außerdem, welche Arten er zeigt. Die Antwort kann im Browser für spätere Berichte gespeichert werden. Ohne Internetverbindung zeigt der Bericht weder Bilder noch Karte.
 
 ## Upload-Ziele
 

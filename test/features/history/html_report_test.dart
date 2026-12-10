@@ -501,6 +501,71 @@ void main() {
       expect(html, isNot(contains('id="map"')));
     });
 
+    // Opening a report must not contact any server: photos and the map wait
+    // for the reader's go-ahead.
+    group('asks before loading external content', () {
+      test('no photo, map library, or tile is referenced as a resource', () {
+        final html = buildHtmlReport(_sessionWithDetections());
+
+        expect(html, isNot(contains('<img src="http')));
+        expect(html, contains('<img data-src="https://birdnet.cornell.edu/'));
+        expect(html, isNot(contains('<link rel="stylesheet"')));
+        expect(html, isNot(contains('<script src=')));
+        // Leaflet is added by script, still pinned to its hashes.
+        expect(
+          html,
+          contains(
+            "css.integrity = "
+            "'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='",
+          ),
+        );
+        expect(
+          html,
+          contains(
+            "js.integrity = "
+            "'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='",
+          ),
+        );
+        // The map is drawn by loadMap(), never straight from the boot code.
+        final boot = html.substring(html.indexOf('/* -- Boot'));
+        expect(boot, contains('initExternal();'));
+        expect(boot, isNot(contains('initMap')));
+      });
+
+      test('prompt names the services and offers to remember the answer', () {
+        final html = buildHtmlReport(_sessionWithDetections());
+
+        expect(html, contains('id="ext-consent" hidden'));
+        expect(html, contains('<code>birdnet.cornell.edu</code>'));
+        expect(html, contains('<code>unpkg.com</code>'));
+        expect(html, contains('<code>tile.openstreetmap.org</code>'));
+        expect(html, contains('Load photos and map</button>'));
+        expect(html, contains('id="ext-remember"'));
+        expect(html, contains('id="ext-forget"'));
+        expect(html, contains('<div id="map" hidden></div>'));
+        expect(html, contains('id="map-consent"'));
+      });
+
+      test('a report without detections or position has no prompt', () {
+        final session = LiveSession(
+          id: 'empty',
+          startTime: DateTime.utc(2026, 5, 28, 10, 0, 0),
+          endTime: DateTime.utc(2026, 5, 28, 10, 1, 0),
+          settings: const SessionSettings(
+            windowDuration: 3,
+            confidenceThreshold: 25,
+            inferenceRate: 1.0,
+            speciesFilterMode: 'off',
+          ),
+        );
+
+        final html = buildHtmlReport(session);
+
+        expect(html, isNot(contains('id="ext-consent"')));
+        expect(html, isNot(contains('id="map-consent"')));
+      });
+    });
+
     // The report is opened from disk far more often than it is served, so the
     // remote pieces (Leaflet, OSM tiles) have to be able to fail without
     // leaving the reader stuck. See the v1.0.2 bug reports.
