@@ -92,7 +92,7 @@ Als je locatietoegang altijd toestaat, legt de app tijdens een Survey je positie
 
 Je kunt sessiegegevens exporteren in meerdere formaten (Raven Selection Tables, CSV, JSON, GPX) en onder **Instellingen → Exporteren en synchroniseren → Formaten** elke combinatie van formaten tegelijk aanvinken; de geselecteerde formaten worden samen in één ZIP gebundeld, naast de audioclips en het optionele zelfstandige HTML-rapport. Exports worden lokaal gegenereerd en gedeeld via het deelvenster van het systeem. De app uploadt geen exportgegevens naar een server, behalve naar uploadbestemmingen die je zelf hebt toegevoegd (zie hieronder). Exports en uploads vermelden ook het apparaatmodel, de versie van het besturingssysteem en de app-versie.
 
-Een HTML-rapport laadt bij het openen in een browser de soortafbeeldingen van `birdnet.cornell.edu` en, als het een kaart bevat, de kaartbibliotheek van `unpkg.com` en kaarttegels van `tile.openstreetmap.org`. Die diensten zien het IP-adres van wie het rapport opent; de BirdNET-server ziet bovendien welke soorten het toont. Zonder internetverbinding opent het rapport zonder afbeeldingen en kaart.
+Een HTML-rapport neemt bij het openen in een browser met geen enkele server contact op. Het vraagt eerst om toestemming; pas daarna laadt het de soortafbeeldingen van `birdnet.cornell.edu` en, als het een kaart bevat, de kaartbibliotheek van `unpkg.com` en kaarttegels van `tile.openstreetmap.org`. Die diensten zien dan het IP-adres van wie het rapport heeft geopend; de BirdNET-server ziet bovendien welke soorten het toont. De browser kan het antwoord onthouden voor latere rapporten. Zonder internetverbinding toont het rapport geen afbeeldingen en geen kaart.
 
 ## Uploadbestemmingen
 

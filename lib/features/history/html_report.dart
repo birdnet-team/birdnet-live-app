@@ -12,7 +12,7 @@
 //   - Header card: session metadata, quick-stats bar (total detections,
 //     species count, max confidence, top species).
 //   - Activity timeline: canvas bar-chart of detections per time-bin.
-//   - Track + marker map (Leaflet from CDN - online only).
+//   - Track + marker map (Leaflet from CDN - online only, on request).
 //   - Per-species cards: collapsible, thumbnail, BirdNET ID, confidence
 //     badge, count, eBird / iNaturalist / Wikipedia links.
 //     > Each occurrence: timestamp, confidence pill, and inline `<audio>`
@@ -26,6 +26,9 @@
 //   - Species images come from Cornell's taxonomy API - needs internet.
 //     Each card credits its photo: photographer, license, and source.
 //   - Leaflet from unpkg.com CDN - map degrades gracefully offline.
+//   - Nothing external is fetched when the report opens. The reader is asked
+//     first (banner under the header, button in the map card); the answer can
+//     be remembered in the browser's localStorage. See `initExternal()`.
 //
 // The function returns the full HTML as a String. Bundling into the
 // export ZIP happens in `session_export.dart`.
@@ -79,6 +82,24 @@ String buildHtmlReport(
   // blocked CDN kills Leaflet outright). This link is plain HTML, so it works
   // no matter what the browser refuses to fetch.
   final osmLinkHtml = hasMap ? _buildOsmLinkHtml(_sessionCenter(session)) : '';
+
+  // Wording of the external-content prompt. Photos exist whenever there is a
+  // species card; the map only when the Session has a position.
+  final externalWhat = hasDetections && hasMap
+      ? 'Species photos and the interactive map'
+      : (hasMap ? 'The interactive map' : 'Species photos');
+  final externalShort = hasDetections && hasMap
+      ? 'photos and map'
+      : (hasMap ? 'map' : 'photos');
+  final externalHosts = [
+    if (hasDetections) 'birdnet.cornell.edu',
+    if (hasMap) ...['unpkg.com', 'tile.openstreetmap.org'],
+  ].map((h) => '<code>$h</code>').join(', ');
+  final externalSees = [
+    if (hasDetections)
+      'the BirdNET server also sees which species this report shows',
+    if (hasMap) 'the map service sees which area you view',
+  ].join(', and ');
 
   // Quick stats for the header bar. Species are keyed like the cards below:
   // by current scientific name, so an older and a current name count once.
@@ -142,7 +163,6 @@ String buildHtmlReport(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title - BirdNET Live Report</title>
 <script>document.documentElement.classList.add('player-js');</script>
-${hasMap ? '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">' : ''}
 <style>
 :root {
   --bg: #f7f7f9;
@@ -267,6 +287,28 @@ section.card h2 {
   border-radius: 999px;
   letter-spacing: 0;
 }
+
+/* -- External content prompt -------------------------------- */
+.ext-consent { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.ext-consent p { margin: 0 0 10px; }
+.ext-consent b { color: var(--text); }
+.ext-consent code { font-size: 12px; }
+.ext-actions { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.ext-actions label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ext-load-btn {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+.link-btn {
+  border: 0; padding: 0; background: none; cursor: pointer;
+  color: var(--primary); font: inherit; text-decoration: underline;
+}
+/* Photos wait for the reader's go-ahead; see initExternal(). */
+.det-thumb img:not([src]) { display: none; }
+#map-consent { flex-direction: column; gap: 10px; text-align: center; padding: 12px; }
+html:not(.player-js) #map-consent { display: none; }
 
 /* -- Map ---------------------------------------------------- */
 #map {
@@ -707,7 +749,7 @@ footer a { color: var(--primary); text-decoration: none; }
 @media print {
   body { background: white; padding: 12px; }
   section.card, header.report, .detection { box-shadow: none !important; }
-  #map, .map-fallback, #timeline-section { display: none !important; }
+  #map, .map-fallback, #timeline-section, .ext-consent { display: none !important; }
   audio, .toolbar { display: none !important; }
   /* Browser-specific troubleshooting hints are meaningless on paper. */
   .notice { display: none !important; }
@@ -735,6 +777,17 @@ footer a { color: var(--primary); text-decoration: none; }
   <div class="meta-grid">$metadataRows</div>
 </header>
 
+${hasMap || hasDetections ? '''<section class="card ext-consent" id="ext-consent" hidden>
+  <div id="ext-ask">
+    <p><b>External content is not loaded yet.</b> $externalWhat come${hasDetections ? '' : 's'} from external services ($externalHosts). Loading ${hasDetections && hasMap ? 'them' : (hasMap ? 'it' : 'them')} tells these services your IP address; $externalSees.</p>
+    <div class="ext-actions">
+      <button type="button" class="action-btn ext-load-btn">Load $externalShort</button>
+      <label><input type="checkbox" id="ext-remember"> Always load ${hasDetections ? 'them' : 'it'} in reports on this device</label>
+    </div>
+  </div>
+  <div id="ext-auto" hidden>External content ($externalShort) is loaded automatically on this device. <button type="button" class="link-btn" id="ext-forget">Stop loading automatically</button></div>
+</section>''' : ''}
+
 ${hasDetections ? '''<section class="card" id="timeline-section">
   <h2>Detection timeline</h2>
   <div class="chart-summary" id="timeline-summary"></div>
@@ -746,7 +799,11 @@ ${hasMap ? '''<section class="card">
     <h2>Map</h2>
     $osmLinkHtml
   </div>
-  <div id="map"></div>
+  <div id="map" hidden></div>
+  <div class="map-fallback" id="map-consent">
+    <span>The interactive map is loaded from external services and waits for your go-ahead.</span>
+    <button type="button" class="action-btn ext-load-btn">Load $externalShort</button>
+  </div>
   <div class="notice" id="map-notice"></div>
   <noscript><div class="map-fallback">Enable JavaScript to view the interactive map.</div></noscript>
 </section>''' : ''}
@@ -803,7 +860,6 @@ ${extendedRows.isEmpty ? '' : '''<section class="card">
 </div>
 
 <script>window.SESSION_DATA = $dataJson;</script>
-${hasMap ? '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>' : ''}
 <script defer>
 /* -- Timeline bar chart ------------------------------------------ */
 function initTimeline() {
@@ -878,6 +934,89 @@ function initTimeline() {
   lbl(durationSeconds, W, 'right');
 }
 
+/* -- External content (photos, map) ------------------------------ */
+/* Opening the report contacts no server. Species photos and the map wait
+   until the reader presses a load button; ticking the box stores the answer
+   in localStorage so later reports load right away. Browsers differ on how
+   far that reaches for file:// pages (all local files, one file, or not at
+   all), hence the try/catch and no promise of more than "this device". */
+var EXT_KEY = 'birdnetLiveReportExternal';
+var extLoaded = false;
+
+function extRemembered() {
+  try { return localStorage.getItem(EXT_KEY) === '1'; } catch (e) { return false; }
+}
+
+function setExtRemembered(on) {
+  try {
+    if (on) localStorage.setItem(EXT_KEY, '1');
+    else localStorage.removeItem(EXT_KEY);
+  } catch (e) {}
+}
+
+function loadExternal() {
+  if (extLoaded) return;
+  extLoaded = true;
+  document.querySelectorAll('img[data-src]').forEach(function(img) {
+    img.src = img.getAttribute('data-src');
+  });
+  loadMap();
+  var box = document.getElementById('ext-consent');
+  if (!box) return;
+  if (extRemembered()) {
+    document.getElementById('ext-ask').hidden = true;
+    document.getElementById('ext-auto').hidden = false;
+  } else {
+    box.hidden = true;
+  }
+}
+
+function initExternal() {
+  var box = document.getElementById('ext-consent');
+  if (!box) return;
+  box.hidden = false;
+  document.querySelectorAll('.ext-load-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var remember = document.getElementById('ext-remember');
+      if (remember && remember.checked) setExtRemembered(true);
+      loadExternal();
+    });
+  });
+  var forget = document.getElementById('ext-forget');
+  if (forget) forget.addEventListener('click', function() {
+    setExtRemembered(false);
+    box.hidden = true;
+  });
+  if (extRemembered()) loadExternal();
+}
+
+/* Adds Leaflet to the page, then draws the map. The integrity hashes pin
+   the exact files; a mismatch or a blocked CDN ends in initMap()'s fallback. */
+function loadMap() {
+  var el = document.getElementById('map');
+  if (!el) return;
+  var ask = document.getElementById('map-consent');
+  if (ask) ask.parentNode.removeChild(ask);
+  el.hidden = false;
+  var pending = 2;
+  function done() { if (--pending === 0) initMap(); }
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+  css.crossOrigin = 'anonymous';
+  css.onload = done;
+  css.onerror = done;
+  css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  document.head.appendChild(css);
+  var js = document.createElement('script');
+  js.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+  js.crossOrigin = 'anonymous';
+  js.onload = done;
+  js.onerror = done;
+  js.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  document.head.appendChild(js);
+}
+
 /* -- Map (Leaflet) ----------------------------------------------- */
 function showMapNotice(html) {
   var n = document.getElementById('map-notice');
@@ -887,7 +1026,7 @@ function showMapNotice(html) {
 }
 
 function initMap() {
-  /* Leaflet is loaded from a CDN. Offline, or behind a network that blocks
+  /* Leaflet is loaded from a CDN by loadMap(). Offline, or behind a network that blocks
      unpkg, it simply never defines L — degrade to a message plus the static
      OpenStreetMap link that sits next to the heading. */
   if (typeof L === 'undefined') {
@@ -1150,7 +1289,7 @@ function fmtDuration(seconds) {
 /* -- Boot -------------------------------------------------------- */
 window.addEventListener('load', function() {
   initTimeline();
-  ${hasMap ? 'initMap();' : ''}
+  initExternal();
   initDetections();
   initAudioPlayers();
 });
@@ -1417,7 +1556,9 @@ String _buildDetectionsHtml(
     );
     buf.writeln('    <div class="det-thumb">');
     buf.writeln(
-      '      <img src="${_esc(imgUrl)}" alt="${_esc(common)}"'
+      // `data-src`, not `src`: the photo is fetched only after the reader
+      // agrees to external content (loadExternal() in the page script).
+      '      <img data-src="${_esc(imgUrl)}" alt="${_esc(common)}"'
       ' onerror="this.outerHTML=\'<div class=&quot;placeholder&quot;>No image</div>\'">',
     );
     buf.writeln('    </div>');

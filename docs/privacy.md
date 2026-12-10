@@ -92,7 +92,7 @@ During a Survey, if you allow location access all the time, the app also records
 
 You can export session data in multiple formats (Raven Selection Tables, CSV, JSON, GPX) and tick any combination of formats at once under **Settings → Export & Sync → Formats**; selected formats are bundled together inside a single ZIP next to any audio clips and the optional self-contained HTML report. Exports are generated locally and shared via the system share sheet. The app does not upload export data to any server, except to upload destinations you added yourself (see below). Exports and uploads also name the device model, the operating system version, and the app version.
 
-An HTML report loads species pictures from `birdnet.cornell.edu` when it is opened in a browser and, if it contains a map, the map library from `unpkg.com` and map tiles from `tile.openstreetmap.org`. These services see the IP address of whoever opens the report; the BirdNET server also sees which species it shows. Without an internet connection, the report opens without pictures and map.
+An HTML report contacts no server when it is opened in a browser. It asks first; only after the reader agrees does it load species pictures from `birdnet.cornell.edu` and, if it contains a map, the map library from `unpkg.com` and map tiles from `tile.openstreetmap.org`. These services then see the IP address of whoever opened the report; the BirdNET server also sees which species it shows. The reader can let the browser remember the answer for later reports. Without an internet connection, the report shows no pictures and no map.
 
 ## Upload Destinations
 

@@ -92,7 +92,7 @@ Hvis du tillater posisjonstilgang hele tiden, registrerer appen også posisjonen
 
 Du kan eksportere Session-data i flere formater (Raven Selection Tables, CSV, JSON, GPX) og velge en hvilken som helst kombinasjon under **Innstillinger → Eksport og synk → Formater**. De valgte formatene samles i én ZIP-fil sammen med eventuelle lydklipp og den valgfrie HTML-rapporten. Eksporter opprettes lokalt og deles via systemets delingsmeny. Appen laster ikke opp eksportdata til noen server, bortsett fra til opplastingsmål du selv har lagt til (se nedenfor). Eksporter og opplastinger oppgir også enhetsmodell, operativsystemversjon og appversjon.
 
-En HTML-rapport laster inn artsbildene fra `birdnet.cornell.edu` når den åpnes i en nettleser, og hvis den inneholder et kart, også kartbiblioteket fra `unpkg.com` og kartfliser fra `tile.openstreetmap.org`. Disse tjenestene ser IP-adressen til den som åpner rapporten; BirdNET-serveren ser i tillegg hvilke arter den viser. Uten internettforbindelse åpnes rapporten uten bilder og kart.
+En HTML-rapport kontakter ingen server når den åpnes i en nettleser. Den spør først; først etter samtykke laster den inn artsbildene fra `birdnet.cornell.edu`, og hvis den inneholder et kart, også kartbiblioteket fra `unpkg.com` og kartfliser fra `tile.openstreetmap.org`. Disse tjenestene ser da IP-adressen til den som åpnet rapporten; BirdNET-serveren ser i tillegg hvilke arter den viser. Nettleseren kan huske svaret for senere rapporter. Uten internettforbindelse viser rapporten verken bilder eller kart.
 
 ## Opplastingsmål
 

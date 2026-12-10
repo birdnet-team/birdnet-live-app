@@ -92,7 +92,7 @@ Jeśli zezwolisz na dostęp do lokalizacji przez cały czas, aplikacja podczas t
 
 Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej). Eksporty i przesyłane pliki podają też model urządzenia, wersję systemu operacyjnego i wersję aplikacji.
 
-Raport HTML po otwarciu w przeglądarce wczytuje zdjęcia gatunków z `birdnet.cornell.edu`, a jeśli zawiera mapę — także bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają adres IP osoby, która otwiera raport; serwer BirdNET poznaje ponadto pokazane w nim gatunki. Bez połączenia z internetem raport otwiera się bez zdjęć i mapy.
+Raport HTML po otwarciu w przeglądarce nie łączy się z żadnym serwerem. Najpierw pyta o zgodę; dopiero po niej wczytuje zdjęcia gatunków z `birdnet.cornell.edu`, a jeśli zawiera mapę — także bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają wtedy adres IP osoby, która otworzyła raport; serwer BirdNET poznaje ponadto pokazane w nim gatunki. Przeglądarka może zapamiętać odpowiedź dla kolejnych raportów. Bez połączenia z internetem raport nie pokazuje zdjęć ani mapy.
 
 ## Miejsca docelowe przesyłania
 

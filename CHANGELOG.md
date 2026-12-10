@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Android: BirdNET Live is no longer part of Android's cloud backup.
+- The HTML report no longer contacts any server when it is opened. It asks before loading species photos and the map, and can remember the answer for later reports.
 - Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position, and the HTML report checks the integrity of the map library it loads.
 - The privacy policy now names the controller and data protection officer, the legal basis, and your rights under the GDPR, and covers background location in Survey, device backups, and what an HTML report loads.
 - The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. The About screen says where the species photos come from, and the HTML report credits the photo on each species card, with the license linked (#343).
