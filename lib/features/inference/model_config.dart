@@ -13,7 +13,7 @@
 // | `onnx`     | File name, input/output tensor names                    |
 // | `labels`   | File name, delimiter, column mapping for the labels CSV |
 // | `inference`| Window sizes, post-processing defaults                  |
-// | `scoreBlacklistFile` | Optional common-name score multiplier JSON     |
+// | `scoreBlacklistFile` | Optional common-name sensitivity JSON          |
 //
 // ### Usage
 //
@@ -68,10 +68,10 @@ class ModelConfig {
   /// Inference pipeline defaults.
   final InferenceDefaults inference;
 
-  /// Optional JSON file with per-label score multipliers.
+  /// Optional JSON file with per-label sensitivities.
   ///
   /// The file lives next to the model assets and maps English common names
-  /// from the model labels to fractions in [0, 1], for example:
+  /// from the model labels to sensitivities in [0, 1], for example:
   /// `{ "Red Fox": 0.5 }`.
   final String? scoreBlacklistFile;
 
@@ -203,11 +203,10 @@ class LabelsConfig {
     this.hasHeader = true,
     this.columns = const {
       'index': 'idx',
-      'id': 'id',
+      'birdnetId': 'birdnet_id',
       'scientificName': 'sci_name',
       'commonName': 'com_name',
       'className': 'class',
-      'order': 'order',
     },
   });
 
@@ -225,11 +224,11 @@ class LabelsConfig {
   /// Recognized keys:
   /// - `index` — zero-based output tensor position (auto-generated from row
   ///   order if omitted or if the CSV has no such column).
-  /// - `id` — sparse internal ID (defaults to index if omitted).
+  /// - `birdnetId` — BirdNET taxonomy ID (defaults to empty string).
   /// - `scientificName` — **required** — binomial name.
   /// - `commonName` — human-readable name (defaults to scientific name).
-  /// - `className` — taxonomic class (defaults to empty string).
-  /// - `order` — taxonomic order (defaults to empty string).
+  /// - `className` — taxonomic class, or the group of a non-animal sound
+  ///   class (defaults to empty string).
   final Map<String, String> columns;
 
   factory LabelsConfig.fromJson(Map<String, dynamic> json) {

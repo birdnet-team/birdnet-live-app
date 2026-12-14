@@ -17,9 +17,10 @@ Repo: https://github.com/birdnet-team/birdnet-live-app
 Builds:
   - versionName: 1.3.1
     versionCode: 228
-    # TODO: v1.3.1 predates the BIRDNET_FDROID build switch, so it still builds the
-    # Play variant. Point versionName, versionCode and commit at the first release
-    # tag that contains the F-Droid changes before submitting.
+    # TODO: v1.3.1 still links the Play Asset Delivery library (Google Play
+    # Services). Point versionName, versionCode, commit, the model URLs and
+    # their checksums at the first release tag without it (dfd1933d) before
+    # submitting.
     commit: v1.3.1
     output: build/app/outputs/flutter-apk/app-release.apk
     srclibs:
@@ -46,7 +47,6 @@ Builds:
       - python3 tools/download_taxonomy_json.py
       - python3 tools/build_species_bundle.py
     build:
-      - export BIRDNET_FDROID=1
       - $$flutter$$/bin/flutter config --no-analytics
       - $$flutter$$/bin/flutter build apk --release --target-platform android-arm64
 

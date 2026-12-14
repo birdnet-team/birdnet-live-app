@@ -7,32 +7,58 @@
 //   - Appends [GpsPoint] entries to the session's GPS track.
 //   - Computes cumulative distance walked (Haversine via [latlong2]).
 //   - Operates in two modes:
-//       * **Background GPS** — continuous stream via getPositionStream().
+//       * **Continuous** — a stream of fixes. On Android these come from the
+//         platform `gps` provider (see gps_fix_stream.dart), with geolocator
+//         as the fallback when precise satellite fixes are not available. On
+//         iOS and Windows they come from geolocator at best accuracy.
 //       * **Manual GPS** — single fixes on demand when the app is foregrounded.
+//   - The receiver is asked for a fix every second and kept tracking. A
+//     receiver that is woken only once per GPS interval has to find its
+//     position again each time, and under trees those single fixes are tens
+//     of meters off while claiming to be accurate.
+//   - Every fix passes the same filter on every platform ([addFix]): an
+//     accuracy gate that degrades instead of failing, then all fixes of one
+//     GPS interval are combined into one position that ignores the ones that
+//     disagree with the rest, then a movement threshold that scales with the
+//     reported accuracy and removal of out-and-back spikes.
 //   - Track simplification (Douglas-Peucker) runs at finalization time.
 //
 // All position handling is done in WGS84 (EPSG:4326).
 // =============================================================================
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:path_provider/path_provider.dart';
 
+import '../../core/services/gps_fix_stream.dart';
 import '../../core/services/location_service.dart';
 import '../../shared/models/gps_point.dart';
 
 /// Tracks GPS position during a survey and maintains the track + distance.
 class SurveyGpsTracker {
-  SurveyGpsTracker({this.intervalSeconds = 10, this.distanceFilterMeters = 5});
+  SurveyGpsTracker({this.intervalSeconds = defaultIntervalSeconds});
 
-  /// Minimum interval between position updates (seconds).
+  /// The interval every Survey uses. It is fixed: the receiver runs all
+  /// the time anyway, so a longer interval would save no battery and only
+  /// give a coarser track.
+  static const int defaultIntervalSeconds = 10;
+
+  /// Interval between track positions (seconds).
+  ///
+  /// Not the rate the receiver runs at: providers are asked for a fix every
+  /// [_receiverInterval], and [addFix] combines the fixes of one interval
+  /// into one position.
+  ///
+  /// No distance filter is requested from any provider: [addFix] applies the
+  /// movement threshold itself, and it needs the fixes of a stationary
+  /// observer to confirm a held point and to tell "standing still" from
+  /// "no good fix anymore".
   final int intervalSeconds;
-
-  /// Minimum distance change to register a new point (meters).
-  final int distanceFilterMeters;
 
   /// Accumulated GPS track.
   final List<GpsPoint> track = [];
@@ -43,20 +69,25 @@ class SurveyGpsTracker {
   /// Latest accepted fix (for tagging detections).
   ///
   /// Includes fixes too close to [track]'s last point to be recorded, so a
-  /// stationary observer still gets the freshest height; speed outliers are
-  /// excluded. Not age-gated: with a distance filter, standing still emits no
-  /// new fixes, and the exported fix time lets consumers judge staleness.
+  /// stationary observer still gets the freshest height, and fixes too coarse
+  /// for a track when nothing better is available; speed outliers are
+  /// excluded. Not age-gated: the exported fix time lets consumers judge
+  /// staleness.
   GpsPoint? get lastPoint => _latestFix;
 
   GpsPoint? _latestFix;
 
-  StreamSubscription<Position>? _positionSub;
+  StreamSubscription<Object?>? _positionSub;
 
   /// Whether the tracker is actively listening to GPS.
   bool get isTracking => _positionSub != null;
 
   /// Called whenever a new GPS point is recorded.
   void Function(GpsPoint point)? onPoint;
+
+  /// Every fix as the provider delivered it, kept in debug builds only, so a
+  /// walk can be replayed through the filter afterwards.
+  final List<GpsPoint> rawFixes = [];
 
   /// Pre-populate the track with points from an existing session (resume).
   ///
@@ -66,6 +97,11 @@ class SurveyGpsTracker {
       ..clear()
       ..addAll(existingTrack);
     _latestFix = track.where((point) => point.measured).lastOrNull;
+    _pending = null;
+    _window.clear();
+    _windowStart = null;
+    _lastTrackQualityTime = null;
+    _speedOutliers = 0;
     distanceMeters = 0;
     for (var i = 1; i < track.length; i++) {
       distanceMeters += const Distance().as(
@@ -84,15 +120,42 @@ class SurveyGpsTracker {
   Future<void> startTracking() async {
     if (_positionSub != null) return;
 
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      late final StreamSubscription<GpsPoint> sub;
+      sub = androidGpsFixes(interval: _receiverInterval).listen(
+        addFix,
+        onError: (Object error, StackTrace stackTrace) {
+          // Precise location not granted, or the provider is missing or
+          // off. Geolocator still delivers whatever the device can.
+          debugPrint('[SurveyGpsTracker] gps provider unavailable: $error');
+          if (!identical(_positionSub, sub)) return;
+          _positionSub = null;
+          _startGeolocatorStream();
+        },
+        cancelOnError: true,
+      );
+      _positionSub = sub;
+    } else {
+      _startGeolocatorStream();
+    }
+
+    debugPrint(
+      '[SurveyGpsTracker] tracking started (interval=${intervalSeconds}s)',
+    );
+  }
+
+  void _startGeolocatorStream() {
     _positionSub =
         Geolocator.getPositionStream(
           locationSettings: buildLocationSettings(
-            distanceFilter: distanceFilterMeters,
-            intervalDuration: Duration(seconds: intervalSeconds),
+            // `high` is only "nearest ten meters" on iOS, which lets Core
+            // Location answer from Wi-Fi and cell positions.
+            accuracy: LocationAccuracy.best,
+            intervalDuration: _receiverInterval,
             background: true,
           ),
         ).listen(
-          _onPosition,
+          (position) => addFix(_positionToGpsPoint(position, measured: true)),
           onError: (Object error, StackTrace stackTrace) {
             debugPrint('[SurveyGpsTracker] position stream error: $error');
             _positionSub = null;
@@ -103,11 +166,6 @@ class SurveyGpsTracker {
           },
           cancelOnError: true,
         );
-
-    debugPrint(
-      '[SurveyGpsTracker] tracking started '
-      '(interval=${intervalSeconds}s, filter=${distanceFilterMeters}m)',
-    );
   }
 
   /// Record a single GPS fix (for manual GPS mode).
@@ -119,7 +177,7 @@ class SurveyGpsTracker {
         ),
       );
       final point = _positionToGpsPoint(position, measured: true);
-      _addPoint(point);
+      _addSingleFix(point);
       return point;
     } catch (e) {
       debugPrint('[SurveyGpsTracker] captureOnce failed: $e');
@@ -140,17 +198,44 @@ class SurveyGpsTracker {
         debugPrint('[SurveyGpsTracker] position stream stop failed: $error');
       }
     }
+    // No later fix will close the interval or confirm the held point.
+    _closeWindow();
+    _commitPending();
     debugPrint(
       '[SurveyGpsTracker] tracking stopped '
       '(${track.length} points, ${distanceMeters.toStringAsFixed(0)} m)',
     );
   }
 
+  /// Write [rawFixes] next to the session's recordings as `gps_raw.csv`
+  /// (debug builds only; a release build has none).
+  Future<void> saveRawFixes(String sessionId) async {
+    if (rawFixes.isEmpty) return;
+    try {
+      final appDir = await getApplicationDocumentsDirectory();
+      final dir = Directory('${appDir.path}/recordings/$sessionId');
+      await dir.create(recursive: true);
+      final lines = StringBuffer()..writeln('time,lat,lon,accuracy,altitude');
+      for (final f in rawFixes) {
+        lines.writeln(
+          '${f.timestamp.toIso8601String()},${f.latitude},${f.longitude},'
+          '${f.accuracy ?? ''},${f.altitude ?? ''}',
+        );
+      }
+      await File('${dir.path}/gps_raw.csv').writeAsString(lines.toString());
+      debugPrint('[SurveyGpsTracker] saved ${rawFixes.length} raw fixes');
+    } catch (error) {
+      debugPrint('[SurveyGpsTracker] saving raw fixes failed: $error');
+    }
+  }
+
   /// Simplify the track using Douglas-Peucker algorithm.
   ///
   /// Call after survey finalization to reduce JSON size.
-  /// [toleranceMeters] controls simplification aggressiveness.
-  void simplifyTrack({double toleranceMeters = 10}) {
+  /// [toleranceMeters] controls simplification aggressiveness. It stays
+  /// well below the accuracy of the positions: a larger value keeps only
+  /// the corners of a winding path.
+  void simplifyTrack({double toleranceMeters = 3}) {
     if (track.length < 3) return;
     final simplified = _douglasPeucker(track, toleranceMeters);
     track
@@ -210,64 +295,336 @@ class SurveyGpsTracker {
 
   // ── Private ─────────────────────────────────────────────────────────────
 
-  void _onPosition(Position position) {
-    // Reject fixes with very poor horizontal accuracy — these are typically
-    // indoor or heavily obstructed readings that introduce large jitter.
-    if (position.accuracy > _maxAccuracyMeters) {
-      debugPrint(
-        '[SurveyGpsTracker] skipping low-accuracy fix '
-        '(${position.accuracy.toStringAsFixed(0)} m)',
-      );
-      return;
-    }
-    final point = _positionToGpsPoint(position, measured: true);
-    _addPoint(point);
-  }
+  /// How often the receiver is asked for a fix, whatever the GPS interval.
+  static const Duration _receiverInterval = Duration(seconds: 1);
 
-  /// Reject GPS fixes with horizontal accuracy worse than this (meters).
-  static const double _maxAccuracyMeters = 30.0;
+  /// Fixes at least this accurate make a track on their own. With the
+  /// receiver kept tracking, fixes that report 20 to 30 m still follow the
+  /// path under trees.
+  static const double _trackAccuracyMeters = 30.0;
 
-  /// Minimum distance (meters) a new point must be from the last recorded
-  /// point to be added to the track.  Eliminates GPS jitter when standing.
-  static const double _jitterThresholdMeters = 5.0;
+  /// Fixes worse than this never enter the track (approximate location,
+  /// cell-only positions); they only tag detections.
+  static const double _coarseAccuracyMeters = 100.0;
+
+  /// How long a track-quality fix keeps worse ones out. After that the
+  /// track continues with what the device still delivers, so a walk under
+  /// dense canopy or with imprecise location is sparse instead of empty.
+  static const Duration _degradeAfter = Duration(seconds: 60);
+
+  /// Minimum distance (meters) a new point must be from the last one to be
+  /// added to the track. A fix's own accuracy raises it, so standing still
+  /// with a noisy signal does not draw a scribble.
+  static const double _minMoveMeters = 5.0;
 
   /// Maximum plausible speed in meters per second.
   /// Points implying faster movement are treated as GPS jumps and discarded.
   /// 30 km/h ≈ 8.3 m/s — generous for walking/birding surveys.
   static const double _maxSpeedMps = 8.3;
 
-  void _addPoint(GpsPoint point) {
-    if (track.isNotEmpty) {
-      final prev = track.last;
-      final d = const Distance().as(
-        LengthUnit.Meter,
-        LatLng(prev.latitude, prev.longitude),
-        LatLng(point.latitude, point.longitude),
+  /// This many speed outliers in a row mean the point they are measured
+  /// from is the wrong one, not the fixes.
+  static const int _maxSpeedOutliers = 3;
+
+  /// A fix that moved, held until the next one shows it was not a spike.
+  GpsPoint? _pending;
+
+  /// Fixes of the GPS interval that is still running.
+  final List<GpsPoint> _window = [];
+
+  /// Time of the fix that closed the previous GPS interval.
+  DateTime? _windowStart;
+
+  /// Time of the last track-quality fix, or of the first fix of any quality
+  /// while none has arrived yet, so a receiver that is still acquiring gets
+  /// the same wait before a worse fix may start the track.
+  DateTime? _lastTrackQualityTime;
+
+  int _speedOutliers = 0;
+
+  /// Run one fix of the continuous stream through the track filter.
+  ///
+  /// A position that moved is held back until the next one arrives, so
+  /// [track] trails the stream by one GPS interval. [lastPoint] is the
+  /// position of the last finished interval.
+  @visibleForTesting
+  void addFix(GpsPoint fix) {
+    if (kDebugMode) rawFixes.add(fix);
+
+    // Accuracy gate. A fix without a reported accuracy is taken as is.
+    final accuracy = fix.accuracy;
+    if (accuracy != null && accuracy > _trackAccuracyMeters) {
+      final since = fix.timestamp.difference(
+        _lastTrackQualityTime ??= fix.timestamp,
       );
-      // Skip points that are within jitter distance.
-      if (d < _jitterThresholdMeters) {
-        _latestFix = point;
+      if (since.isNegative) {
+        // The earlier fix carried a time from the future (receiver date
+        // glitch); start the wait over rather than block until then.
+        _lastTrackQualityTime = fix.timestamp;
+      }
+      if (since < _degradeAfter) {
+        // Better than no position at all for tagging detections.
+        _latestFix ??= fix;
         return;
       }
-
-      // Speed gate: reject implausible jumps.
-      final dtSeconds =
-          point.timestamp.difference(prev.timestamp).inMilliseconds / 1000.0;
-      if (dtSeconds > 0 && d / dtSeconds > _maxSpeedMps) {
-        debugPrint(
-          '[SurveyGpsTracker] skipping speed outlier '
-          '(${(d / dtSeconds).toStringAsFixed(1)} m/s over '
-          '${d.toStringAsFixed(0)} m)',
-        );
+      if (accuracy > _coarseAccuracyMeters) {
+        if (_coarseFixReplaces(_latestFix, fix)) _latestFix = fix;
         return;
       }
-
-      distanceMeters += d;
+    } else {
+      _lastTrackQualityTime = fix.timestamp;
     }
-    _latestFix = point;
+
+    // GPS interval. The fix that completes an interval closes it, so a
+    // provider that only delivers one fix per interval is not delayed, and
+    // the very first fix is shown right away. Providers deliver slightly
+    // early, hence the tolerance. A fix older than the start of the interval
+    // means that start was stamped in the future; it must not hold back
+    // everything after it.
+    //
+    // Fixes from before a gap (signal lost, or a run of fixes the accuracy
+    // gate held back) say nothing about where the device is now; without
+    // them the fix after the gap stands on its own.
+    _window.removeWhere(
+      (f) => fix.timestamp.difference(f.timestamp).inSeconds > intervalSeconds,
+    );
+    final windowStart = _windowStart;
+    if (windowStart != null) {
+      final elapsedMs = fix.timestamp.difference(windowStart).inMilliseconds;
+      final toleranceMs = math.min(1500, intervalSeconds * 200);
+      if (elapsedMs < 0) {
+        _window.clear();
+      } else if (elapsedMs < intervalSeconds * 1000 - toleranceMs) {
+        _window.add(fix);
+        return;
+      }
+    }
+    _window.add(fix);
+    _windowStart = fix.timestamp;
+    _closeWindow();
+  }
+
+  /// Combine the fixes of the finished GPS interval into one position and
+  /// hand it to the track.
+  void _closeWindow() {
+    if (_window.isEmpty) return;
+    final combined = combineFixes(_window);
+    _window.clear();
+    _consider(combined);
+  }
+
+  /// One position for a handful of fixes taken within a few seconds.
+  ///
+  /// Reflected signals push single fixes far off for a second or two. The
+  /// fixes are first reduced to the more accurate ones, then to the half
+  /// closest to their median position, and those are averaged by accuracy.
+  /// The reported accuracy is the median of the fixes used, not a smaller
+  /// number: errors of neighboring fixes are not independent.
+  @visibleForTesting
+  static GpsPoint combineFixes(List<GpsPoint> fixes) {
+    if (fixes.length == 1) return fixes.single;
+
+    // A missing, zero or negative accuracy means unknown, not perfect. Such
+    // a fix counts only when no fix of the interval reports one.
+    bool known(GpsPoint f) => (f.accuracy ?? 0) > 0;
+    var accurate = fixes;
+    if (fixes.any(known)) {
+      final best = fixes.where(known).map((f) => f.accuracy!).reduce(math.min);
+      final limit = math.max(2 * best, best + 5);
+      accurate = [
+        for (final f in fixes)
+          if (known(f) && f.accuracy! <= limit) f,
+      ];
+    }
+
+    final center = GpsPoint(
+      latitude: _median([for (final f in accurate) f.latitude]),
+      longitude: _median([for (final f in accurate) f.longitude]),
+      timestamp: accurate.first.timestamp,
+    );
+    final byDistance = [...accurate]
+      ..sort((a, b) => _distance(center, a).compareTo(_distance(center, b)));
+    // Two fixes cannot outvote each other; both are used.
+    final used = accurate.length <= 2
+        ? byDistance
+        : byDistance.sublist(0, (accurate.length + 1) ~/ 2);
+
+    double weight(GpsPoint f) {
+      final accuracy = math.max(f.accuracy ?? 1.0, 1.0);
+      return 1 / (accuracy * accuracy);
+    }
+
+    double weighted(Iterable<GpsPoint> points, double Function(GpsPoint) of) {
+      var sum = 0.0;
+      var weights = 0.0;
+      for (final f in points) {
+        sum += of(f) * weight(f);
+        weights += weight(f);
+      }
+      return sum / weights;
+    }
+
+    final reference = used
+        .where((f) => f.altitude != null)
+        .firstOrNull
+        ?.altitudeReference;
+    final withHeight = [
+      for (final f in used)
+        if (f.altitude != null && f.altitudeReference == reference) f,
+    ];
+    final heightAccuracies = [
+      for (final f in withHeight)
+        if (f.altitudeAccuracy != null) f.altitudeAccuracy!,
+    ];
+    final accuracies = [
+      for (final f in used)
+        if (known(f)) f.accuracy!,
+    ];
+    final first = used
+        .map((f) => f.timestamp)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+    final offsetMs = weighted(
+      used,
+      (f) => f.timestamp.difference(first).inMilliseconds.toDouble(),
+    );
+
+    return GpsPoint(
+      latitude: weighted(used, (f) => f.latitude),
+      longitude: weighted(used, (f) => f.longitude),
+      accuracy: accuracies.isEmpty ? null : _median(accuracies),
+      altitude: withHeight.isEmpty
+          ? null
+          : weighted(withHeight, (f) => f.altitude!),
+      altitudeAccuracy: heightAccuracies.isEmpty
+          ? null
+          : _median(heightAccuracies),
+      altitudeReference: withHeight.isEmpty ? null : reference,
+      timestamp: first.add(Duration(milliseconds: offsetMs.round())),
+    );
+  }
+
+  static double _median(List<double> values) {
+    final sorted = [...values]..sort();
+    final mid = sorted.length ~/ 2;
+    return sorted.length.isOdd
+        ? sorted[mid]
+        : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  void _consider(GpsPoint fix) {
+    final anchor = _pending ?? track.lastOrNull;
+    if (anchor == null) {
+      // Nothing to compare the first fix against; show it right away.
+      _latestFix = fix;
+      _commit(fix);
+      return;
+    }
+
+    final d = _distance(anchor, fix);
+    if (d < math.max(_minMoveMeters, fix.accuracy ?? 0)) {
+      // A second fix in the same place confirms a held point.
+      _latestFix = fix;
+      _speedOutliers = 0;
+      _commitPending();
+      return;
+    }
+    if (_isSpeedOutlier(anchor, fix, d)) {
+      // A lone jump is skipped. A run of them is where the device really is.
+      if (++_speedOutliers < _maxSpeedOutliers) return;
+    }
+    _speedOutliers = 0;
+
+    final pending = _pending;
+    if (pending != null) {
+      if (_isSpike(track.last, pending, fix)) {
+        debugPrint(
+          '[SurveyGpsTracker] dropping spike '
+          '(${_distance(track.last, pending).toStringAsFixed(0)} m out and back)',
+        );
+        _pending = null;
+        _consider(fix);
+        return;
+      }
+      _commitPending();
+    }
+    _latestFix = fix;
+    _pending = fix;
+  }
+
+  /// A manual fix has no following fix to confirm it; record it directly.
+  void _addSingleFix(GpsPoint fix) {
+    _commitPending();
+    final last = track.lastOrNull;
+    if (last != null) {
+      final d = _distance(last, fix);
+      if (d < math.max(_minMoveMeters, fix.accuracy ?? 0)) {
+        _latestFix = fix;
+        return;
+      }
+      if (_isSpeedOutlier(last, fix, d)) return;
+    }
+    _latestFix = fix;
+    if ((fix.accuracy ?? 0) > _coarseAccuracyMeters) return;
+    _commit(fix);
+  }
+
+  /// Whether a fix too coarse for the track should still become the
+  /// position detections are tagged with. It replaces a more accurate one
+  /// only when that one lies outside the coarse fix's own uncertainty, which
+  /// is evidence of having moved rather than of a worse signal.
+  static bool _coarseFixReplaces(GpsPoint? current, GpsPoint coarse) {
+    if (current == null) return true;
+    final currentAccuracy = current.accuracy;
+    final coarseAccuracy = coarse.accuracy ?? 0;
+    if (currentAccuracy != null && currentAccuracy >= coarseAccuracy) {
+      return true;
+    }
+    return _distance(current, coarse) > coarseAccuracy;
+  }
+
+  /// Whether [b] left the path only to come back: the way over [b] is much
+  /// longer than the straight line from [a] to [c]. A real turn sharper than
+  /// about 45 degrees within one GPS interval looks the same and loses its
+  /// tip, which costs less than keeping every position jump.
+  static bool _isSpike(GpsPoint a, GpsPoint b, GpsPoint c) {
+    final out = _distance(a, b);
+    final back = _distance(b, c);
+    return out + back > _spikeDetour * _distance(a, c);
+  }
+
+  /// How much longer than the direct way a path over one point may be.
+  static const double _spikeDetour = 2.5;
+
+  bool _isSpeedOutlier(GpsPoint from, GpsPoint to, double meters) {
+    final seconds =
+        to.timestamp.difference(from.timestamp).inMilliseconds / 1000.0;
+    if (seconds <= 0 || meters / seconds <= _maxSpeedMps) return false;
+    debugPrint(
+      '[SurveyGpsTracker] skipping speed outlier '
+      '(${(meters / seconds).toStringAsFixed(1)} m/s over '
+      '${meters.toStringAsFixed(0)} m)',
+    );
+    return true;
+  }
+
+  void _commitPending() {
+    final pending = _pending;
+    if (pending == null) return;
+    _pending = null;
+    _commit(pending);
+  }
+
+  void _commit(GpsPoint point) {
+    if (track.isNotEmpty) distanceMeters += _distance(track.last, point);
     track.add(point);
     onPoint?.call(point);
   }
+
+  static double _distance(GpsPoint a, GpsPoint b) => const Distance().as(
+    LengthUnit.Meter,
+    LatLng(a.latitude, a.longitude),
+    LatLng(b.latitude, b.longitude),
+  );
 
   GpsPoint _positionToGpsPoint(Position position, {required bool measured}) {
     final location = AppLocation.fromPosition(position);

@@ -5,6 +5,68 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Android: BirdNET Live is no longer part of Android's cloud backup.
+- The HTML report no longer contacts any server when it is opened. It asks before loading species photos and the map, and can remember the answer for later reports.
+- Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position, and the HTML report checks the integrity of the map library it loads.
+- The privacy policy now names the controller and data protection officer, the legal basis, and your rights under the GDPR, and covers background location in Survey, device backups, and what an HTML report loads.
+- The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. The About screen says where the species photos come from, and the HTML report credits the photo on each species card, with the license linked (#343).
+
+### Fixed
+
+- Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
+- **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
+- iOS: the app no longer declares camera and photo library access it never used.
+
+## [1.4.0] - 2026-12-01
+
+### Added
+
+- The Point Count, Survey, ARU, and File Analysis setup wizards remember what the last session was started with, including the location choice, so several Point Counts in a row need no re-entry. Names, coordinates, the ARU end date, and the file's recording date start fresh each time.
+- New **Non-animal sounds** switch in Settings › Inference, off by default. When on, the model's 16 sound classes (aircraft, boat, chainsaw, engine, explosion, fire, fireworks, gun, hammer, motor vehicle, music, power tool, sawing, siren, train, vehicle horn) are reported like any other detection; location filters do not apply to them and Explore does not list them.
+- Exports now carry each species' BirdNET ID: a `BirdNET ID` column after `Scientific Name` in CSV and Raven Selection Tables, a `birdnetId` field in JSON, a waypoint extension in GPX, and a label in the HTML report. Sessions recorded with earlier versions get it too, export metadata names the taxonomy version the IDs refer to, and scripts that read CSV or Raven columns by position need updating.
+- The models can now detect **Human** voices. Human is reported like any other mammal for now, so **Ignore species › Mammals** also hides it.
+- The two models the app runs are now also packaged for use in other applications: both ONNX files, one labels file for both with common names in 36 languages, a usage guide, the Apache 2.0 model license, and the acceptable use policy.
+- With **Show all detected species** on, a species that has stopped vocalizing now keeps a chip in the Live Mode and Point Count list with the highest confidence it reached in the session, in the confidence color (#307).
+- Settings opens as a short list of collapsible sections whose title stays in view while you scroll through it, with a search button in the app bar that finds a setting by name and opens its section.
+
+### Changed
+
+- Species the model often reports by mistake (several owls and herons, among others) are now held back with a lower sensitivity for that species instead of a reduced score, so a clear call of one of them is shown with its full confidence.
+- The **GPS Interval** option is removed from Survey setup. Every Survey records a track point every 10 seconds; longer intervals no longer saved battery and gave worse tracks.
+- The **Adaptive location filter** is now the default species filter, so unlikely species need a higher score to be shown. It no longer filters out species the location model rates 0.9 or higher.
+- The note that a device is too slow for higher inference rates is no longer permanent: sessions measure how long inference takes, raise the rates that were lowered automatically back toward their earlier values, and remove the note once the device sustains 1.00 Hz. A rate you set yourself is never raised.
+- Settings sections are regrouped: **Appearance** (Theme, Dynamic Color, High Contrast Theme) is split from General, Audio and Recording are merged into **Audio & Recording**, Playback and Announcements into **Playback & Announcements**, and Location is now **Location & Species Filter**. The recording **Mode** and **Format** settings are now **Recording mode** and **Recording format**.
+- New models: the BirdNET+ V3.0 audio model replaces V3.0-preview3.1, with the V4.0 geo-model and BirdNET+ Taxonomy v0.5. The app now identifies 10,223 species (9,106 birds, 410 amphibians, 407 insects, 300 mammals): about 600 are new, and 161 species of the previous model are no longer detected because the new audio model does not cover them.
+- The new geo-model's score follows how often a species is encountered at a place and time of year instead of whether it was ever recorded there, so Explore lists and the location filters favor regular species over one-time visitors; lists are shorter in well-surveyed regions and longer in thinly surveyed ones.
+- A species is now included only if the geo-model predicts it at 3% or more somewhere in the world, so every species the app can detect can also pass the location filter. A species new to the app also needs more than 30 minutes of training recordings.
+- Species names follow the current taxonomy. Saved Sessions are not changed: a detection stored under an older scientific name shows the current name, picture, translation, and links, and species the new model no longer detects keep theirs.
+- The audio model is rebuilt for speed: the spectrogram step now runs multithreaded, and only the convolutions use half precision. Batch Analysis inference is about three times faster on a desktop CPU and reaches about 80 times real time on a Pixel 10 Pro.
+- Species descriptions now cover about 99% of species in ten of the twelve description languages; some languages previously covered as little as 17%.
+- The About screen reads the model and taxonomy names and the species count from the bundled models instead of a hand-maintained copy.
+- The Android app no longer contains any Google Play Services library. The Play Asset Delivery library that brought them in was not needed to read the models.
+
+### Fixed
+
+- Live Mode and Point Count now say that microphone access is required when it has been denied, instead of starting a session that records nothing.
+- The **Ready** page of Survey setup shows the recording mode and detection sampling by their translated names instead of the internal values (`detections`, `smart`).
+- Live Mode keeps the screen on with **Continue with screen off** enabled too. The display used to time out on its own; it now turns off only when you lock the phone.
+- Survey GPS tracks no longer zigzag: Android reads the GPS receiver directly instead of the system's blended location (no Google Play Services involved), iOS requests best accuracy, and position jumps and standstill jitter are filtered out. The receiver stays on during a Survey and each track point combines the fixes of about ten seconds, which keeps tracks usable under trees and preserves the bends of a winding path.
+- With approximate location only, a Survey still tags detections but draws no track.
+- Export metadata no longer reports a location filter that never ran: without a location or geo-model scores, `speciesFilterMode` is `off` and the selected mode is kept as `requestedSpeciesFilterMode`.
+- Export metadata now includes the location filter threshold and the **Ignore species** and sound class choices of the session, lists the export options of that share or upload instead of the saved defaults, and leaves out the clip context for sessions without detection clips.
+- A resumed Survey keeps the species filter it was started with instead of switching to the current setting, so its metadata describes the whole Survey.
+- Model updates no longer leave old model files behind: extracted copies of models the app no longer ships are deleted from app storage, freeing about 80 MB on Android after this update.
+- A species renamed by a taxonomy update is no longer treated as two species in the Session Library's species view, the Explore "detected" badges, Survey watchlists, and "first ever" alerts.
+- A corrupt label file now stops the model from loading, and a label file that does not match the model stops inference, each with a clear error instead of silently pairing species with the wrong scores.
+- Survey species alerts now show the species on the Android lock screen instead of "Contents hidden", matching the ongoing Survey notification (#308).
+- Translations were revised in every language: mistranslated, untranslated, and inconsistent labels and help texts are corrected, Portuguese is Brazilian throughout, Russian counts such as "21 вид" use the right form, and the translated user guide names every setting as the app does.
+- The empty watchlist hint in Survey setup pointed to a Settings page that does not exist; it now names the **New watchlist** button.
+- The inference rate is no longer lowered on a device that keeps up: a Survey could start with a backlog from its own setup time, and a backlog not caused by the model counted as the device being too slow.
+
 ## [1.3.1] - 2026-11-02
 
 ### Fixed

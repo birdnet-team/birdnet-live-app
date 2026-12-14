@@ -102,6 +102,16 @@ class AppDataClearService {
       );
     }
 
+    // iOS stages a shared audio file in the system temp folder
+    // (AppDelegate.swift), which is not the directory path_provider returns.
+    if (Platform.isIOS) {
+      await attempt(
+        () => _deleteDirectoryIfExists(
+          p.join(Directory.systemTemp.path, 'shared_audio'),
+        ),
+      );
+    }
+
     await attempt(_mapTileCacheClearer);
     await attempt(
       _uploadDestinationsClearer ?? () => clearUploadDestinations(documentsDir),
@@ -125,6 +135,9 @@ class AppDataClearService {
   static const List<String> _temporaryDataDirectories = [
     'birdnet_norm_cache',
     'birdnet_spec_wav',
+    // Audio another app shared for File Analysis (MainActivity.kt; the iOS
+    // copy is handled in clearAllData).
+    'shared_audio',
     'shared_clips',
   ];
 

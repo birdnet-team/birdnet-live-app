@@ -184,7 +184,9 @@ class WeatherService {
     // coupled to the platform's much longer DNS/socket retry budget.
     if (!await canAttemptNetwork()) return null;
 
-    // Determine query parameters and endpoint.
+    // Determine query parameters and endpoint. Coordinates go out with two
+    // decimals (~1 km), finer than Open-Meteo's grid, so the exact position
+    // stays on the device.
     final daysAgo = DateTime.now().toUtc().difference(at).inDays;
     final Uri uri;
     if (daysAgo > 90) {
@@ -193,8 +195,8 @@ class WeatherService {
           '${at.year}-${at.month.toString().padLeft(2, '0')}-${at.day.toString().padLeft(2, '0')}';
       uri = Uri.parse('https://archive-api.open-meteo.com/v1/archive').replace(
         queryParameters: {
-          'latitude': latitude.toStringAsFixed(4),
-          'longitude': longitude.toStringAsFixed(4),
+          'latitude': latitude.toStringAsFixed(2),
+          'longitude': longitude.toStringAsFixed(2),
           'start_date': dateStr,
           'end_date': dateStr,
           'hourly':
@@ -209,8 +211,8 @@ class WeatherService {
       final pastDays = (daysAgo + 1).clamp(1, 92);
       uri = Uri.parse(_endpoint).replace(
         queryParameters: {
-          'latitude': latitude.toStringAsFixed(4),
-          'longitude': longitude.toStringAsFixed(4),
+          'latitude': latitude.toStringAsFixed(2),
+          'longitude': longitude.toStringAsFixed(2),
           'hourly':
               'temperature_2m,precipitation,wind_speed_10m,'
               'wind_direction_10m,cloud_cover,weather_code',

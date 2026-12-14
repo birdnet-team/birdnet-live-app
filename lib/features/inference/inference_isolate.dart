@@ -10,7 +10,7 @@
 // session via platform channels and runs inference on a native background
 // thread queue, so the heavy work already happens off the UI thread.  The
 // remaining Dart-side post-processing (sensitivity, sort, top-K) takes
-// sub-millisecond on the 9,789-class label space and is safe to run on the
+// sub-millisecond on the 10,239-class label space and is safe to run on the
 // root isolate.
 //
 // To minimize churn at the call sites this class now keeps the same public
@@ -49,7 +49,7 @@ class InferenceIsolate {
   /// [modelFilePath] — absolute path to the `.onnx` model file on disk.
   /// [labelsCsv] — full content of the labels file.
   /// [config] — model configuration (tensor names, label format, defaults).
-  /// [scoreBlacklistJson] — optional JSON score multiplier map.
+  /// [scoreBlacklistJson] — optional JSON map of per-label sensitivities.
   Future<void> start({
     required String modelFilePath,
     required String labelsCsv,

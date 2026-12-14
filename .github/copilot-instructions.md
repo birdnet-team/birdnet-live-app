@@ -19,7 +19,7 @@
 
 - `lib/core`: app constants/services/themes.
 - `lib/shared`: shared models/providers/services/widgets.
-- `lib/features/*`: feature modules (`live`, `point_count`, `survey`, `explore`, `inference`, `audio`, `file_analysis`, `history`, `settings`, `home`, `about`).
+- `lib/features/*`: feature modules (`about`, `announcements`, `aru`, `audio`, `explore`, `file_analysis`, `history`, `home`, `inference`, `live`, `onboarding`, `point_count`, `recording`, `settings`, `spectrogram`, `survey`, `upload`).
 - `lib/l10n`: localization.
 - `dev`: build/maintenance scripts.
 - `tools`: species bundle pipeline scripts.
@@ -28,10 +28,11 @@
 
 - Use American English in code, comments, docs, and UI strings.
 - Read `AGENTS.md` and `CONTRIBUTING.md`; their rules apply here too, including the full checklist for adding a new language.
+- Third-party code follows `docs/developer/dependencies.md`: never widen a pin, remove a hash, or drop `--enforce-lockfile` to make a build pass, and never fetch a dependency from a mirror or fork.
 - Keep user-facing strings in all 13 locales: `en`, `de`, `cs`, `es`, `fr`, `it`, `pt`, `nl`, `nb`, `pl`, `ru`, `zh`, `ko`.
 - Use `l10n.keyName` in widgets; after ARB edits run `flutter gen-l10n` and ensure 0 untranslated messages.
-- Keep technical terms in English across locales: Point Count, Survey, Session, Live Mode, WAV, FLAC, CSV, JSON, GPX, Smart.
-- Add/modify settings via `PrefKeys` + settings providers/UI, and update `docs/user/settings.md` with user-facing rationale.
+- Keep technical terms in English across locales: Point Count, Survey, Session, Live Mode, WAV, FLAC, CSV, JSON, GPX, Raven Selection Table, Smart.
+- Add/modify settings via `PrefKeys` + settings providers/UI, and update `docs/user/settings.md` with user-facing rationale; add the tile's title to `_searchEntries` in `settings_screen.dart` so Settings search finds it.
 - Use `AppIcons` (`lib/shared/utils/app_icons.dart`) instead of raw `Symbols.*` or `Icons.*` in app code.
 - Keep Dart file header block comments (`// ===...`).
 - No hardcoded model/API thresholds/config values when constants/config already exist.
@@ -48,8 +49,8 @@
 
 - ONNX assets in `assets/models` are Git LFS; on fresh clone run `git lfs install` and `git lfs pull`.
 - Keep model behavior JSON-driven via `assets/models/model_config.json`.
-- Model rebuild pipeline: `python dev/build_models.py` (prune -> fix audio model -> fix geo model). See `dev/MODELS.md`.
-- ARM64 precision rule: audio model weights stay FP16 on disk, but sensitive compute must cast to FP32 for stable mobile output.
+- Model and taxonomy updates follow `docs/developer/model-update.md` (build scripts in `dev/models/<update>/`). Sessions store scientific names and are never rewritten; older names resolve through taxonomy aliases, legacy rows, and `tools/retired_species.json`, guarded by `test/shared/services/taxonomy_continuity_test.dart`.
+- Non-animal sound classes are opt-in and stay out of the model's species count, the Ignore species count, Explore, species pickers, and Survey species alerts; one that was detected is included in that Session's species count.
 - Species/taxonomy APIs:
   - `GET /api/image/{sci_name}?size=thumb|medium`
   - `GET /api/species/{sci_name}`
@@ -66,7 +67,7 @@
 - `pubspec.yaml` is version source of truth. For user-facing release changes, bump patch + build number together and run `dart dev/sync_version.dart`.
 - Never bump the version (`pubspec.yaml` version/build, badges, or a new CHANGELOG version header) without explicit user consent in the current turn. When changes are user-facing, fold them into the current unreleased version section instead of starting a new one unless the user asks for a bump.
 - Release notes in `release/V<version>/release_notes.txt`: short, user-facing, non-implementation detail, per-locale <= 500 chars.
-- Integration fixture note: `assets/test_fixtures` are not bundled; push to device before integration tests when needed.
+- Integration fixture note: `assets/test_fixtures` are not bundled; push to device before integration tests when needed. The labelled test set is tracked as `birdnet_live_testset_v1.zip` only (Git LFS); see `docs/developer/test-set.md` and the Test Set Evaluation rules in `AGENTS.md`.
 
 ## Repo Workflow and Git Rules
 

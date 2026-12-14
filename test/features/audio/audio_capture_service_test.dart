@@ -68,9 +68,12 @@ class _FakeRecordPlatform extends RecordPlatform {
   @override
   Future<void> create(String recorderId) async => calls.add('create');
 
+  /// What the platform answers when asked for microphone access.
+  bool permissionGranted = true;
+
   @override
   Future<bool> hasPermission(String recorderId, {bool request = true}) async =>
-      true;
+      permissionGranted;
 
   @override
   Future<Stream<Uint8List>> startStream(
@@ -297,6 +300,33 @@ void main() {
         expect(fake.sawStartWhileRecording, isFalse);
         expect(fake.calls.where((c) => c == 'startStream'), hasLength(1));
         expect(service.state, CaptureState.capturing);
+      });
+
+      test(
+        'a denied microphone is reported, then cleared by a grant',
+        () async {
+          fake.permissionGranted = false;
+          await service.start();
+
+          expect(service.state, CaptureState.error);
+          expect(service.isPermissionDenied, isTrue);
+          expect(fake.calls, isNot(contains('startStream')));
+
+          fake.permissionGranted = true;
+          await service.start();
+
+          expect(service.state, CaptureState.capturing);
+          expect(service.isPermissionDenied, isFalse);
+        },
+      );
+
+      test('a stream error is not reported as a denied microphone', () async {
+        await service.start();
+        fake.emitStreamError(Exception('mic lost'));
+        await pumpEventQueue();
+
+        expect(service.state, CaptureState.error);
+        expect(service.isPermissionDenied, isFalse);
       });
 
       test('a start after a stream error releases the old recorder', () async {

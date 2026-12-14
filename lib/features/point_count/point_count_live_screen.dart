@@ -169,6 +169,7 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
     final controller = _liveController;
     controller.onStateChanged = _onControllerStateChanged;
     controller.onInferenceRateLowered = _onInferenceRateLowered;
+    controller.onSustainableInferenceRate = _onSustainableInferenceRate;
 
     // Start session after the first frame.
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -193,6 +194,20 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
   void _onInferenceRateLowered(double inferenceRateHz) {
     if (!mounted) return;
     unawaited(applyInferenceRateLimit(inferenceRateHz, read: ref.read));
+  }
+
+  /// The controller measured the rate this device can sustain. A rate the
+  /// device was lowered to earlier is raised again from it; see
+  /// [applyInferenceRateHeadroom].
+  void _onSustainableInferenceRate(double inferenceRateHz) {
+    if (!mounted) return;
+    unawaited(
+      applyInferenceRateHeadroom(
+        inferenceRateHz,
+        read: ref.read,
+        rate: inferenceRateProvider,
+      ),
+    );
   }
 
   void _onControllerStateChanged() {
@@ -255,6 +270,25 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
 
     await captureNotifier.start(source: audioSource);
     if (await _abortPendingStart(captureNotifier)) return;
+
+    // Without microphone access the count would run on silence. No session
+    // exists yet, so leave the screen and say why.
+    if (captureService.isPermissionDenied) {
+      await captureNotifier.stop();
+      await WakelockService.disable();
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      final message = AppLocalizations.of(context)!.errorMicrophoneRequired;
+      Navigator.of(context).pop();
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(message),
+          duration: const Duration(seconds: 8),
+          showCloseIcon: true,
+        ),
+      );
+      return;
+    }
 
     // Read inference settings (use wizard overrides when provided).
     final int windowDuration =
@@ -723,6 +757,10 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
     if (_liveController.onInferenceRateLowered == _onInferenceRateLowered) {
       _liveController.onInferenceRateLowered = null;
     }
+    if (_liveController.onSustainableInferenceRate ==
+        _onSustainableInferenceRate) {
+      _liveController.onSustainableInferenceRate = null;
+    }
 
     WakelockService.disable();
     super.dispose();
@@ -764,6 +802,12 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
     final speciesDetectionCounts = showAllDetectedSpecies
         ? buildSpeciesDetectionCounts(allDetections)
         : null;
+    final speciesMaxConfidences = showAllDetectedSpecies
+        ? buildSpeciesMaxConfidences(
+            sessionDetections: allDetections,
+            currentDetections: currentDetections,
+          )
+        : null;
 
     // Hot-apply tunable settings to the running point count: changes
     // made on the Settings screen mid-count are pushed straight to the
@@ -787,11 +831,22 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
       ref.read(liveControllerProvider).setSensitivity(next);
     });
     ref.listen(speciesIgnoreSettingsProvider, (_, _) async {
-      final names = await ref.read(ignoredSpeciesNamesProvider.future);
-      final geoScores = await ref.read(geoScoresProvider.future);
+      // Fails open like a session start: without a geo-model the taxon and
+      // sound-class rules still apply, so a switch never silently does
+      // nothing.
+      final geoInputs = await readGeoFilterInputs(
+        read: ref.read,
+        invalidate: (provider) {
+          if (mounted) ref.invalidate(provider);
+        },
+      );
+      if (!mounted) return;
       ref
           .read(liveControllerProvider)
-          .setSpeciesIgnoreFilter(scientificNames: names, geoScores: geoScores);
+          .setSpeciesIgnoreFilter(
+            scientificNames: geoInputs.ignoredSpeciesNames,
+            geoScores: geoInputs.geoScores,
+          );
     });
     ref.listen<double>(audioGainProvider, (_, next) {
       ref.read(audioCaptureServiceProvider).setGain(next);
@@ -823,6 +878,7 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
             currentDetections.length,
             activeDetections,
             speciesDetectionCounts,
+            speciesMaxConfidences,
             detections,
           ),
         ),
@@ -839,6 +895,7 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
     int currentDetectionCount,
     Set<DetectionRecord>? activeDetections,
     Map<String, int>? speciesDetectionCounts,
+    Map<String, double>? speciesMaxConfidences,
     List<DetectionRecord> detections,
   ) {
     final isLandscape =
@@ -891,6 +948,7 @@ class _PointCountLiveScreenState extends ConsumerState<PointCountLiveScreen>
           isActive: isActive,
           activeDetections: activeDetections,
           speciesDetectionCounts: speciesDetectionCounts,
+          speciesMaxConfidences: speciesMaxConfidences,
           onDetectionTap: (detection) {
             SpeciesInfoOverlay.show(
               context,

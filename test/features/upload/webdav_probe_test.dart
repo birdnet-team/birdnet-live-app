@@ -522,6 +522,24 @@ void main() {
       expect(result.resolvedUrl, 'https://cloud.example.org/remote.php/dav/');
     });
 
+    test(
+      'reports a redirect to another server instead of following it',
+      () async {
+        final server = _FakeServer({'OPTIONS /dav/': 301});
+        server.responseHeaders['OPTIONS /dav/'] = {
+          'location': 'https://other.example.org/dav/',
+        };
+
+        final result = await run(
+          server,
+          request(url: 'https://cloud.example.org/dav/'),
+        );
+
+        expect(result.ok, isFalse);
+        expect(result.failure, ProbeFailure.redirected);
+      },
+    );
+
     test('refuses plain HTTP to a public host without a request', () async {
       final server = _FakeServer({'OPTIONS *': 200});
 

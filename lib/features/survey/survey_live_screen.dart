@@ -153,6 +153,7 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
     _surveyController.onStateChanged = _onControllerStateChanged;
     _surveyController.onAutoStop = _onAutoStop;
     _surveyController.onInferenceRateLowered = _onInferenceRateLowered;
+    _surveyController.onSustainableInferenceRate = _onSustainableInferenceRate;
 
     // Listen for "Stop" button pressed in the foreground notification.
     FlutterForegroundTask.addTaskDataCallback(_onNotificationData);
@@ -186,6 +187,20 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
   void _onInferenceRateLowered(double inferenceRateHz) {
     if (!mounted) return;
     unawaited(applyInferenceRateLimit(inferenceRateHz, read: ref.read));
+  }
+
+  /// The controller measured the rate this device can sustain. A rate the
+  /// device was lowered to earlier is raised again from it; see
+  /// [applyInferenceRateHeadroom].
+  void _onSustainableInferenceRate(double inferenceRateHz) {
+    if (!mounted) return;
+    unawaited(
+      applyInferenceRateHeadroom(
+        inferenceRateHz,
+        read: ref.read,
+        rate: surveyInferenceRateProvider,
+      ),
+    );
   }
 
   void _onControllerStateChanged() {
@@ -553,7 +568,13 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
     final wlName = ref.read(surveyAlertWatchlistNameProvider);
     if (mode == AlertMode.watchlist && wlName.isNotEmpty) {
       try {
-        watchlist = await CustomSpeciesList.load(wlName);
+        // A list saved before a taxonomy revision holds the names of its
+        // day; match on the names the model reports now.
+        final taxonomy = await ref.read(taxonomyServiceProvider.future);
+        watchlist = {
+          for (final name in await CustomSpeciesList.load(wlName))
+            taxonomy.canonicalScientificName(name),
+        };
       } catch (_) {
         watchlist = const <String>{};
       }
@@ -575,6 +596,15 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
       inAppToast: ref.read(surveyAlertInAppToastProvider),
       onDelivered: _onAlertDelivered,
       nameLocalizer: _buildNameLocalizer(),
+      // Read lazily, like the localizer: the taxonomy may finish loading
+      // after the survey starts.
+      isSoundClass: (sciName) =>
+          ref
+              .read(taxonomyServiceProvider)
+              .value
+              ?.lookup(sciName)
+              ?.isSoundClass ??
+          false,
     );
     await controller.setAlertCoordinator(coord);
   }
@@ -649,7 +679,7 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
       if (await _cleanUpAbandonedStart(controller, captureNotifier)) return;
       if (captureService.state != CaptureState.capturing) {
         _showStartError(
-          captureService.lastError == 'Microphone permission not granted'
+          captureService.isPermissionDenied
               ? l10n.errorMicrophoneRequired
               : captureService.lastError ?? l10n.statusError,
         );
@@ -679,7 +709,6 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
       }
       final recordingMode = recordingModeFromString(recordingModeStr);
       final geoThreshold = ref.read(geoThresholdProvider);
-      final gpsInterval = ref.read(surveyGpsIntervalProvider);
       final maxDuration = ref.read(surveyMaxDurationProvider);
       final samplingStr = ref.read(surveyDetectionSamplingProvider);
       final samplingMode = samplingModeFromString(samplingStr);
@@ -735,13 +764,11 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
           windowDuration: windowDuration,
           inferenceRate: inferenceRate,
           confidenceThreshold: confidenceThreshold,
-          speciesFilterMode: filterMode,
           recordingMode: recordingMode,
           recordingFormat: recordingFormat,
           geoScores: geoScores,
           geoThreshold: geoThreshold,
           geoModelSpeciesNames: geoSpeciesNames,
-          gpsIntervalSeconds: gpsInterval,
           maxDurationHours: maxDuration,
           samplingMode: samplingMode,
           topNPerSpecies: topN,
@@ -767,7 +794,6 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
           geoScores: geoScores,
           geoThreshold: geoThreshold,
           geoModelSpeciesNames: geoSpeciesNames,
-          gpsIntervalSeconds: gpsInterval,
           maxDurationHours: maxDuration,
           samplingMode: samplingMode,
           topNPerSpecies: topN,
@@ -996,6 +1022,10 @@ class _SurveyLiveScreenState extends ConsumerState<SurveyLiveScreen>
     }
     if (_surveyController.onInferenceRateLowered == _onInferenceRateLowered) {
       _surveyController.onInferenceRateLowered = null;
+    }
+    if (_surveyController.onSustainableInferenceRate ==
+        _onSustainableInferenceRate) {
+      _surveyController.onSustainableInferenceRate = null;
     }
     QuickListenSafety.unregisterIncompatibleSessionOwner(
       _quickListenSafetyOwner,

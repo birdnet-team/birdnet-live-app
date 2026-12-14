@@ -1,6 +1,6 @@
 # BirdNET Live 隐私政策
 
-**最后更新：** 2026 年 10 月 29 日
+**最后更新：** 2026 年 12 月 8 日
 
 本隐私政策适用于 **BirdNET Live**（以下简称“**本应用**”）。本应用由 **BirdNET-Team**（以下简称“**开发者**”或“**我们**”）开发并提供。
 
@@ -10,9 +10,11 @@
 |---|---|
 | **应用名称** | BirdNET Live |
 | **开发者名称** | BirdNET-Team |
-| **隐私问题联系方式** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **问题与请求** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **数据控制者** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, 德国 |
+| **TU Chemnitz 数据保护官** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-本政策由 BirdNET-Team 以自身名义发布，说明 BirdNET Live 如何保护和处理个人信息。
+BirdNET Live 由 BirdNET-Team 开发；根据 GDPR，数据控制者为 Technische Universität Chemnitz。有关本政策的问题以及与您的数据相关的请求，请发送至上方的团队邮箱，团队会阅读并回复。您也可以直接联系 TU Chemnitz 的数据保护官。
 
 ## 设备端处理
 
@@ -38,6 +40,8 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 | 天气快照（可选） | 开启**允许天气查询**时，每个 Session 记录一次气温、降水、风力、云量和天气代码 | 本地 JSON Session 文件 |
 | 应用设置 | 用户偏好 | SharedPreferences |
 
+BirdNET Live 不包含在 Android 云备份中。在 iOS 上，如果您使用 iCloud 云备份，这些本地数据会包含在其中。
+
 ### 内置离线数据
 
 物种图片、描述和分类数据均**内置于应用中**，从本地资源加载。获取物种信息不会发起任何网络请求。
@@ -57,6 +61,8 @@ BirdNET-Team 不运营本应用的后端服务器，也不会通过 BirdNET Live
 反向地理编码请求会通过 HTTPS 将该 Session 的经纬度发送至 `nominatim.openstreetmap.org`，并按 [Nominatim 使用政策](https://operations.osmfoundation.org/policies/nominatim/)的要求附带 BirdNET Live 的 user-agent 字符串。解析出的地名会与该 Session 一起保存在本地，因此每个 Session 只会进行一次地理编码。若 Session 没有 GPS 坐标或设备处于离线状态，则不会发起请求。
 
 天气请求会通过 HTTPS 将该 Session 的经纬度和结束时间戳发送至 `api.open-meteo.com`，并附带 BirdNET Live 的 user-agent 字符串。[Open-Meteo](https://open-meteo.com/) 是免费服务，无需账号或 API 密钥。返回的天气快照会与该 Session 一起保存在本地，同时也会写入 JSON 导出文件、每个 Session 的 `metadata.json` 区块以及 HTML 报告。
+
+地名和天气请求发送的坐标会四舍五入到小数点后两位（约 1 公里）；精确位置保留在您的设备上。
 
 **第三方处理与留存：** BirdNET-Team 不运营这些服务，也不会接收相关请求数据。OpenStreetMap Foundation 可依据其[隐私政策](https://osmfoundation.org/wiki/Privacy_Policy)处理网络访问数据和请求详情。Open-Meteo 表示，其免费 API 的服务器日志可能包含 IP 地址和地理坐标，并会在 90 天后删除；请参阅其[条款与隐私说明](https://open-meteo.com/en/terms)。这些提供商可能在您所在国家或地区以外处理数据。返回的地名和天气快照保存在设备本地的 Session 记录中，只有在您主动创建导出文件时才会进入导出内容。
 
@@ -80,13 +86,17 @@ BirdNET Live 包含一些您可以选择打开的第三方网站链接 —— �
 
 GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包含在导出文件中。使用位置需要您的授权，并可随时通过系统设置撤销。
 
+如果您允许始终访问位置信息，应用在 Survey 期间也会在屏幕关闭或后台运行时记录您的位置。该轨迹与其他所有位置数据一样保存在本地。
+
 ## 数据导出
 
-您可以将 Session 数据导出为多种格式（Raven 选区表、CSV、JSON、GPX），并可在**设置 → 导出 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。
+您可以将 Session 数据导出为多种格式（Raven Selection Table、CSV、JSON、GPX），并可在**设置 → 导出与同步 → 格式**中同时勾选任意组合；所选格式会与音频片段以及可选的独立 HTML 报告一起打包进同一个 ZIP 文件。导出文件在本地生成，通过系统分享面板分享。应用不会将导出数据上传到任何服务器，但您自行添加的上传目标除外（见下文）。导出和上传的内容还会注明设备型号、操作系统版本和应用版本。
+
+HTML 报告在浏览器中打开时不会连接任何服务器。它会先询问；只有在同意之后，才会从 `birdnet.cornell.edu` 加载物种图片；如果报告包含地图，还会从 `unpkg.com` 加载地图库，并从 `tile.openstreetmap.org` 加载地图瓦片。此时这些服务会获知打开报告者的 IP 地址，BirdNET 服务器还会获知报告中显示的物种。浏览器可以记住这一选择，供之后的报告使用。没有网络连接时，报告不显示图片和地图。
 
 ## 上传目标
 
-在**设置 → 导出与同步 → 上传目标**下，您可以添加某个项目的 WebDAV 文件夹，通常是项目组织者以链接或 QR 码形式分享给您的 Nextcloud File Drop。在您添加目标并随后在分享对话框中勾选它，或为 ARU Sessions 开启自动上传之前，不会上传任何内容。上传通过 HTTPS 直接从您的设备发送到组织者的服务器。BirdNET-Team 不在中间运营任何服务器，也不会接收任何内容。
+在**设置 → 导出与同步 → 上传目标**下，您可以添加某个项目的 WebDAV 文件夹，通常是项目组织者以链接或 二维码形式分享给您的 Nextcloud File Drop。在您添加目标并随后在分享对话框中勾选它，或为 ARU Session 开启自动上传之前，不会上传任何内容。上传通过 HTTPS 直接从您的设备发送到组织者的服务器。BirdNET-Team 不在中间运营任何服务器，也不会接收任何内容。
 
 一次上传包含与分享相同的内容：该 Session 的 JSON 记录（检测、时间、坐标，以及已设置的观察者姓名和地点名称）、您勾选的任何音频、表格和报告、您设备的上传 ID，以及您输入的参与者标识（如有）。目标的凭据保存在设备钥匙串中。
 
@@ -96,6 +106,12 @@ GPS 数据保存在本地，仅当您主动分享或导出 Session 时才会包�
 
 单个 Session 及其录音可在 Session 列表中删除。若要在应用内清除 BirdNET Live 的本地 Session、录音、语音备忘、自定义物种列表、偏好设置和缓存，请使用**设置 → 危险操作 → 清除所有数据**。您也可以在操作系统设置中清除 BirdNET Live 的应用存储，或直接卸载本应用。
 
+## 法律依据与您的权利
+
+BirdNET-Team 不会通过本应用接收任何个人数据，因此没有可供查阅、更正或删除的关于您的信息；数据保留在您的设备上，由您自行掌控。**外部资源**中所述的可选查询以及向上传目标的上传，仅在您同意的情况下进行（GDPR 第 6 条第 1 款 (a) 项）。您可以随时关闭相应功能或移除上传目标以撤回同意；撤回不影响此前的处理。
+
+根据 GDPR，您享有查阅、更正、删除、限制处理、数据可携带以及反对的权利。如需行使这些权利，请写信至团队邮箱；您也可以联系数据保护官。对于已发送给第三方服务或上传目标的数据，请联系该服务提供方或项目组织者。您还可以向数据保护监管机构投诉，例如[萨克森州数据保护与透明事务专员](https://www.datenschutz.sachsen.de/)。
+
 ## 联系方式
 
-隐私相关问题请联系：[ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+问题与请求：[ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · TU Chemnitz 数据保护官：[datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

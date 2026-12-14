@@ -94,6 +94,8 @@ enum LiveState {
 class LiveController {
   LiveController({required this.ringBuffer, required this.recordingService}) {
     _windowDriver.onInferenceRateLowered = _onInferenceRateLowered;
+    _windowDriver.onSustainableInferenceRate = (inferenceRateHz) =>
+        onSustainableInferenceRate?.call(inferenceRateHz);
   }
 
   /// Shared ring buffer for audio samples.
@@ -261,6 +263,10 @@ class LiveController {
   /// because the device could not keep up; see [InferenceWindowDriver].
   void Function(double inferenceRateHz)? onInferenceRateLowered;
 
+  /// Called with the rate the driver measured this device to sustain; see
+  /// [InferenceWindowDriver.onSustainableInferenceRate].
+  void Function(double inferenceRateHz)? onSustainableInferenceRate;
+
   // ── Model loading ─────────────────────────────────────────────────────
 
   /// Load the model from Flutter assets.
@@ -332,7 +338,7 @@ class LiveController {
       debugPrint('[LiveController] config loaded: ${_config!.onnx.modelFile}');
 
       // Resolve the model path: install-time asset pack (Play Store AAB)
-      // or fallback to extracting from rootBundle (sideload APK).
+      // or the APK's flutter_assets (sideload APK).
       final modelFilePath = await AssetPackService.resolveModelPath(
         fileName: _config!.onnx.modelFile,
         version: _config!.version,
@@ -453,11 +459,13 @@ class LiveController {
         confidenceThreshold: confidenceThreshold,
         inferenceRate: inferenceRate,
         speciesFilterMode: speciesFilterMode,
+        geoThreshold: geoThreshold,
         sensitivity: sensitivity,
         ignoreBirds: ignoreSettings.ignoreBirds,
         ignoreMammals: ignoreSettings.ignoreMammals,
         ignoreAmphibians: ignoreSettings.ignoreAmphibians,
         ignoreInsects: ignoreSettings.ignoreInsects,
+        includeSoundClasses: ignoreSettings.includeSoundClasses,
         ignoreCommonGeoScoreCutoff: ignoreSettings.commonGeoScoreCutoff,
         poolingMode: poolingMode,
         poolingWindows: poolingWindows,
@@ -477,7 +485,7 @@ class LiveController {
             : 0,
         recordingFormat: recordingFormat,
         targetDurationSeconds: targetDurationSeconds,
-      ),
+      ).withGeoScoresAvailable(geoScores != null),
     );
     final startingSession = _session!;
     _fixedLocationForDetections = fixedLocationForDetections;
@@ -745,6 +753,11 @@ class LiveController {
   }) {
     _isolate.setIgnoredSpeciesNames(scientificNames);
     _geoScores = geoScores;
+    // Scores that arrive mid-session switch the location filter on.
+    final session = _session;
+    if (session != null && geoScores != null) {
+      session.settings = session.settings.withGeoScoresAvailable(true);
+    }
   }
 
   /// Update the score-pooling window count and forward to the inference
@@ -848,12 +861,10 @@ class LiveController {
 
       // Restrict to the intersection of both models: only keep detections
       // for species the geo-model also knows, regardless of filter mode.
-      final geoNames = _geoModelSpeciesNames;
-      final filteredDetections = geoNames == null
-          ? speciesFiltered
-          : speciesFiltered
-                .where((d) => geoNames.contains(d.species.scientificName))
-                .toList();
+      final filteredDetections = SpeciesFilter.restrictToGeoModelSpecies(
+        speciesFiltered,
+        _geoModelSpeciesNames,
+      );
 
       // Update the live detection list (replaced each cycle, like the PWA).
       // Each species appears at most once with its current score.
@@ -932,6 +943,7 @@ class LiveController {
     } catch (e, st) {
       // Inference errors are logged but don't stop the session.
       debugPrint('[LiveController] inference ERROR: $e\n$st');
+      _windowDriver.discardCycleMeasurement();
       _errorMessage = e.toString();
     } finally {
       _inferring = false;

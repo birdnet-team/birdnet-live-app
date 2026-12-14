@@ -30,6 +30,9 @@ import '../../core/theme/app_semantic_colors.dart';
 import '../../core/services/location_service.dart';
 import '../../shared/models/taxonomy_species.dart';
 import '../../shared/providers/settings_providers.dart';
+import '../../core/constants/app_constants.dart';
+import '../../shared/providers/app_providers.dart';
+import '../../shared/services/setup_memory.dart';
 import '../../shared/services/taxonomy_service.dart';
 import '../../shared/widgets/app_help_bottom_sheet.dart';
 import '../../shared/widgets/inference_rate_limit_note.dart';
@@ -88,21 +91,32 @@ class _SurveySetupScreenState extends ConsumerState<SurveySetupScreen>
   final _latController = TextEditingController();
   final _lonController = TextEditingController();
 
+  static const _memoryLocationChoice = 'locationChoice';
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _observerController.text = ref.read(lastObserverProvider);
     _transectController.text = ref.read(surveyLastTransectIdProvider);
+    // The Survey parameters each have a preference of their own; only the
+    // location choice lives in this wizard. Its coordinates are not kept.
+    final rememberedLocation = SetupMemory.load(
+      ref.read(sharedPreferencesProvider),
+      PrefKeys.surveySetupMemory,
+    ).enumValue(_memoryLocationChoice, _LocationChoice.values);
     if (ref.read(useGpsProvider)) {
+      _locationChoice = rememberedLocation ?? _LocationChoice.gps;
       // Reuse a recent fix if one is still warm — closing and reopening the
       // wizard within a couple of minutes shouldn't burn another 10s on the
       // same fix.
-      _fetchGpsLocation();
+      if (_locationChoice == _LocationChoice.gps) _fetchGpsLocation();
     } else {
       // GPS is off app-wide: start on the manual tab seeded with the
       // coordinates from Settings rather than presenting them as a fix.
-      _locationChoice = _LocationChoice.manual;
+      _locationChoice = rememberedLocation == _LocationChoice.skip
+          ? _LocationChoice.skip
+          : _LocationChoice.manual;
       _latitude = ref.read(manualLatitudeProvider);
       _longitude = ref.read(manualLongitudeProvider);
       _latController.text = _latitude!.toStringAsFixed(5);
@@ -312,6 +326,13 @@ class _SurveySetupScreenState extends ConsumerState<SurveySetupScreen>
     if (transect.isNotEmpty) {
       ref.read(surveyLastTransectIdProvider.notifier).set(transect);
     }
+    unawaited(
+      SetupMemory.save(
+        ref.read(sharedPreferencesProvider),
+        PrefKeys.surveySetupMemory,
+        {_memoryLocationChoice: _locationChoice.name},
+      ),
+    );
 
     final lat = _locationChoice == _LocationChoice.skip ? null : _latitude;
     final lon = _locationChoice == _LocationChoice.skip ? null : _longitude;
@@ -776,7 +797,6 @@ class _ParametersStep extends ConsumerWidget {
 
     final inferenceRate = ref.watch(surveyInferenceRateProvider);
     final confidenceThreshold = ref.watch(confidenceThresholdProvider);
-    final gpsInterval = ref.watch(surveyGpsIntervalProvider);
     final maxDuration = ref.watch(surveyMaxDurationProvider);
     final recordingMode = ref.watch(surveyRecordingModeProvider);
     final clipContext = ref.watch(surveyClipContextProvider);
@@ -832,31 +852,6 @@ class _ParametersStep extends ConsumerWidget {
           label: '$confidenceThreshold %',
           onChanged: (v) =>
               ref.read(confidenceThresholdProvider.notifier).set(v.round()),
-        ),
-
-        // GPS interval
-        ListTile(
-          leading: const Icon(AppIcons.myLocation),
-          title: SettingHelpTitle(
-            title: l10n.surveyGpsInterval,
-            helpBody: l10n.setupHelpGpsInterval,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: SegmentedButton<int>(
-            segments: const [
-              ButtonSegment(value: 5, label: Text('5s')),
-              ButtonSegment(value: 10, label: Text('10s')),
-              ButtonSegment(value: 30, label: Text('30s')),
-              ButtonSegment(value: 60, label: Text('60s')),
-            ],
-            selected: {gpsInterval},
-            onSelectionChanged: (s) {
-              HapticFeedback.selectionClick();
-              ref.read(surveyGpsIntervalProvider.notifier).set(s.first);
-            },
-          ),
         ),
 
         // Max duration
@@ -1659,12 +1654,18 @@ class _CreateWatchlistScreenState
       }
       final bytes = await file.xFile.readAsBytes();
       final content = utf8.decode(bytes, allowMalformed: true);
-      final names = CustomSpeciesList.parse(content);
+      final svc = ref.read(taxonomyServiceProvider).value;
+      // A list written for an earlier taxonomy may use older names; keep the
+      // current name of each species so the list matches what the model
+      // reports and what the picker shows as selected.
+      final names = {
+        for (final name in CustomSpeciesList.parse(content))
+          svc?.canonicalScientificName(name) ?? name,
+      };
       if (names.isEmpty) {
         setState(() => _error = l10n.surveyAlertCreateListImportError);
         return;
       }
-      final svc = ref.read(taxonomyServiceProvider).value;
       final speciesLocale = ref.read(effectiveSpeciesLocaleProvider);
       setState(() {
         _selected.addAll(names);
@@ -2083,7 +2084,6 @@ class _ReadyStep extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final inferenceRate = ref.watch(surveyInferenceRateProvider);
-    final gpsInterval = ref.watch(surveyGpsIntervalProvider);
     final maxDuration = ref.watch(surveyMaxDurationProvider);
     final sampling = ref.watch(surveyDetectionSamplingProvider);
     final recordingMode = ref.watch(surveyRecordingModeProvider);
@@ -2113,12 +2113,6 @@ class _ReadyStep extends ConsumerWidget {
                     l10n.surveyInferenceRate,
                     '${inferenceRate.toStringAsFixed(2)} Hz',
                   ),
-                  if (useGps)
-                    _SummaryRow(
-                      AppIcons.myLocation,
-                      l10n.surveyGpsInterval,
-                      '${gpsInterval}s',
-                    ),
                   _SummaryRow(
                     AppIcons.timerRounded,
                     l10n.surveyMaxDuration,
@@ -2127,14 +2121,24 @@ class _ReadyStep extends ConsumerWidget {
                   _SummaryRow(
                     AppIcons.fiberManualRecordRounded,
                     l10n.surveyRecordingMode,
-                    recordingMode,
+                    switch (recordingMode) {
+                      'full' => l10n.surveyRecordingFull,
+                      'detections' => l10n.surveyRecordingDetections,
+                      'off' => l10n.surveyRecordingOff,
+                      _ => recordingMode,
+                    },
                   ),
                   // Sampling only applies to per-detection clips.
                   if (recordingMode == 'detections')
                     _SummaryRow(
                       AppIcons.filterAltRounded,
                       l10n.surveyDetectionSampling,
-                      sampling,
+                      switch (sampling) {
+                        'all' => l10n.surveySamplingAll,
+                        'topN' => l10n.surveySamplingTopN,
+                        'smart' => l10n.surveySamplingSmart,
+                        _ => sampling,
+                      },
                     ),
                 ],
               ),

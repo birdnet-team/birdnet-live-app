@@ -20,6 +20,17 @@
 // runtime follows the same NEON MLAS path that ORT 1.22.0 used. Keep it set;
 // see docs/developer/onnxruntime-pin.md for the evidence and the re-check
 // procedure before changing it.
+//
+// ### Folding int8-stored weights
+//
+// The geo-model stores its weights as int8 behind `DequantizeLinear` nodes
+// and computes in float32. ONNX Runtime keeps such nodes in the graph by
+// default, because its integer kernels match on them, so every prediction
+// would dequantize every weight again. `session.disable_quant_qdq` turns that
+// matching off, and the nodes are then folded once when the session is
+// created. Neither model has quantized activations, so no integer kernel is
+// lost. The model build checks that the folding happens
+// (dev/models/december2026/build_december2026.py).
 // =============================================================================
 
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
@@ -31,6 +42,9 @@ import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 const Map<String, String> ortSessionConfigs = {
   // Disable the Arm KleidiAI SME kernels; see the file header.
   'mlas.disable_kleidiai': '1',
+  // Fold the geo-model's int8-stored weights at session creation; see the
+  // file header.
+  'session.disable_quant_qdq': '1',
 };
 
 /// Builds the session options shared by all models.

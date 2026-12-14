@@ -9,7 +9,7 @@ A guide for contributing to BirdNET Live.
 | **Framework** | Flutter 3.47+ / Dart 3.13+ |
 | **State Management** | flutter_riverpod 3.4.2+ |
 | **Inference** | flutter_onnxruntime 1.7.1, pinned (on-device ONNX) — see [ONNX Runtime Pin](onnxruntime-pin.md) |
-| **Location** | geolocator 14.0.2 |
+| **Location** | geolocator; Survey tracks on Android read the `gps` provider through an in-house `com.birdnet/gps` platform channel |
 | **Audio** | record, just_audio, fftea; spoken announcements use an in-house `com.birdnet/tts` platform channel |
 | **Persistence** | shared_preferences, JSON session files |
 | **Maps & Context** | flutter_map, OpenStreetMap tiles, Nominatim, Open-Meteo |
@@ -60,6 +60,9 @@ See the [Developer Getting Started](getting-started.md) guide for environment se
 - [Testing](testing.md) — Test strategy and running tests
 - [Code Style](code-style.md) — Conventions and standards
 - [Species Bundle](species-bundle.md) — Rebuild bundled species images and metadata
+- [Updating the Models](model-update.md) — Replace the audio model, geo-model, and taxonomy without orphaning existing Sessions
+- [Model Export Checklist](model-export-checklist.md) — What the app needs from an ONNX export, and the graph rewrites the build applies
 - [Building](building.md) — Build commands and release notes
 - [Build Performance](build-performance.md) — why Windows builds are slow, what helped, what not to touch
 - [Releasing](releasing.md) — Version bumping and release process
+- [Third-Party Dependencies](dependencies.md) — Supply chain policy: adding, locking, updating, and watching packages

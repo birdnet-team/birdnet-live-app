@@ -1,19 +1,27 @@
 // =============================================================================
-// Score Blacklist — Per-model confidence multipliers for noisy labels
+// Score Blacklist — Per-model sensitivity for noisy labels
 // =============================================================================
 //
 // Some model labels are known to produce common false positives in the field.
 // This helper parses a model-specific JSON asset that maps English common names
-// from the classifier labels to score fractions, then builds a dense multiplier
-// vector aligned with the model output tensor. App-level species-name
+// from the classifier labels to a sensitivity, then builds a dense vector of
+// logit offsets aligned with the model output tensor. App-level species-name
 // localization happens later in UI/export layers, so user language settings do
 // not affect these model-label matches.
+//
+// A listed label gets its own sensitivity on top of the one the user chose:
+// the same shift along the sigmoid curve as `PostProcessor.applySensitivity`,
+// `(sensitivity - 1.0) * 5.0` in logit space. A value below 1.0 pushes weak
+// and middling scores of that label down and leaves confident ones nearly
+// unchanged, so a clear call is still reported with its real confidence.
+// (Until November 2026 the values were score multipliers, which also capped
+// the score of a real detection.)
 //
 // Example JSON:
 //
 // ```json
 // {
-//   "Red Fox": 0.5
+//   "Red Fox": 0.71
 // }
 // ```
 //
@@ -25,9 +33,14 @@ import 'dart:convert';
 
 import 'models/species.dart';
 
-/// Parses and applies per-label score multipliers.
+/// Parses the per-label sensitivities and turns them into logit offsets.
 abstract final class ScoreBlacklist {
-  /// Parse a JSON object mapping English common names to fractions in [0, 1].
+  /// Logit offset per unit of sensitivity, as in the user-facing sensitivity
+  /// (see `PostProcessor.applySensitivity`).
+  static const double logitsPerSensitivity = 5.0;
+
+  /// Parse a JSON object mapping English common names to a sensitivity in
+  /// [0, 1]. `1.0` leaves the label unchanged.
   static Map<String, double> parse(String content) {
     if (content.trim().isEmpty) return const <String, double>{};
 
@@ -36,7 +49,7 @@ abstract final class ScoreBlacklist {
       throw const FormatException('Score blacklist must be a JSON object.');
     }
 
-    final fractions = <String, double>{};
+    final sensitivities = <String, double>{};
     for (final entry in decoded.entries) {
       final name = entry.key.toString().trim();
       if (name.isEmpty) {
@@ -45,47 +58,52 @@ abstract final class ScoreBlacklist {
         );
       }
 
-      final rawFraction = entry.value;
-      if (rawFraction is! num) {
+      final rawValue = entry.value;
+      if (rawValue is! num) {
         throw FormatException(
-          'Score blacklist fraction for "$name" must be numeric.',
+          'Score blacklist sensitivity for "$name" must be numeric.',
         );
       }
 
-      final fraction = rawFraction.toDouble();
-      if (fraction.isNaN ||
-          fraction.isInfinite ||
-          fraction < 0.0 ||
-          fraction > 1.0) {
+      final sensitivity = rawValue.toDouble();
+      if (sensitivity.isNaN ||
+          sensitivity.isInfinite ||
+          sensitivity < 0.0 ||
+          sensitivity > 1.0) {
         throw FormatException(
-          'Score blacklist fraction for "$name" must be between 0 and 1.',
+          'Score blacklist sensitivity for "$name" must be between 0 and 1.',
         );
       }
 
-      fractions[name] = fraction;
+      sensitivities[name] = sensitivity;
     }
 
-    return Map.unmodifiable(fractions);
+    return Map.unmodifiable(sensitivities);
   }
 
-  /// Build a dense multiplier vector aligned with [labels].
+  /// The logit offset of a label with [sensitivity]; `0.0` for `1.0`.
+  static double biasFor(double sensitivity) =>
+      (sensitivity - 1.0) * logitsPerSensitivity;
+
+  /// Build a dense vector of logit offsets aligned with [labels], for
+  /// `PostProcessor.applySensitivityAll`.
   ///
   /// Unknown label names throw so model-tuning mistakes are caught on load.
-  /// An empty blacklist returns an empty vector, which callers can treat as a
-  /// fast no-op.
-  static List<double> buildMultiplierVector({
+  /// An empty blacklist, or one whose entries are all 1.0, returns an empty
+  /// vector, which callers can treat as a fast no-op.
+  static List<double> buildBiasVector({
     required List<Species> labels,
-    required Map<String, double> fractions,
+    required Map<String, double> sensitivities,
   }) {
-    if (fractions.isEmpty) return const <double>[];
+    if (sensitivities.isEmpty) return const <double>[];
 
-    final multipliers = List<double>.filled(labels.length, 1.0);
-    final unmatched = fractions.keys.toSet();
+    final biases = List<double>.filled(labels.length, 0.0);
+    final unmatched = sensitivities.keys.toSet();
 
     for (var i = 0; i < labels.length; i++) {
-      final fraction = fractions[labels[i].commonName];
-      if (fraction == null) continue;
-      multipliers[i] = fraction;
+      final sensitivity = sensitivities[labels[i].commonName];
+      if (sensitivity == null) continue;
+      biases[i] = biasFor(sensitivity);
       unmatched.remove(labels[i].commonName);
     }
 
@@ -96,25 +114,7 @@ abstract final class ScoreBlacklist {
       );
     }
 
-    return multipliers;
-  }
-
-  /// Multiply scores by a dense vector from [buildMultiplierVector].
-  static List<double> applyMultipliers({
-    required List<double> scores,
-    required List<double> multipliers,
-  }) {
-    if (multipliers.isEmpty) return scores;
-
-    assert(
-      scores.length == multipliers.length,
-      'scores (${scores.length}) must match multipliers (${multipliers.length})',
-    );
-
-    final adjusted = List<double>.filled(scores.length, 0.0);
-    for (var i = 0; i < scores.length; i++) {
-      adjusted[i] = scores[i] * multipliers[i];
-    }
-    return adjusted;
+    if (biases.every((bias) => bias == 0.0)) return const <double>[];
+    return biases;
   }
 }

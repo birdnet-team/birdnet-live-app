@@ -117,6 +117,7 @@ class AruRunner {
     final liveController = _ref.read(liveControllerProvider);
     liveController.onStateChanged = _onInferenceStateChanged;
     liveController.onInferenceRateLowered = _onInferenceRateLowered;
+    liveController.onSustainableInferenceRate = _onSustainableInferenceRate;
 
     if (_running) return;
     // Reset transient flags so a fresh deployment is not blocked by state left
@@ -280,6 +281,20 @@ class AruRunner {
     unawaited(applyInferenceRateLimit(inferenceRateHz, read: _ref.read));
   }
 
+  /// A cycle measured the rate this device can sustain. A rate the device
+  /// was lowered to earlier is raised again from it, for the next
+  /// deployment; see [applyInferenceRateHeadroom].
+  void _onSustainableInferenceRate(double inferenceRateHz) {
+    if (!_running) return;
+    unawaited(
+      applyInferenceRateHeadroom(
+        inferenceRateHz,
+        read: _ref.read,
+        rate: aruInferenceRateProvider,
+      ),
+    );
+  }
+
   Future<void> _syncDetectionsFromInference() async {
     final liveController = _ref.read(liveControllerProvider);
     await _syncDetections(liveController.sessionDetections);
@@ -341,15 +356,30 @@ class AruRunner {
       );
       final geoScores = geoInputs.geoScores;
       final ignoredSpeciesNames = geoInputs.ignoredSpeciesNames;
-      final geoThreshold = _ref.read(geoThresholdProvider);
+      final double geoThreshold =
+          session.settings.geoThreshold ?? _ref.read(geoThresholdProvider);
       final geoModelSpeciesNames = geoInputs.geoModelSpeciesNames;
       if (!_running) return;
+
+      // The snapshot was taken at setup, before it was known whether the
+      // location filter can run, and says it did not. A cycle with geo
+      // scores records that it does. Cycles saved as Sessions of their own
+      // copy the snapshot, so there it follows each cycle.
+      final filterMode =
+          session.settings.requestedSpeciesFilterMode ??
+          session.settings.speciesFilterMode;
+      if (geoScores != null ||
+          (session.aruMetadata?.eachCycleIsSession ?? false)) {
+        session.settings = session.settings.withGeoScoresAvailable(
+          geoScores != null,
+        );
+      }
 
       await controller.startSession(
         windowDuration: session.settings.windowDuration,
         inferenceRate: session.settings.inferenceRate,
         confidenceThreshold: session.settings.confidenceThreshold,
-        speciesFilterMode: session.settings.speciesFilterMode,
+        speciesFilterMode: filterMode,
         recordingMode: RecordingMode.off,
         geoScores: geoScores,
         geoThreshold: geoThreshold,
@@ -569,6 +599,10 @@ class AruRunner {
     }
     if (liveController.onInferenceRateLowered == _onInferenceRateLowered) {
       liveController.onInferenceRateLowered = null;
+    }
+    if (liveController.onSustainableInferenceRate ==
+        _onSustainableInferenceRate) {
+      liveController.onSustainableInferenceRate = null;
     }
   }
 

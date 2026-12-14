@@ -309,6 +309,34 @@ void main() {
       expect(bodies, {'/new/x.zip': 'payload'});
     });
 
+    test('does not follow a redirect to another server', () async {
+      for (final location in [
+        'https://evil.example/x.zip',
+        'http://h/x.zip',
+        'https://h:8443/x.zip',
+      ]) {
+        final seen = <Uri>[];
+        final client = MockClient((request) async {
+          seen.add(request.url);
+          return http.Response(
+            '',
+            307,
+            headers: {'location': location},
+            request: request,
+          );
+        });
+        final response = await sendWithAuth(
+          client,
+          WebDavAuth('user', 'secret'),
+          Uri.parse('https://h/x.zip'),
+          (u) => http.Request('PUT', u)..body = 'payload',
+          timeout: const Duration(seconds: 5),
+        );
+        expect(response.statusCode, 307, reason: location);
+        expect(seen, [Uri.parse('https://h/x.zip')], reason: location);
+      }
+    });
+
     test('a redirect loop stops after one hop', () async {
       final client = MockClient(
         (request) async => http.Response(

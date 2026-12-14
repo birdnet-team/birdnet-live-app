@@ -102,6 +102,10 @@ abstract final class AppConstants {
   /// fall back to when a device cannot keep up with its schedule.
   static const double minInferenceRateHz = 0.1;
 
+  /// Highest inference rate the app offers, in Hz: the last step of the
+  /// inference-rate slider.
+  static const double maxInferenceRateHz = 1.0;
+
   /// How much the live modes lower the inference rate, in Hz, each time the
   /// schedule falls behind capture.
   static const double inferenceRateDownshiftStepHz = 0.3;
@@ -112,10 +116,15 @@ abstract final class AppConstants {
   /// means the model is slower than the schedule.
   static const int lateWindowsBeforeInferenceDownshift = 3;
 
-  /// Default species count for display purposes.
-  ///
-  /// Overridden at runtime once the model config and labels are loaded.
-  static const int speciesCount = 9789;
+  /// Inference cycles a session measures before it reports the rate this
+  /// device can sustain. A rate the device was lowered to is raised again
+  /// from that report.
+  static const int cyclesBeforeInferenceRateRecovery = 30;
+
+  /// Share of a hop the slowest measured cycle may fill for that hop's rate
+  /// to count as sustainable. Half leaves room for a busy moment, so a rate
+  /// that is raised again is not lowered straight away.
+  static const double inferenceRateRecoveryHeadroom = 0.5;
 }
 
 /// SharedPreferences key constants.
@@ -139,8 +148,19 @@ abstract final class PrefKeys {
 
   /// Highest inference rate this device is known to sustain: the rate a live
   /// mode last had to lower to because the device fell behind. Absent until
-  /// that has happened; kept for good, since a slow device stays slow.
+  /// that has happened, raised when a session measures headroom, and removed
+  /// once the device sustains the highest rate.
   static const String inferenceRateDeviceLimit = 'inference_rate_device_limit';
+
+  /// Suffix of the key holding the rate a mode had before the device limit
+  /// lowered it. Present only while that rate is still lowered; the user
+  /// setting the rate removes it.
+  static const String inferenceRateBeforeLimitSuffix = '_before_device_limit';
+
+  /// Suffix of the flag that a rate setting was checked once for a limit
+  /// applied by a version that did not yet remember the rate before it.
+  static const String inferenceRateLimitMigratedSuffix =
+      '_device_limit_migrated';
   static const String speciesFilterMode = 'species_filter_mode';
   static const String sensitivity = 'sensitivity';
 
@@ -161,6 +181,7 @@ abstract final class PrefKeys {
   static const String ignoreMammals = 'ignore_species_mammals';
   static const String ignoreAmphibians = 'ignore_species_amphibians';
   static const String ignoreInsects = 'ignore_species_insects';
+  static const String includeSoundClasses = 'include_sound_classes';
   static const String ignoreCommonGeoScoreCutoff =
       'ignore_common_geo_score_cutoff';
   static const String showAllDetectedSpecies = 'show_all_detected_species';
@@ -300,6 +321,12 @@ abstract final class PrefKeys {
   static const String pointCountBackgroundEnabled =
       'point_count_background_enabled';
 
+  /// What each setup wizard was last started with; see `SetupMemory`.
+  static const String pointCountSetupMemory = 'point_count_setup_memory';
+  static const String surveySetupMemory = 'survey_setup_memory';
+  static const String aruSetupMemory = 'aru_setup_memory';
+  static const String fileAnalysisSetupMemory = 'file_analysis_setup_memory';
+
   // Shared field-session identity settings
   static const String lastObserver = 'last_observer';
   static const String aruLastStationId = 'aru_last_station_id';
@@ -313,7 +340,6 @@ abstract final class PrefKeys {
 
   // Survey settings
   static const String surveyInferenceRate = 'survey_inference_rate';
-  static const String surveyGpsInterval = 'survey_gps_interval';
   static const String surveyMaxDuration = 'survey_max_duration';
   static const String surveyAutoStopBattery = 'survey_auto_stop_battery';
   static const String surveyRecordingMode = 'survey_recording_mode';

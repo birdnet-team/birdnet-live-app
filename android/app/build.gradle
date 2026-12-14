@@ -11,10 +11,6 @@ plugins {
 }
 
 def keystoreProperties = new Properties()
-
-// F-Droid build (BIRDNET_FDROID=1): no Google Play libraries and no asset
-// pack. The ONNX models stay in flutter_assets, exactly like the sideload APK.
-def isFdroid = System.getenv("BIRDNET_FDROID") as boolean
 def keystorePropertiesFile = rootProject.file('key.properties')
 
 // hasKeystore is true only when key.properties exists AND the referenced
@@ -101,7 +97,7 @@ android {
     // ── Asset pack split ──────────────────────────────────────────────
     //
     // The `models_pack` install-time asset pack ships the two large ONNX
-    // model files (~152 MB + ~6 MB) outside the base module so that the
+    // model files (~69 MB + ~8 MB) outside the base module so that the
     // compressed base download stays under Google Play's 200 MB limit.
     //
     // Asset packs are inherently App Bundle only: `bundleRelease` includes
@@ -110,16 +106,10 @@ android {
     // `flutter_assets` and remains fully self-contained — no asset pack,
     // no online download, no Play services required.
     //
-    // The Dart-side `AssetPackService` resolves models from the pack when
-    // available, and falls back to extracting them from `rootBundle` on
-    // sideload installs. Both paths run fully offline at runtime.
-    if (!isFdroid) {
-        assetPacks = [":models_pack"]
-    }
-
-    sourceSets {
-        main.kotlin.srcDir(isFdroid ? "src/fdroid/kotlin" : "src/play/kotlin")
-    }
+    // The Dart-side `AssetPackService` copies the models out of the Android
+    // AssetManager in both cases: from the pack on Play installs, from
+    // `flutter_assets` on sideload installs. Both run fully offline.
+    assetPacks = [":models_pack"]
 
     signingConfigs {
         if (hasKeystore) {
@@ -157,8 +147,10 @@ flutter {
 // geolocator normally packages Play Services Location and prefers its fused
 // provider. BirdNET Live deliberately uses Android's LocationManager instead:
 // the fused provider can repeatedly show Google's location-accuracy resolution
-// dialog when Google Location Accuracy is off. Keep the Play libraries needed
-// by Asset Delivery; exclude only the location module.
+// dialog when Google Location Accuracy is off. With this exclusion the app
+// ships no Google Play Services library at all; check
+// `gradlew app:dependencies --configuration releaseRuntimeClasspath` for
+// `com.google.android.gms` before adding a dependency.
 configurations.configureEach {
     exclude group: 'com.google.android.gms', module: 'play-services-location'
 }
@@ -166,14 +158,10 @@ configurations.configureEach {
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
 
-    // Play Asset Delivery — used at runtime to resolve the install-time
-    // `models_pack` asset pack's on-device path. The library degrades
-    // gracefully on sideload APKs (no Play Store install): the API simply
-    // returns null for any pack lookup, and we fall back to extracting
-    // models from `rootBundle`.
-    if (!isFdroid) {
-        implementation 'com.google.android.play:asset-delivery:2.2.2'
-    }
+    // No Play Asset Delivery library: the `models_pack` asset pack is
+    // install-time, and the platform merges such packs into the app's
+    // AssetManager. The library is only needed for fast-follow and on-demand
+    // packs, and it pulls in play-services-basement and play-services-tasks.
     // Background upload runs (UploadWorker.kt, #284).
     implementation 'androidx.work:work-runtime-ktx:2.10.0'
 }
@@ -202,8 +190,8 @@ afterEvaluate {
     tasks.matching { it.name == 'copyFlutterAssetsRelease' }.configureEach { copyTask ->
         copyTask.outputs.upToDateWhen { false }
         copyTask.doLast {
-            if (isFdroid || !gradle.taskGraph.hasTask(':app:packageReleaseBundle')) {
-                logger.info("[asset-pack] APK or F-Droid build detected — keeping .onnx in flutter_assets")
+            if (!gradle.taskGraph.hasTask(':app:packageReleaseBundle')) {
+                logger.info("[asset-pack] APK build detected — keeping .onnx in flutter_assets")
                 return
             }
             def root = file("${buildDir}/intermediates/assets/release")

@@ -164,6 +164,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
     _liveController = controller;
     controller.onStateChanged = _onControllerStateChanged;
     controller.onInferenceRateLowered = _onInferenceRateLowered;
+    controller.onSustainableInferenceRate = _onSustainableInferenceRate;
     _micContestedSub = ref
         .read(audioCaptureServiceProvider)
         .micContestedStream
@@ -245,6 +246,20 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
   void _onInferenceRateLowered(double inferenceRateHz) {
     if (!mounted) return;
     unawaited(applyInferenceRateLimit(inferenceRateHz, read: ref.read));
+  }
+
+  /// The controller measured the rate this device can sustain. A rate the
+  /// device was lowered to earlier is raised again from it; see
+  /// [applyInferenceRateHeadroom].
+  void _onSustainableInferenceRate(double inferenceRateHz) {
+    if (!mounted) return;
+    unawaited(
+      applyInferenceRateHeadroom(
+        inferenceRateHz,
+        read: ref.read,
+        rate: inferenceRateProvider,
+      ),
+    );
   }
 
   void _onControllerStateChanged() {
@@ -389,6 +404,28 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
       // Start audio capture.
       await captureNotifier.start(source: audioSource);
       if (await _abandonPendingStart(captureNotifier)) return;
+
+      // Without microphone access the session would run on silence while
+      // the watchdog retries a start that cannot succeed.
+      if (captureService.isPermissionDenied) {
+        await captureNotifier.stop();
+        await WakelockService.disable();
+        _isStarting = false;
+        if (!mounted) return;
+        setState(() {});
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.errorMicrophoneRequired,
+              ),
+              duration: const Duration(seconds: 8),
+              showCloseIcon: true,
+            ),
+          );
+        return;
+      }
 
       // Read settings.
       final windowDuration = ref.read(windowDurationProvider);
@@ -562,6 +599,10 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
         controller.onInferenceRateLowered == _onInferenceRateLowered) {
       controller.onInferenceRateLowered = null;
     }
+    if (controller != null &&
+        controller.onSustainableInferenceRate == _onSustainableInferenceRate) {
+      controller.onSustainableInferenceRate = null;
+    }
 
     // Ensure screen lock is released when leaving the live screen.
     WakelockService.disable();
@@ -649,7 +690,9 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
             await WakelockService.enable();
           } else if (_backgroundReady) {
             await _backgroundService.update(l10n, minutes);
-            await WakelockService.disable();
+            // Background listening covers a deliberate lock or app switch; it
+            // must not let the display time out while Live Mode is in view.
+            await WakelockService.enable();
           } else {
             await WakelockService.enable();
             if (!mounted) return;
@@ -1150,6 +1193,12 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
     final speciesDetectionCounts = showAllDetectedSpecies
         ? buildSpeciesDetectionCounts(allDetections)
         : null;
+    final speciesMaxConfidences = showAllDetectedSpecies
+        ? buildSpeciesMaxConfidences(
+            sessionDetections: allDetections,
+            currentDetections: currentDetections,
+          )
+        : null;
 
     // Hot-apply tunable settings to the running session: when the user
     // tweaks the confidence threshold or pooling window count from the
@@ -1175,11 +1224,22 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
       ref.read(liveControllerProvider).setSensitivity(next);
     });
     ref.listen(speciesIgnoreSettingsProvider, (_, _) async {
-      final names = await ref.read(ignoredSpeciesNamesProvider.future);
-      final geoScores = await ref.read(geoScoresProvider.future);
+      // Fails open like a session start: without a geo-model the taxon and
+      // sound-class rules still apply, so a switch never silently does
+      // nothing.
+      final geoInputs = await readGeoFilterInputs(
+        read: ref.read,
+        invalidate: (provider) {
+          if (mounted) ref.invalidate(provider);
+        },
+      );
+      if (!mounted) return;
       ref
           .read(liveControllerProvider)
-          .setSpeciesIgnoreFilter(scientificNames: names, geoScores: geoScores);
+          .setSpeciesIgnoreFilter(
+            scientificNames: geoInputs.ignoredSpeciesNames,
+            geoScores: geoInputs.geoScores,
+          );
     });
     ref.listen<double>(audioGainProvider, (_, next) {
       ref.read(audioCaptureServiceProvider).setGain(next);
@@ -1220,6 +1280,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
             currentDetectionCount: currentDetections.length,
             activeDetections: activeDetections,
             speciesDetectionCounts: speciesDetectionCounts,
+            speciesMaxConfidences: speciesMaxConfidences,
             detections: detections,
           ),
         ),
@@ -1239,6 +1300,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
     required int currentDetectionCount,
     required Set<DetectionRecord>? activeDetections,
     required Map<String, int>? speciesDetectionCounts,
+    required Map<String, double>? speciesMaxConfidences,
     required List<DetectionRecord> detections,
   }) {
     final isLandscape =
@@ -1274,6 +1336,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen>
           showTips: true,
           activeDetections: activeDetections,
           speciesDetectionCounts: speciesDetectionCounts,
+          speciesMaxConfidences: speciesMaxConfidences,
           onDetectionTap: (detection) {
             SpeciesInfoOverlay.show(
               context,

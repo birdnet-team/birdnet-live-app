@@ -1,6 +1,6 @@
 # BirdNET Live 개인정보 처리방침
 
-**최종 업데이트:** 2026년 10월 29일
+**최종 업데이트:** 2026년 12월 8일
 
 본 개인정보 처리방침은 **BirdNET Live**(이하 "**앱**")에 적용됩니다. 이 앱은 **BirdNET-Team**(이하 "**개발자**" 또는 "**저희**")이 개발하여 제공합니다.
 
@@ -10,9 +10,11 @@
 |---|---|
 | **앱 이름** | BirdNET Live |
 | **개발자 이름** | BirdNET-Team |
-| **개인정보 문의** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **문의 및 요청** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **개인정보 처리자** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, 독일 |
+| **TU Chemnitz 개인정보 보호책임자** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-본 방침은 BirdNET-Team이 자체 명의로 제공하며, BirdNET Live가 개인정보를 어떻게 보호하고 처리하는지 설명합니다.
+BirdNET Live는 BirdNET-Team이 개발하며, GDPR상 개인정보 처리자는 Technische Universität Chemnitz입니다. 본 방침에 관한 질문과 사용자 데이터에 관한 요청은 위의 팀 주소로 보내 주십시오. 팀이 직접 읽고 답변합니다. TU Chemnitz의 개인정보 보호책임자에게 직접 문의할 수도 있습니다.
 
 ## 기기 내 처리
 
@@ -38,6 +40,8 @@ BirdNET-Team은 앱 백엔드를 운영하지 **않으며**, BirdNET Live를 통
 | 날씨 스냅샷(선택) | **날씨 조회 허용**이 켜져 있을 때 Session마다 한 번 기록되는 기온, 강수, 풍속, 운량, 날씨 코드 | 로컬 JSON Session 파일 |
 | 앱 설정 | 사용자 환경 설정 | SharedPreferences |
 
+BirdNET Live는 Android 클라우드 백업에 포함되지 않습니다. iOS에서는 iCloud 백업을 사용하는 경우 이 로컬 데이터가 백업에 포함됩니다.
+
 ### 번들로 제공되는 오프라인 데이터
 
 종 이미지, 설명, 분류 데이터는 **앱에 내장되어** 로컬 에셋에서 불러옵니다. 종 정보를 가져오기 위한 네트워크 요청은 발생하지 않습니다.
@@ -57,6 +61,8 @@ BirdNET-Team은 앱 백엔드를 운영하지 **않으며**, BirdNET Live를 통
 역지오코딩 요청은 해당 Session의 위도와 경도를 HTTPS를 통해 `nominatim.openstreetmap.org`로 전송하며, [Nominatim 사용 정책](https://operations.osmfoundation.org/policies/nominatim/)의 요구에 따라 BirdNET Live user-agent 문자열을 함께 보냅니다. 변환된 장소명은 Session과 함께 로컬에 저장되므로 각 Session은 한 번만 지오코딩됩니다. Session에 GPS 좌표가 없거나 기기가 오프라인이면 요청이 발생하지 않습니다.
 
 날씨 요청은 해당 Session의 위도/경도와 종료 타임스탬프를 HTTPS를 통해 `api.open-meteo.com`으로 전송하며, BirdNET Live user-agent 문자열을 함께 보냅니다. [Open-Meteo](https://open-meteo.com/)는 무료 서비스로, 계정이나 API 키가 필요하지 않습니다. 반환된 날씨 스냅샷은 Session과 함께 로컬에 저장되며, JSON 내보내기 파일, Session별 `metadata.json` 블록, HTML 보고서에도 기록됩니다.
+
+지명 및 날씨 요청은 좌표를 소수점 둘째 자리(약 1km)로 반올림하여 전송합니다. 정확한 위치는 기기에 그대로 남습니다.
 
 **제3자 처리 및 보관:** BirdNET-Team은 이러한 서비스를 운영하지 않으며 요청 데이터를 수신하지 않습니다. OpenStreetMap Foundation은 자체 [개인정보 처리방침](https://osmfoundation.org/wiki/Privacy_Policy)에 따라 네트워크 접속 데이터와 요청 세부 정보를 처리할 수 있습니다. Open-Meteo는 무료 API 웹 서버 로그에 IP 주소와 지리 좌표가 포함될 수 있으며 90일 후 삭제된다고 명시하고 있습니다. 자세한 내용은 [약관 및 개인정보 보호](https://open-meteo.com/en/terms)를 참조하세요. 이러한 제공업체는 사용자가 거주하는 국가 외의 국가에서 데이터를 처리할 수 있습니다. 반환된 값(장소명과 날씨 스냅샷)은 기기의 로컬 Session 기록에 저장되며, 사용자가 내보내기를 생성할 때만 내보내기 파일에 포함됩니다.
 
@@ -80,9 +86,13 @@ BirdNET Live에는 사용자가 선택하여 열 수 있는 제3자 웹사이트
 
 GPS 데이터는 로컬에 저장되며, 사용자가 Session을 직접 공유하거나 내보낼 때만 내보내기 파일에 포함됩니다. 위치 접근에는 사용자의 권한 허용이 필요하며, 시스템 설정에서 언제든지 철회할 수 있습니다.
 
+위치 접근을 항상 허용하면 앱은 Survey 중 화면이 꺼져 있거나 백그라운드에 있을 때도 위치를 기록합니다. 이 경로는 다른 모든 위치 데이터와 마찬가지로 로컬에 저장됩니다.
+
 ## 데이터 내보내기
 
-Session 데이터는 여러 형식(Raven Selection Table, CSV, JSON, GPX)으로 내보낼 수 있으며, **설정 → 내보내기 → 형식**에서 원하는 형식을 조합하여 한 번에 선택할 수 있습니다. 선택한 형식은 오디오 클립 및 선택 사항인 독립형 HTML 보고서와 함께 하나의 ZIP 파일로 묶입니다. 내보내기 파일은 로컬에서 생성되어 시스템 공유 시트를 통해 공유됩니다. 앱은 사용자가 직접 추가한 업로드 대상(아래 참고)을 제외하고는 내보내기 데이터를 어떤 서버에도 업로드하지 않습니다.
+Session 데이터는 여러 형식(Raven Selection Table, CSV, JSON, GPX)으로 내보낼 수 있으며, **설정 → 내보내기 및 동기화 → 형식**에서 원하는 형식을 조합하여 한 번에 선택할 수 있습니다. 선택한 형식은 오디오 클립 및 선택 사항인 독립형 HTML 보고서와 함께 하나의 ZIP 파일로 묶입니다. 내보내기 파일은 로컬에서 생성되어 시스템 공유 시트를 통해 공유됩니다. 앱은 사용자가 직접 추가한 업로드 대상(아래 참고)을 제외하고는 내보내기 데이터를 어떤 서버에도 업로드하지 않습니다. 내보내기와 업로드에는 기기 모델, 운영체제 버전, 앱 버전도 기록됩니다.
+
+HTML 보고서는 브라우저에서 열 때 어떤 서버에도 연결하지 않습니다. 먼저 동의를 구하며, 동의한 후에만 `birdnet.cornell.edu`에서 종 이미지를 불러오고, 지도가 포함된 경우 `unpkg.com`에서 지도 라이브러리를, `tile.openstreetmap.org`에서 지도 타일을 불러옵니다. 그러면 이 서비스들은 보고서를 연 사람의 IP 주소를 알게 되며, BirdNET 서버는 보고서에 표시되는 종도 알게 됩니다. 브라우저가 이 선택을 기억하여 이후 보고서에 적용할 수 있습니다. 인터넷에 연결되어 있지 않으면 보고서에 이미지와 지도가 표시되지 않습니다.
 
 ## 업로드 대상
 
@@ -96,6 +106,12 @@ Session 데이터는 여러 형식(Raven Selection Table, CSV, JSON, GPX)으로 
 
 개별 Session과 그 녹음은 Session 목록에서 삭제할 수 있습니다. 앱 안에서 BirdNET Live의 로컬 Session, 녹음, 음성 메모, 사용자 지정 종 목록, 환경 설정, 캐시를 모두 지우려면 **설정 → 위험 구역 → 모든 데이터 삭제**를 사용하세요. 운영 체제 설정에서 BirdNET Live의 앱 저장 공간을 지우거나 앱을 삭제할 수도 있습니다.
 
+## 법적 근거와 사용자의 권리
+
+BirdNET-Team은 앱을 통해 개인정보를 받지 않으므로, 열람·정정·삭제해 드릴 수 있는 사용자 정보를 보유하고 있지 않습니다. 데이터는 사용자의 기기에 남아 사용자가 직접 관리합니다. **외부 리소스**에 설명된 선택적 조회와 업로드 대상으로의 업로드는 사용자의 동의가 있을 때에만 이루어집니다(GDPR 제6조 제1항 (a)호). 기능을 끄거나 대상을 삭제하여 언제든지 동의를 철회할 수 있으며, 철회 이전의 처리에는 영향을 미치지 않습니다.
+
+GDPR에 따라 사용자는 열람, 정정, 삭제, 처리 제한, 데이터 이동, 반대의 권리를 가집니다. 이러한 권리를 행사하려면 팀 주소로 연락하십시오. 개인정보 보호책임자에게 문의할 수도 있습니다. 이미 제3자 서비스나 업로드 대상으로 전송된 데이터에 대해서는 해당 제공자 또는 프로젝트 운영자에게 문의하십시오. 또한 개인정보 보호 감독기관, 예를 들어 [작센주 정보보호·투명성 감독관](https://www.datenschutz.sachsen.de/)에 민원을 제기할 수 있습니다.
+
 ## 문의
 
-개인정보 관련 문의: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+문의 및 요청: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · TU Chemnitz 개인정보 보호책임자: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

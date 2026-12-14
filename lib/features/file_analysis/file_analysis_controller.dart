@@ -278,8 +278,8 @@ class FileAnalysisController {
         fullConfig['audioModel'] as Map<String, dynamic>,
       );
 
-      // Resolve via install-time asset pack (Play Store AAB) or fall
-      // back to extracting from rootBundle (sideload APK).
+      // Resolve via install-time asset pack (Play Store AAB) or the
+      // APK's flutter_assets (sideload APK).
       final modelFilePath = await AssetPackService.resolveModelPath(
         fileName: _config!.onnx.modelFile,
         version: _config!.version,
@@ -500,11 +500,13 @@ class FileAnalysisController {
           confidenceThreshold: confidenceThreshold,
           inferenceRate: 0, // Not applicable for file analysis.
           speciesFilterMode: speciesFilterMode,
+          geoThreshold: geoThreshold,
           sensitivity: sensitivity,
           ignoreBirds: ignoreSettings.ignoreBirds,
           ignoreMammals: ignoreSettings.ignoreMammals,
           ignoreAmphibians: ignoreSettings.ignoreAmphibians,
           ignoreInsects: ignoreSettings.ignoreInsects,
+          includeSoundClasses: ignoreSettings.includeSoundClasses,
           ignoreCommonGeoScoreCutoff: ignoreSettings.commonGeoScoreCutoff,
           poolingMode: poolingMode,
           poolingWindows: maxPoolWindows,
@@ -516,7 +518,7 @@ class FileAnalysisController {
           poolingSupportThresholdFloor: advancedPooling.supportThresholdFloor,
           poolingVeryHighImmediateThreshold:
               advancedPooling.veryHighImmediateThreshold,
-        ),
+        ).withGeoScoresAvailable(geoScores != null),
         latitude: latitude,
         longitude: longitude,
         altitude: fix?.altitude,
@@ -578,13 +580,10 @@ class FileAnalysisController {
         );
 
         // Restrict to geo-model species intersection.
-        if (geoModelSpeciesNames != null) {
-          filtered = filtered
-              .where(
-                (d) => geoModelSpeciesNames.contains(d.species.scientificName),
-              )
-              .toList();
-        }
+        filtered = SpeciesFilter.restrictToGeoModelSpecies(
+          filtered,
+          geoModelSpeciesNames,
+        );
 
         final windowEnd = windowTimestamp.add(
           Duration(milliseconds: (windowDuration * 1000).round()),

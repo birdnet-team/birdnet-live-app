@@ -79,13 +79,15 @@ class SurveyController {
   }) : _gpsEnabled = gpsEnabled,
        _repository = repository ?? SessionRepository() {
     _windowDriver.onInferenceRateLowered = _onInferenceRateLowered;
+    _windowDriver.onSustainableInferenceRate = (inferenceRateHz) =>
+        onSustainableInferenceRate?.call(inferenceRateHz);
   }
 
   final RingBuffer ringBuffer;
   final RecordingService recordingService;
   final SessionRepository _repository;
 
-  /// Reads Settings → Location → Use GPS. When off, no GPS tracker is
+  /// Reads Settings → Location & Species Filter → Use GPS. When off, no GPS tracker is
   /// created and the survey runs on the coordinates chosen in setup.
   final bool Function()? _gpsEnabled;
   bool get _useGps => _gpsEnabled?.call() ?? true;
@@ -261,6 +263,10 @@ class SurveyController {
   /// because the device could not keep up; see [InferenceWindowDriver].
   void Function(double inferenceRateHz)? onInferenceRateLowered;
 
+  /// Called with the rate the driver measured this device to sustain; see
+  /// [InferenceWindowDriver.onSustainableInferenceRate].
+  void Function(double inferenceRateHz)? onSustainableInferenceRate;
+
   /// Called once per inference cycle with the current cycle's full set
   /// of filtered detections (one record per species, with that cycle's
   /// score). Used by the Announcements feature; submitting every cycle
@@ -354,8 +360,8 @@ class SurveyController {
         fullConfig['audioModel'] as Map<String, dynamic>,
       );
 
-      // Resolve via install-time asset pack (Play Store AAB) or fall
-      // back to extracting from rootBundle (sideload APK).
+      // Resolve via install-time asset pack (Play Store AAB) or the
+      // APK's flutter_assets (sideload APK).
       final modelFilePath = await AssetPackService.resolveModelPath(
         fileName: _config!.onnx.modelFile,
         version: _config!.version,
@@ -402,7 +408,6 @@ class SurveyController {
     Map<String, double>? geoScores,
     double geoThreshold = 0.03,
     Set<String>? geoModelSpeciesNames,
-    required int gpsIntervalSeconds,
     required int maxDurationHours,
     required SamplingMode samplingMode,
     int topNPerSpecies = 10,
@@ -449,41 +454,47 @@ class SurveyController {
         startTime: DateTime.now(),
         type: SessionType.survey,
         settings:
-            settingsSnapshot ??
-            SessionSettings(
-              windowDuration: windowDuration,
-              confidenceThreshold: confidenceThreshold,
-              inferenceRate: inferenceRate,
-              speciesFilterMode: speciesFilterMode,
-              clipContextSeconds: clipContextSeconds,
-              sensitivity: sensitivity,
-              ignoreBirds: ignoreSettings.ignoreBirds,
-              ignoreMammals: ignoreSettings.ignoreMammals,
-              ignoreAmphibians: ignoreSettings.ignoreAmphibians,
-              ignoreInsects: ignoreSettings.ignoreInsects,
-              ignoreCommonGeoScoreCutoff: ignoreSettings.commonGeoScoreCutoff,
-              poolingMode: poolingMode,
-              poolingWindows: poolingWindows,
-              poolingMaxAgeSeconds: poolingMaxAgeSeconds,
-              poolingAlpha: advancedPooling.alpha,
-              poolingMinSupportWindows: advancedPooling.minSupportWindows,
-              poolingSupportThresholdFraction:
-                  advancedPooling.supportThresholdFraction,
-              poolingSupportThresholdFloor:
-                  advancedPooling.supportThresholdFloor,
-              poolingVeryHighImmediateThreshold:
-                  advancedPooling.veryHighImmediateThreshold,
-              gainLinear: gainLinear,
-              highPassHz: highPassHz,
-              recordingMode: recordingMode.name,
-              recordingFormat: recordingFormat,
-              detectionSamplingMode: samplingMode.name,
-              topNPerSpecies: topNPerSpecies,
-              gpsIntervalSeconds: gpsIntervalSeconds,
-              maxDurationHours: maxDurationHours,
-              autoStopBatteryPercent: autoStopBattery,
-              backgroundGps: backgroundGps,
-            ),
+            (settingsSnapshot ??
+                    SessionSettings(
+                      windowDuration: windowDuration,
+                      confidenceThreshold: confidenceThreshold,
+                      inferenceRate: inferenceRate,
+                      speciesFilterMode: speciesFilterMode,
+                      geoThreshold: geoThreshold,
+                      clipContextSeconds: clipContextSeconds,
+                      sensitivity: sensitivity,
+                      ignoreBirds: ignoreSettings.ignoreBirds,
+                      ignoreMammals: ignoreSettings.ignoreMammals,
+                      ignoreAmphibians: ignoreSettings.ignoreAmphibians,
+                      ignoreInsects: ignoreSettings.ignoreInsects,
+                      includeSoundClasses: ignoreSettings.includeSoundClasses,
+                      ignoreCommonGeoScoreCutoff:
+                          ignoreSettings.commonGeoScoreCutoff,
+                      poolingMode: poolingMode,
+                      poolingWindows: poolingWindows,
+                      poolingMaxAgeSeconds: poolingMaxAgeSeconds,
+                      poolingAlpha: advancedPooling.alpha,
+                      poolingMinSupportWindows:
+                          advancedPooling.minSupportWindows,
+                      poolingSupportThresholdFraction:
+                          advancedPooling.supportThresholdFraction,
+                      poolingSupportThresholdFloor:
+                          advancedPooling.supportThresholdFloor,
+                      poolingVeryHighImmediateThreshold:
+                          advancedPooling.veryHighImmediateThreshold,
+                      gainLinear: gainLinear,
+                      highPassHz: highPassHz,
+                      recordingMode: recordingMode.name,
+                      recordingFormat: recordingFormat,
+                      detectionSamplingMode: samplingMode.name,
+                      topNPerSpecies: topNPerSpecies,
+                      gpsIntervalSeconds:
+                          SurveyGpsTracker.defaultIntervalSeconds,
+                      maxDurationHours: maxDurationHours,
+                      autoStopBatteryPercent: autoStopBattery,
+                      backgroundGps: backgroundGps,
+                    ))
+                .withGeoScoresAvailable(geoScores != null),
         transectId: transectId,
         observerName: observerName,
         customName: customName,
@@ -520,11 +531,6 @@ class SurveyController {
       _isolate.resetPooling();
       _inferenceCycleCount = 0;
       ringBuffer.clear();
-      _windowDriver.start(
-        sampleRate: _config?.audio.sampleRate ?? AppConstants.sampleRate,
-        windowDurationSeconds: windowDuration,
-        inferenceRateHz: inferenceRate,
-      );
 
       if (kDebugMode) {
         MemoryMonitor.startPeriodic(intervalSeconds: 30);
@@ -569,7 +575,7 @@ class SurveyController {
 
       // GPS tracking — skipped entirely when the user has GPS turned off.
       if (_useGps) {
-        _gpsTracker = SurveyGpsTracker(intervalSeconds: gpsIntervalSeconds);
+        _gpsTracker = SurveyGpsTracker();
         _gpsTracker!.onPoint = _onGpsPoint;
         if (backgroundGps || foregroundGps) {
           await _gpsTracker!.startTracking();
@@ -614,13 +620,21 @@ class SurveyController {
 
       _state = SurveyState.active;
       unawaited(_persistSession());
+      // Start the schedule only now: GPS and the foreground service can take
+      // seconds to come up, and audio captured meanwhile would otherwise be
+      // drained as a backlog the moment the Survey turns active.
+      _windowDriver.start(
+        sampleRate: _config?.audio.sampleRate ?? AppConstants.sampleRate,
+        windowDurationSeconds: windowDuration,
+        inferenceRateHz: inferenceRate,
+      );
       _armNextInference();
       onSessionStarted?.call();
       _notifyListeners();
 
       debugPrint(
         '[SurveyController] survey started '
-        '(rate=${inferenceRate}Hz, gps=${gpsIntervalSeconds}s, '
+        '(rate=${inferenceRate}Hz, '
         'sampling=${samplingMode.name})',
       );
     } catch (e, st) {
@@ -643,13 +657,11 @@ class SurveyController {
     required int windowDuration,
     required double inferenceRate,
     required int confidenceThreshold,
-    required String speciesFilterMode,
     required RecordingMode recordingMode,
     String recordingFormat = 'flac',
     Map<String, double>? geoScores,
     double geoThreshold = 0.03,
     Set<String>? geoModelSpeciesNames,
-    required int gpsIntervalSeconds,
     required int maxDurationHours,
     required SamplingMode samplingMode,
     int topNPerSpecies = 10,
@@ -678,8 +690,17 @@ class SurveyController {
       }
       if (await _cancelStartIfRequested()) return;
 
-      // Restore the existing session.
+      // Restore the existing session. It keeps the filter it was started
+      // with, like its recording mode, so one snapshot describes all of it;
+      // geo scores that are available now switch a location filter on that
+      // could not run before.
       _session = existingSession;
+      final resumed = existingSession.settings;
+      final resumedFilterMode =
+          resumed.requestedSpeciesFilterMode ?? resumed.speciesFilterMode;
+      if (geoScores != null) {
+        existingSession.settings = resumed.withGeoScoresAvailable(true);
+      }
 
       // Restore in-memory detection list (newest first).
       _sessionDetections.clear();
@@ -702,11 +723,6 @@ class SurveyController {
       _isolate.resetPooling();
       _inferenceCycleCount = 0;
       ringBuffer.clear();
-      _windowDriver.start(
-        sampleRate: _config?.audio.sampleRate ?? AppConstants.sampleRate,
-        windowDurationSeconds: windowDuration,
-        inferenceRateHz: inferenceRate,
-      );
 
       if (kDebugMode) {
         MemoryMonitor.startPeriodic(intervalSeconds: 30);
@@ -714,9 +730,9 @@ class SurveyController {
       }
 
       _geoScores = geoScores;
-      _geoThreshold = geoThreshold;
+      _geoThreshold = resumed.geoThreshold ?? geoThreshold;
       _geoModelSpeciesNames = geoModelSpeciesNames;
-      _filterMode = switch (speciesFilterMode) {
+      _filterMode = switch (resumedFilterMode) {
         'geoExclude' => SpeciesFilterMode.geoExclude,
         'geoAdaptive' => SpeciesFilterMode.geoAdaptive,
         'geoMerge' => SpeciesFilterMode.geoMerge,
@@ -749,7 +765,7 @@ class SurveyController {
 
       // GPS tracking: seed with existing track data.
       if (_useGps) {
-        _gpsTracker = SurveyGpsTracker(intervalSeconds: gpsIntervalSeconds);
+        _gpsTracker = SurveyGpsTracker();
         _gpsTracker!.onPoint = _onGpsPoint;
         _gpsTracker!.seedTrack(existingSession.gpsTrack);
         if (backgroundGps || foregroundGps) {
@@ -790,6 +806,14 @@ class SurveyController {
 
       _state = SurveyState.active;
       unawaited(_persistSession());
+      // Start the schedule only now: GPS and the foreground service can take
+      // seconds to come up, and audio captured meanwhile would otherwise be
+      // drained as a backlog the moment the Survey turns active.
+      _windowDriver.start(
+        sampleRate: _config?.audio.sampleRate ?? AppConstants.sampleRate,
+        windowDurationSeconds: windowDuration,
+        inferenceRateHz: inferenceRate,
+      );
       _armNextInference();
       _notifyListeners();
 
@@ -932,6 +956,8 @@ class SurveyController {
     } catch (error) {
       debugPrint('[SurveyController] GPS stop failed: $error');
     }
+
+    if (kDebugMode) await _gpsTracker?.saveRawFixes(_session!.id);
 
     // Simplify GPS track.
     _gpsTracker?.simplifyTrack();
@@ -1152,6 +1178,11 @@ class SurveyController {
   }) {
     _isolate.setIgnoredSpeciesNames(scientificNames);
     _geoScores = geoScores;
+    // Scores that arrive mid-session switch the location filter on.
+    final session = _session;
+    if (session != null && geoScores != null) {
+      session.settings = session.settings.withGeoScoresAvailable(true);
+    }
   }
 
   /// Update the score-pooling window count and forward to the inference
@@ -1265,12 +1296,10 @@ class SurveyController {
         confidenceThreshold: confidenceThreshold / 100.0,
       );
 
-      final geoNames = _geoModelSpeciesNames;
-      final filteredDetections = geoNames == null
-          ? speciesFiltered
-          : speciesFiltered
-                .where((d) => geoNames.contains(d.species.scientificName))
-                .toList();
+      final filteredDetections = SpeciesFilter.restrictToGeoModelSpecies(
+        speciesFiltered,
+        _geoModelSpeciesNames,
+      );
 
       // Update live detection list.
       _currentLiveDetections = [
@@ -1366,6 +1395,7 @@ class SurveyController {
       _notifyListeners();
     } catch (e, st) {
       debugPrint('[SurveyController] inference error: $e\n$st');
+      _windowDriver.discardCycleMeasurement();
     } finally {
       _inferring = false;
     }

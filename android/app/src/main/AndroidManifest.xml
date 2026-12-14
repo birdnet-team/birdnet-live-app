@@ -12,7 +12,11 @@
         android:label="BirdNET Live"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
         android:enableOnBackInvokedCallback="true">
+        <!-- No cloud backup: Sessions and recordings exceed its 25 MB
+             quota, and upload credentials cannot be restored on another
+             phone anyway. -->
         <!-- screenOrientation is "fullUser", not the default "unspecified":
              phones leave the 180° reverse-portrait position out of sensor
              rotation, so the app would never turn upside down even with

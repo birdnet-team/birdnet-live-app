@@ -8,6 +8,19 @@
 !/dev/store/
 !/dev/store/store-desc.md
 /dev/mockups/output/
+# Model build pipeline: the scripts are tracked, the model inputs they read
+# (ONNX files, label files, taxonomy exports, scan results) are not.
+!/dev/models/
+/dev/models/*
+!/dev/models/november2026/
+/dev/models/november2026/*
+!/dev/models/november2026/*.py
+!/dev/models/november2026/RELEASE_README.md
+!/dev/models/december2026/
+/dev/models/december2026/*
+!/dev/models/december2026/*.py
+!/dev/models/december2026/RELEASE_README.md
+!/dev/run_onnx_reference.py
 assets/species_images/*
 !assets/species_images/dummy.webp
 assets/species_data/*
@@ -15,6 +28,8 @@ tools/.cache/
 tools/data/
 tools/.venv/
 lib/l10n/*.dart
+# Working copy of the test set, unpacked from the tracked zip next to it.
+/assets/test_fixtures/birdnet_live_testset_v1/
 
 # IDE
 .idea/
@@ -155,3 +170,6 @@ app.*.symbols
 !**/ios/**/default.perspectivev3
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
+
+# Local secrets (API keys for dev scripts)
+.env

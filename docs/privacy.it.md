@@ -1,6 +1,6 @@
 # Informativa sulla Privacy di BirdNET Live
 
-**Ultimo aggiornamento:** 29 ottobre 2026
+**Ultimo aggiornamento:** 8 dicembre 2026
 
 Questa Informativa sulla Privacy si applica a **BirdNET Live** (l'**app**). L'app è sviluppata e offerta da **BirdNET-Team** (lo **sviluppatore**, **noi** o **nostro**).
 
@@ -10,9 +10,11 @@ Questa Informativa sulla Privacy si applica a **BirdNET Live** (l'**app**). L'ap
 |---|---|
 | **Nome dell'app** | BirdNET Live |
 | **Nome dello sviluppatore** | BirdNET-Team |
-| **Contatto privacy** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Domande e richieste** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Titolare del trattamento** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Germania |
+| **Responsabile della protezione dei dati della TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team fornisce questa informativa a proprio nome. Essa spiega come BirdNET Live protegge e tratta le informazioni personali.
+BirdNET-Team sviluppa BirdNET Live; il titolare del trattamento ai sensi del GDPR è la Technische Universität Chemnitz. Invia domande su questa informativa e richieste relative ai tuoi dati all'indirizzo del team indicato sopra, che il team legge e a cui risponde. Puoi anche contattare direttamente il responsabile della protezione dei dati della TU Chemnitz.
 
 ## Elaborazione sul Dispositivo
 
@@ -38,6 +40,8 @@ BirdNET-Team non gestisce un backend dell'app e non riceve tramite BirdNET Live 
 | Snapshot meteo (opzionale) | Cattura una tantum di temperatura, precipitazioni, vento, nuvolosità e codice meteo per sessione quando **Consenti ricerca meteo** è attivo | File JSON di sessione locali |
 | Impostazioni dell'app | Preferenze utente | SharedPreferences |
 
+BirdNET Live non fa parte del backup su cloud di Android. Su iOS questi dati locali sono inclusi nel tuo backup iCloud, se lo usi.
+
 ### Dati offline integrati
 
 Immagini, descrizioni e dati tassonomici delle specie sono **integrati nell'app** e caricati da risorse locali. Non viene effettuata alcuna richiesta di rete per le informazioni sulle specie.
@@ -48,7 +52,7 @@ L'app può accedere alle seguenti risorse esterne. Ciascuna è controllata da un
 
 | Risorsa | Scopo | Controllato da | Inviato per ogni richiesta |
 |---------|-------|----------------|----------------------------|
-| Tile della mappa (OpenStreetMap Foundation) | Mappa di base per selettore di posizione, mappa live di Survey e mappa della Session | **Impostazioni → Privacy → Consenti tile della mappa** | Coordinate del tile `(z, x, y)`, il tuo indirizzo IP come parte della connessione di rete e lo user-agent BirdNET Live |
+| Tile della mappa (OpenStreetMap Foundation) | Mappa di base per selettore di posizione, mappa live di Survey e mappa della Session | **Impostazioni → Privacy → Consenti riquadri della mappa** | Coordinate del tile `(z, x, y)`, il tuo indirizzo IP come parte della connessione di rete e lo user-agent BirdNET Live |
 | Geocoding inverso (Nominatim di OpenStreetMap Foundation) | Risolvere coordinate GPS in un nome di luogo leggibile (es. “Roma, Italia”) per la visualizzazione della Session | **Impostazioni → Privacy → Consenti ricerca nome luogo** | Latitudine/longitudine della Session, il tuo indirizzo IP come parte della connessione di rete e lo user-agent BirdNET Live |
 | Snapshot meteo (OpenMeteo GmbH) | Cattura una tantum delle condizioni locali (temperatura, precipitazioni, vento, nuvolosità, codice WMO) alle coordinate di registrazione e all'orario di fine | **Impostazioni → Privacy → Consenti ricerca meteo** | Latitudine/longitudine e ora di fine della Session, il tuo indirizzo IP come parte della connessione di rete e lo user-agent BirdNET Live |
 
@@ -58,9 +62,11 @@ Le richieste di geocoding inverso inviano la latitudine e la longitudine della s
 
 Le richieste meteo inviano la latitudine/longitudine della sessione e il timestamp di fine a `api.open-meteo.com` via HTTPS, insieme allo user-agent BirdNET Live. [Open-Meteo](https://open-meteo.com/) è un servizio gratuito e non richiede né account né chiave API. Lo snapshot meteo restituito è archiviato localmente con la sessione ed è anche scritto nell'esportazione JSON, nel blocco `metadata.json` della sessione e nel report HTML.
 
+Le richieste di nome del luogo e meteo inviano le coordinate arrotondate a due decimali (circa 1 km); la posizione esatta resta sul tuo dispositivo.
+
 **Trattamento e conservazione da parte di terzi:** BirdNET-Team non gestisce questi servizi e non riceve i dati delle richieste. OpenStreetMap Foundation può trattare dati di accesso alla rete e dettagli delle richieste secondo la propria [Informativa sulla Privacy](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo dichiara che i log della sua API gratuita possono contenere indirizzi IP e coordinate geografiche e vengono eliminati dopo 90 giorni; consulta i suoi [Termini e Privacy](https://open-meteo.com/en/terms). I fornitori possono trattare i dati in altri Paesi. I valori restituiti vengono salvati localmente nella Session e inclusi in un'esportazione solo quando la crei.
 
-**Revoca:** puoi disattivare ciascuno dei tre servizi in qualsiasi momento da **Impostazioni → Privacy**. I nomi di luogo e gli snapshot meteo già archiviati localmente restano associati alle sessioni in cui sono stati acquisiti; elimina quelle sessioni dalla Libreria delle sessioni oppure usa **Impostazioni → Zona pericolosa → Cancella tutti i dati** per rimuovere quei dati storici.
+**Revoca:** puoi disattivare ciascuno dei tre servizi in qualsiasi momento da **Impostazioni → Privacy**. I nomi di luogo e gli snapshot meteo già archiviati localmente restano associati alle sessioni in cui sono stati acquisiti; elimina quelle sessioni dalla Libreria delle sessioni oppure usa **Impostazioni → Zona di pericolo → Elimina tutti i dati** per rimuovere quei dati storici.
 
 **Nessun'altra richiesta di rete viene effettuata.** L'app funziona completamente offline.
 
@@ -80,9 +86,13 @@ L'app usa la posizione GPS per:
 
 I dati GPS sono archiviati localmente e inclusi nelle esportazioni solo quando condividi o esporti esplicitamente una sessione. L'accesso alla posizione richiede il tuo permesso e può essere revocato in qualsiasi momento dalle impostazioni di sistema.
 
+Se consenti sempre l'accesso alla posizione, durante un Survey l'app registra la tua posizione anche a schermo spento o in background. Questa traccia viene archiviata localmente come tutti gli altri dati di posizione.
+
 ## Esportazione Dati
 
-Puoi esportare i dati di sessione in più formati (Raven Selection Tables, CSV, JSON, GPX) e spuntare qualsiasi combinazione di formati contemporaneamente sotto **Impostazioni → Esporta → Formati**; i formati selezionati vengono raggruppati in un unico ZIP insieme alle clip audio e al report HTML autonomo opzionale. Le esportazioni sono generate localmente e condivise tramite il pannello di condivisione del sistema. L'app non carica alcun dato di esportazione su server, tranne verso le destinazioni di caricamento che hai aggiunto tu stesso (vedi sotto).
+Puoi esportare i dati di sessione in più formati (Raven Selection Tables, CSV, JSON, GPX) e spuntare qualsiasi combinazione di formati contemporaneamente sotto **Impostazioni → Esportazione e sincronizzazione → Formati**; i formati selezionati vengono raggruppati in un unico ZIP insieme alle clip audio e al report HTML autonomo opzionale. Le esportazioni sono generate localmente e condivise tramite il pannello di condivisione del sistema. L'app non carica alcun dato di esportazione su server, tranne verso le destinazioni di caricamento che hai aggiunto tu stesso (vedi sotto). Le esportazioni e i caricamenti indicano anche il modello del dispositivo, la versione del sistema operativo e la versione dell'app.
+
+Quando viene aperto in un browser, un report HTML non contatta alcun server. Prima chiede il consenso; solo dopo carica le immagini delle specie da `birdnet.cornell.edu` e, se contiene una mappa, la libreria della mappa da `unpkg.com` e le tessere della mappa da `tile.openstreetmap.org`. Questi servizi vedono allora l'indirizzo IP di chi ha aperto il report; il server BirdNET vede inoltre quali specie mostra. Il browser può ricordare la risposta per i report successivi. Senza connessione a Internet il report non mostra né immagini né mappa.
 
 ## Destinazioni di caricamento
 
@@ -94,8 +104,14 @@ Le destinazioni sono gestite da chi organizza i progetti, non da BirdNET-Team, s
 
 ## Cancellazione Dati
 
-Le singole sessioni e le loro registrazioni possono essere eliminate dalla Libreria delle sessioni. Per cancellare dall'app le sessioni locali, le registrazioni, le note vocali, le liste di specie personalizzate, le preferenze e le cache di BirdNET Live, usa **Impostazioni → Zona pericolosa → Cancella tutti i dati**. Puoi anche cancellare lo spazio di archiviazione dell'app BirdNET Live nelle impostazioni del tuo sistema operativo o disinstallare l'app.
+Le singole sessioni e le loro registrazioni possono essere eliminate dalla Libreria delle sessioni. Per cancellare dall'app le sessioni locali, le registrazioni, le note vocali, le liste di specie personalizzate, le preferenze e le cache di BirdNET Live, usa **Impostazioni → Zona di pericolo → Elimina tutti i dati**. Puoi anche cancellare lo spazio di archiviazione dell'app BirdNET Live nelle impostazioni del tuo sistema operativo o disinstallare l'app.
+
+## Base giuridica e i tuoi diritti
+
+BirdNET-Team non riceve dati personali tramite l'app e quindi non conserva nulla su di te che possa comunicare, rettificare o cancellare; i dati restano sul tuo dispositivo, sotto il tuo controllo. Le ricerche facoltative descritte in **Servizi di Terze Parti** e i caricamenti verso una destinazione di caricamento avvengono solo con il tuo consenso (art. 6, par. 1, lett. a) del GDPR). Puoi revocarlo in qualsiasi momento disattivando la funzione o rimuovendo la destinazione; ciò non incide sul trattamento precedente.
+
+In base al GDPR hai il diritto di accesso, rettifica, cancellazione, limitazione del trattamento, portabilità dei dati e opposizione. Per esercitare questi diritti scrivi all'indirizzo del team; puoi anche contattare il responsabile della protezione dei dati. Per i dati già inviati a un servizio di terze parti o a una destinazione di caricamento, rivolgiti a quel fornitore o all'organizzatore del progetto. Puoi inoltre presentare reclamo a un'autorità di controllo per la protezione dei dati, ad esempio alla [Commissaria per la protezione dei dati e la trasparenza della Sassonia](https://www.datenschutz.sachsen.de/).
 
 ## Contatti
 
-Per domande sulla privacy: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Domande e richieste: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Responsabile della protezione dei dati della TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)

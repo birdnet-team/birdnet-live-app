@@ -9,7 +9,8 @@
 // from test fixtures, runs each window through the real ONNX model on device,
 // and compares the output against the Python ground truth.
 //
-// Run:
+// Run (emulator or desktop only; `flutter test` uninstalls the app afterwards,
+// see "Device Testing" in AGENTS.md for phones that carry real sessions):
 //   flutter test integration_test/model_output_test.dart -d <device_id>
 // =============================================================================
 
@@ -17,6 +18,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -38,6 +40,7 @@ void main() {
   late int windowSamples;
   late double confidenceThreshold;
   late int topK;
+  late int expectedClassCount;
 
   setUpAll(() async {
     // --- Load model config ---
@@ -45,9 +48,9 @@ void main() {
       'assets/models/model_config.json',
     );
     final configMap = jsonDecode(configJson) as Map<String, dynamic>;
-    config = ModelConfig.fromJson(
-      configMap['audioModel'] as Map<String, dynamic>,
-    );
+    final audioConfig = configMap['audioModel'] as Map<String, dynamic>;
+    config = ModelConfig.fromJson(audioConfig);
+    expectedClassCount = audioConfig['classCount'] as int;
 
     // --- Load labels ---
     final labelsCsv = await rootBundle.loadString(
@@ -77,7 +80,12 @@ void main() {
 
     // --- Load test fixture metadata ---
     // Push before running: adb push assets/test_fixtures /data/local/tmp/test_fixtures
-    const fixtureDir = '/data/local/tmp/test_fixtures';
+    // On desktop, point this at the checkout instead:
+    //   --dart-define=TEST_FIXTURES_DIR=<repo>/assets/test_fixtures
+    const fixtureDir = String.fromEnvironment(
+      'TEST_FIXTURES_DIR',
+      defaultValue: '/data/local/tmp/test_fixtures',
+    );
     final metaFile = File('$fixtureDir/test_windows_meta.json');
     expect(
       metaFile.existsSync(),
@@ -87,6 +95,14 @@ void main() {
     );
     final metaJson = await metaFile.readAsString();
     final meta = jsonDecode(metaJson) as Map<String, dynamic>;
+    // Reference detections are only valid for the model they were made with.
+    expect(
+      meta['modelFile'],
+      config.onnx.modelFile,
+      reason:
+          'The pushed fixtures were generated for a different model. Run '
+          'dev/run_onnx_reference.py and push assets/test_fixtures again.',
+    );
     fixtureWindows = (meta['windows'] as List).cast<Map<String, dynamic>>();
     windowSamples = meta['windowSamples'] as int;
     confidenceThreshold = (meta['confidenceThreshold'] as num).toDouble();
@@ -115,6 +131,8 @@ void main() {
     const confidenceTolerance = 0.05;
 
     final failures = <String>[];
+    var comparedDetections = 0;
+    var maxConfidenceDiff = 0.0;
 
     for (final window in fixtureWindows) {
       final fixtureIndex = window['fixtureIndex'] as int;
@@ -177,6 +195,8 @@ void main() {
 
         // Check confidence within tolerance.
         final confDiff = (actual.confidence - expectedConf).abs();
+        comparedDetections++;
+        if (confDiff > maxConfidenceDiff) maxConfidenceDiff = confDiff;
         if (confDiff > confidenceTolerance) {
           failures.add(
             'Window $windowIndex, det $i ($expectedName): '
@@ -189,6 +209,13 @@ void main() {
       }
     }
 
+    // How far this device is from the desktop reference; on arm64 the
+    // convolutions really run in half precision.
+    debugPrint(
+      '[model_output_test] $comparedDetections detections compared, largest '
+      'confidence difference ${maxConfidenceDiff.toStringAsFixed(5)}',
+    );
+
     if (failures.isNotEmpty) {
       fail('Model output validation failed:\n\n${failures.join('\n\n')}');
     }
@@ -200,9 +227,10 @@ void main() {
 
     final output = await model.predict(chunk, windowSamples: windowSamples);
 
-    // BirdNET V3.0-preview3.1 pruned to the 9,789-species audio∩geo set.
+    // One score per label, and as many as the model config announces
+    // (species shared with the geo-model plus the sound classes).
     expect(output.predictions.length, equals(labels.length));
-    expect(output.predictions.length, equals(9789));
+    expect(output.predictions.length, equals(expectedClassCount));
 
     // Embeddings should be 1,280-dimensional.
     expect(output.embeddings, isNotNull);

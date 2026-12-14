@@ -228,10 +228,6 @@
   "@settingsSpectrogram": {
     "description": "Spectrogram settings category"
   },
-  "settingsRecording": "Recording",
-  "@settingsRecording": {
-    "description": "Recording settings category"
-  },
   "settingsSurvey": "Survey",
   "@settingsSurvey": {
     "description": "Survey mode settings category"
@@ -388,10 +384,6 @@
   "@aboutModelVersion": {
     "description": "Audio model section title in about screen"
   },
-  "aboutModelName": "BirdNET+ V3.0-preview3.1 Global 10K-pruned (FP16)",
-  "@aboutModelName": {
-    "description": "Audio model name shown in about screen"
-  },
   "aboutSpeciesCount": "{count} species",
   "@aboutSpeciesCount": {
     "description": "Species count label",
@@ -421,17 +413,9 @@
   "@aboutGeoModel": {
     "description": "Geo-model section title"
   },
-  "aboutGeoModelName": "BirdNET+ Geomodel V3.0.4 Global 10K-pruned (FP16)",
-  "@aboutGeoModelName": {
-    "description": "Geo-model name shown in about screen"
-  },
   "aboutTaxonomy": "Taxonomy",
   "@aboutTaxonomy": {
     "description": "Taxonomy section title in about screen"
-  },
-  "aboutTaxonomyName": "BirdNET+ Taxonomy v0.2-jun2026",
-  "@aboutTaxonomyName": {
-    "description": "Taxonomy version name shown in about screen"
   },
   "aboutCredits": "Developed by",
   "@aboutCredits": {
@@ -440,6 +424,10 @@
   "aboutCreditsDescription": "BirdNET Live is developed by the Cornell K. Lisa Yang Center for Conservation Bioacoustics and Chemnitz University of Technology with support from the Museum für Naturkunde Berlin.",
   "@aboutCreditsDescription": {
     "description": "Credits description"
+  },
+  "aboutSpeciesPhotosDescription": "Species photos from iNaturalist, Wikimedia Commons, and the Macaulay Library. Each photo keeps its own license, shown below the photo in the species details.",
+  "@aboutSpeciesPhotosDescription": {
+    "description": "About screen, small note below the links: sources and licensing of the bundled species photos. iNaturalist, Wikimedia Commons, and Macaulay Library stay in English"
   },
   "aboutFunding": "Funding",
   "@aboutFunding": {
@@ -1019,9 +1007,17 @@
       }
     }
   },
-  "settingsLocation": "Location",
-  "@settingsLocation": {
-    "description": "Location settings section title"
+  "settingsLocationSpeciesFilter": "Location & Species Filter",
+  "@settingsLocationSpeciesFilter": {
+    "description": "Title of the Settings section with location and species filter settings"
+  },
+  "settingsSearchHint": "Search settings…",
+  "@settingsSearchHint": {
+    "description": "Hint text of the search field at the top of the Settings screen"
+  },
+  "settingsSearchNoResults": "No settings found",
+  "@settingsSearchNoResults": {
+    "description": "Shown when the Settings search matches no setting"
   },
   "settingsUseGps": "Use GPS",
   "@settingsUseGps": {
@@ -1113,6 +1109,16 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "sessionHighestConfidence": "Highest confidence: {percent}%",
+  "@sessionHighestConfidence": {
+    "description": "Tooltip and screen-reader label of the chip showing the highest confidence a species reached in the running session",
+    "placeholders": {
+      "percent": {
+        "type": "int",
+        "example": "87"
       }
     }
   },
@@ -1875,6 +1881,14 @@
   "@settingsPlaybackDescription": {
     "description": "Subtitle for the Playback settings section"
   },
+  "settingsPlaybackAnnouncements": "Playback & Announcements",
+  "@settingsPlaybackAnnouncements": {
+    "description": "Title of the Settings section that combines Playback and Announcements"
+  },
+  "settingsPlaybackAnnouncementsDescription": "Session review playback, and spoken detections while recording.",
+  "@settingsPlaybackAnnouncementsDescription": {
+    "description": "Subtitle for the combined Playback & Announcements settings section"
+  },
   "settingsPlaybackVoiceMemos": "Auto-play voice memos",
   "@settingsPlaybackVoiceMemos": {
     "description": "Toggle to auto-play voice memos during session review playback"
@@ -2016,6 +2030,18 @@
   "@settingsHelpIgnoreSpecies": {
     "description": "Help text for species ignore settings"
   },
+  "settingsIncludeSoundClasses": "Non-animal sounds",
+  "@settingsIncludeSoundClasses": {
+    "description": "Title of the switch that turns on reporting of the model's non-animal sound classes"
+  },
+  "settingsIncludeSoundClassesDescription": "Also report sounds such as engines, sirens, chainsaws, and music.",
+  "@settingsIncludeSoundClassesDescription": {
+    "description": "Subtitle of the non-animal sounds switch"
+  },
+  "settingsHelpIncludeSoundClasses": "The model recognizes a few non-animal sound classes in addition to wildlife. They are off by default. When on, they are reported like any other detection. Location filters do not apply to them, and they are not listed in Explore.",
+  "@settingsHelpIncludeSoundClasses": {
+    "description": "Help text for the non-animal sounds switch"
+  },
   "settingsIgnoreCommonSpecies": "Ignore common species above",
   "@settingsIgnoreCommonSpecies": {
     "description": "Label for common-species geo-score cutoff"
@@ -2085,9 +2111,17 @@
   "@settingsSampleRate": {
     "description": "Audio sample rate setting label"
   },
-  "settingsGeneralDescription": "Appearance, language, and display preferences. Toggle scientific names for detailed species identification.",
+  "settingsGeneralDescription": "Language and display preferences. Toggle scientific names for detailed species identification.",
   "@settingsGeneralDescription": {
     "description": "Subtitle for General settings section"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Title of the Appearance settings section (theme, colors, contrast)"
+  },
+  "settingsAppearanceDescription": "Light or dark theme, colors, and contrast.",
+  "@settingsAppearanceDescription": {
+    "description": "Subtitle for Appearance settings section"
   },
   "settingsAudioDescription": "Microphone input, gain, and filtering. Increase gain in quiet environments; use the high-pass filter to reduce wind noise.",
   "@settingsAudioDescription": {
@@ -2101,13 +2135,17 @@
   "@settingsSpectrogramDescription": {
     "description": "Subtitle for Spectrogram settings section"
   },
-  "settingsRecordingDescription": "Save audio to disk during live sessions. Full mode records everything; detection-only mode saves clips around identified species.",
-  "@settingsRecordingDescription": {
-    "description": "Subtitle for Recording settings section"
+  "settingsAudioRecording": "Audio & Recording",
+  "@settingsAudioRecording": {
+    "description": "Title of the Settings section that combines Audio and Recording"
+  },
+  "settingsAudioRecordingDescription": "Microphone input, gain, and filtering, and how audio is saved during a session.",
+  "@settingsAudioRecordingDescription": {
+    "description": "Subtitle for the combined Audio & Recording settings section"
   },
   "settingsLocationDescription": "GPS and geographic species filtering. The geo-model uses your coordinates to predict local species and filter unlikely detections.",
   "@settingsLocationDescription": {
-    "description": "Subtitle for Location settings section"
+    "description": "Subtitle for the Location & Species Filter settings section"
   },
   "settingsExportDescription": "File format and content for session exports. Raven tables are compatible with Cornell's Raven Pro software.",
   "@settingsExportDescription": {
@@ -2793,10 +2831,6 @@
   "@surveyInferenceRate": {
     "description": "Label for inference rate slider"
   },
-  "surveyGpsInterval": "GPS Interval",
-  "@surveyGpsInterval": {
-    "description": "Label for GPS interval selector"
-  },
   "surveyMaxDuration": "Max Duration",
   "@surveyMaxDuration": {
     "description": "Label for max duration slider"
@@ -2925,7 +2959,7 @@
   "@surveyAlertWatchlistNone": {
     "description": "Metadata for surveyAlertWatchlistNone"
   },
-  "surveyAlertWatchlistEmpty": "No saved species lists. Create one in Settings → Species → Custom Lists.",
+  "surveyAlertWatchlistEmpty": "No saved species lists. Use \"New watchlist\" to create one.",
   "@surveyAlertWatchlistEmpty": {
     "description": "Metadata for surveyAlertWatchlistEmpty"
   },
@@ -3853,14 +3887,6 @@
   "@settingsHelpPrivacyAllowWeather": {
     "description": "Long-form help for the Open-Meteo privacy toggle"
   },
-  "settingsAnnouncements": "Announcements",
-  "@settingsAnnouncements": {
-    "description": "Settings section header for spoken detection announcements"
-  },
-  "settingsAnnouncementsDescription": "Speak detections aloud through your headphones or the phone speaker while a session is recording.",
-  "@settingsAnnouncementsDescription": {
-    "description": "Settings section subtitle"
-  },
   "settingsAnnouncementsEnabled": "Speak detections aloud",
   "@settingsAnnouncementsEnabled": {
     "description": "Master toggle for the announcements feature"
@@ -4122,11 +4148,11 @@
   "@audioSourceVoiceRecognitionDescription": {
     "description": "Description of the Voice recognition audio source option in the picker"
   },
-  "settingsRecordingFormat": "Format",
+  "settingsRecordingFormat": "Recording format",
   "@settingsRecordingFormat": {
     "description": "Recording format setting label"
   },
-  "settingsRecordingMode": "Mode",
+  "settingsRecordingMode": "Recording mode",
   "@settingsRecordingMode": {
     "description": "Recording mode setting label"
   },
@@ -4266,7 +4292,7 @@
   },
   "settingsGpsRefresh": "Refresh GPS now",
   "@settingsGpsRefresh": {
-    "description": "Title for the manual GPS refresh tile in the Location settings section"
+    "description": "Title for the manual GPS refresh tile in the Location & Species Filter settings section"
   },
   "settingsGpsRefreshSubtitle": "Force a fresh location fix",
   "@settingsGpsRefreshSubtitle": {
@@ -4680,6 +4706,10 @@
   "@speciesPhotoCreditLabel": {
     "description": "Label preceding the photo credit on the species detail sheet"
   },
+  "speciesPhotoPublicDomain": "Public domain",
+  "@speciesPhotoPublicDomain": {
+    "description": "Shown in the photo credit on the species detail sheet in place of a license name, for a photo in the public domain"
+  },
   "speciesChartNoData": "No probability data for this location.",
   "@speciesChartNoData": {
     "description": "Shown when no weekly geo-model scores are available for the selected species and location"
@@ -4999,10 +5029,6 @@
   "@setupHelpClipContext": {
     "description": "Help text for the setupHelpClipContext setup option"
   },
-  "setupHelpGpsInterval": "How often Survey saves a GPS point. Shorter intervals give a finer track and use more battery.",
-  "@setupHelpGpsInterval": {
-    "description": "Help text for the setupHelpGpsInterval setup option"
-  },
   "setupHelpMaxDuration": "Survey stops automatically after this many hours.",
   "@setupHelpMaxDuration": {
     "description": "Help text for the setupHelpMaxDuration setup option"
@@ -5149,7 +5175,7 @@
   },
   "settingsInferenceRateDeviceLimit": "This device is known to be too slow for inference rates above {rate} Hz. The rate was lowered automatically.",
   "@settingsInferenceRateDeviceLimit": {
-    "description": "Note under every inference-rate slider (Settings, Point Count, Survey, and ARU setup) once a live mode has had to lower the rate because the device fell behind; stays for good, since a slow device stays slow",
+    "description": "Note under every inference-rate slider (Settings, Point Count, Survey, and ARU setup) once a live mode has had to lower the rate because the device fell behind; removed again when a later session measures that the device sustains the highest rate",
     "placeholders": {
       "rate": {
         "type": "String"
@@ -5649,5 +5675,9 @@
   "uploadStatusDestinationPaused": "Destination paused",
   "@uploadStatusDestinationPaused": {
     "description": "Upload status line when the job waits because its destination is paused"
+  },
+  "uploadProbeRedirected": "This address redirects to a different server, which BirdNET Live does not follow. Ask for the address of the server that actually stores the files.",
+  "@uploadProbeRedirected": {
+    "description": "Probe failure: the server answered with a redirect to a different host, which is not followed"
   }
 }

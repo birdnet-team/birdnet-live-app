@@ -64,8 +64,8 @@ class MemorySnapshot {
 /// Lightweight process memory monitor.
 ///
 /// Reads /proc/self/status (Android/Linux) to track RSS and virtual memory.
-/// All methods are safe to call on any platform — they return -1 values
-/// when /proc is unavailable.
+/// All methods are safe to call on any platform — where /proc is unavailable
+/// RSS comes from the Dart VM and the virtual sizes are -1.
 class MemoryMonitor {
   MemoryMonitor._();
 
@@ -171,7 +171,11 @@ class MemoryMonitor {
         }
       }
     } catch (_) {
-      // /proc not available (iOS, Windows, etc.)
+      // /proc not available (iOS, Windows, etc.). The Dart VM still knows
+      // the resident set size there; the virtual sizes stay unknown.
+      try {
+        vmRss = ProcessInfo.currentRss ~/ 1024;
+      } catch (_) {}
     }
 
     return MemorySnapshot(

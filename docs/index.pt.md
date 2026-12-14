@@ -5,26 +5,26 @@
 O BirdNET Live é um aplicativo Flutter desenvolvido para pesquisadores de campo, profissionais de conservação e observadores de aves que precisam de evidências acústicas confiáveis em campo. Ele executa o classificador de áudio BirdNET+ e o geomodelo diretamente no seu dispositivo, de modo que a identificação de espécies funciona totalmente offline depois de instalado.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/latest-v1.3.1-orange.svg" alt="Latest release: v1.3.1">
-  <img src="https://img.shields.io/badge/species-9%2C789-brightgreen.svg" alt="Species: 9,789">
+  <img src="https://img.shields.io/badge/latest-v1.4.0-orange.svg" alt="Latest release: v1.4.0">
+  <img src="https://img.shields.io/badge/species-10%2C223-brightgreen.svg" alt="Species: 10,223">
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Windows-green.svg" alt="Platforms">
 </p>
 
 ## Recursos
 
-- **Modo Live** - Espectrograma com rolagem em tempo real e identificação de espécies
+- **Live Mode** - Espectrograma com rolagem em tempo real e identificação de espécies
 - **Modo Point Count** - Sessões cronometradas com contagem regressiva e metadados da estação
-- **Modo Survey** - Surveys de transectos de longa duração com rastreamento GPS, monitoramento em segundo plano e amostragem de detecções
+- **Modo Survey** - Surveys de transectos de longa duração com registro do percurso GPS, monitoramento em segundo plano e amostragem de detecções
 - **Modo Análise de arquivos** - Análise offline de gravações existentes (WAV, FLAC, MP3, OGG e mais)
-- **Modo ARU** - Transforme o dispositivo em uma unidade de gravação acústica para implantações de vários dias
+- **Modo ARU** - Transforme o dispositivo em uma unidade de gravação acústica para instalações de vários dias
 - **Explorar** - Veja as espécies esperadas na sua localização usando o geomodelo do BirdNET
 - **Sessões** - Revise, edite e exporte sessões anteriores com reprodução de áudio
-- **Exportação** - Formatos Raven Pro, CSV, JSON, GPX e pacote ZIP com metadados de proveniência
-- **Inferência no dispositivo** - Cobertura do modelo BirdNET+ para 9789 espécies, sem necessidade de Internet
+- **Exportação** - Formatos Raven Pro, CSV, JSON, GPX e pacote ZIP com metadados de procedência
+- **Inferência no dispositivo** - Cobertura do modelo BirdNET+ para 10 223 espécies, sem necessidade de Internet
 - **Gravação em FLAC** - Captura de áudio comprimido com arquivos menores para Surveys longos
 - **Acessibilidade** - Rótulos para leitores de tela, dicas de ferramenta e anúncios falados opcionais das detecções
 - **Layouts responsivos** - Interfaces adaptáveis para celular, tablet, retrato e paisagem
-- **Localização** - Interface e anúncios falados em 11 idiomas
+- **Localização** - Interface e anúncios falados em 13 idiomas
 
 <p align="center">
   <img src="../assets/screenshots/live-mode.png" alt="Live Mode" width="150">
@@ -64,7 +64,7 @@ Consulte o [Guia do Desenvolvedor](developer/index.md) para arquitetura, compila
 
 ## Financiamento
 
-O BirdNET Live é desenvolvido no âmbito do projeto RangerSound, financiado pela Deutsche Bundesstiftung Umwelt (projeto 39263/01). RangerSound é uma colaboração entre a Universidade Técnica de Chemnitz, a Universität Würzburg e o Parque Nacional da Floresta da Baviera.
+O BirdNET Live é desenvolvido no âmbito do projeto RangerSound, financiado pela Deutsche Bundesstiftung Umwelt (projeto 39263/01). RangerSound é uma colaboração entre a Universidade Técnica de Chemnitz, a Universidade de Würzburg e o Parque Nacional da Floresta da Baviera.
 
 ## Licença
 

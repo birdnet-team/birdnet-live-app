@@ -68,23 +68,60 @@ abstract final class PostProcessor {
   /// logit = ln(p / (1 - p))
   /// result = σ(logit + bias)
   /// ```
-  static double applySensitivity(double p, double sensitivity) {
-    if (sensitivity == 1.0) return p;
+  ///
+  /// [classBias] is an additional logit offset for this class alone (see
+  /// `ScoreBlacklist`); it adds to the bias of [sensitivity].
+  static double applySensitivity(
+    double p,
+    double sensitivity, {
+    double classBias = 0.0,
+  }) {
+    if (sensitivity == 1.0 && classBias == 0.0) return p;
 
     // Clamp to avoid log(0) or log(∞).
     final pp = p.clamp(1e-7, 1.0 - 1e-7);
     final logit = math.log(pp / (1.0 - pp));
-    final bias = (sensitivity - 1.0) * 5.0;
+    final bias = (sensitivity - 1.0) * 5.0 + classBias;
     return sigmoid(logit + bias);
   }
 
   /// Apply sensitivity scaling to all sigmoid-activated probabilities in [probs].
+  ///
+  /// [classBiases] holds one additional logit offset per class, aligned with
+  /// [probs]; empty means none. Returns [probs] itself when [sensitivity] is
+  /// neutral and there are no class offsets.
   static List<double> applySensitivityAll(
     List<double> probs,
-    double sensitivity,
-  ) {
-    if (sensitivity == 1.0) return probs;
-    return probs.map((p) => applySensitivity(p, sensitivity)).toList();
+    double sensitivity, {
+    List<double> classBiases = const [],
+  }) {
+    if (classBiases.isEmpty) {
+      if (sensitivity == 1.0) return probs;
+      return probs.map((p) => applySensitivity(p, sensitivity)).toList();
+    }
+    if (probs.length != classBiases.length) {
+      throw ArgumentError(
+        'probs (${probs.length}) must match classBiases '
+        '(${classBiases.length})',
+      );
+    }
+    if (sensitivity == 1.0) {
+      // The usual case: only the few classes with an offset need the
+      // logit round trip. This runs for every pooled window of every
+      // inference, so the other classes are just copied.
+      final adjusted = List<double>.of(probs);
+      for (var i = 0; i < adjusted.length; i++) {
+        final bias = classBiases[i];
+        if (bias != 0.0) {
+          adjusted[i] = applySensitivity(probs[i], 1.0, classBias: bias);
+        }
+      }
+      return adjusted;
+    }
+    return [
+      for (var i = 0; i < probs.length; i++)
+        applySensitivity(probs[i], sensitivity, classBias: classBiases[i]),
+    ];
   }
 
   // ---------------------------------------------------------------------------
@@ -257,14 +294,13 @@ abstract final class PostProcessor {
     return pooled;
   }
 
-  /// Per-class recent peak after sensitivity and optional score multipliers.
+  /// Per-class recent peak after sensitivity.
   ///
   /// Used for display confidence after a conservative pooled detection has
   /// already passed thresholding and support checks.
   static List<double> recentPeakScores(
     List<List<double>> windowScores, {
     double sensitivity = 1.0,
-    List<double>? multipliers,
   }) {
     if (windowScores.isEmpty) return [];
     final numClasses = windowScores.first.length;
@@ -272,10 +308,7 @@ abstract final class PostProcessor {
 
     for (final window in windowScores) {
       for (var c = 0; c < numClasses; c++) {
-        var score = applySensitivity(window[c], sensitivity);
-        if (multipliers != null && c < multipliers.length) {
-          score *= multipliers[c];
-        }
+        final score = applySensitivity(window[c], sensitivity);
         if (score > peaks[c]) peaks[c] = score;
       }
     }

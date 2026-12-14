@@ -17,6 +17,14 @@
 // | `geoMerge`     | Multiply audio score by geo-model probability.         |
 // | `customList`   | Keep only species whose scientific name is in the list.|
 //
+// ### Sound classes
+//
+// The audio model also has a few non-animal sound classes (engines, sirens,
+// music, …).  A siren has no range, so the geo-model has no output for it and
+// the three geo modes pass sound classes through unchanged.  Whether they are
+// reported at all is the user's choice (`SpeciesIgnoreSettings`), applied to
+// the scores before this filter runs.
+//
 // ### Score merging (geoMerge)
 //
 // When merging, the final confidence is:
@@ -42,7 +50,7 @@
 //
 // `g0` is **the floor of the abundant tier** at this location, taken from the
 // same [ExploreTierScale] the Explore screen and the spoken commonness hints
-// use.  That makes the behaviour rank-relative rather than absolute, so it
+// use, and limited to 0.90 ([_adaptiveNeutralCap]).  That makes the behaviour rank-relative rather than absolute, so it
 // travels between a species-rich tropical site and an Arctic one unchanged,
 // and it means the tier a user sees on an Explore card predicts how the filter
 // will treat that bird:
@@ -50,18 +58,22 @@
 // | Tier at this location | Roughly needs |
 // |-----------------------|---------------|
 // | abundant              | any score     |
-// | common                | ~0.55–0.70    |
-// | frequent              | ~0.70–0.82    |
-// | uncommon              | ~0.78–0.89    |
-// | scarce / rare         | ~0.83–0.92    |
+// | common                | up to 0.65    |
+// | frequent              | ~0.67–0.79    |
+// | uncommon              | ~0.80–0.86    |
+// | scarce / rare         | ~0.84–0.88    |
 // | not on the local list | ~0.92–0.97    |
+//
+// The ranges are narrow because the limit on `g0` takes effect at most
+// locations: the geo-model's abundant-tier floor is above 0.90 nearly
+// everywhere outside the species-richest tropics.
 //
 // The mode is therefore stricter than `geoExclude` for weak detections and far
 // more permissive for confident ones — the point being to cut false positives
 // from uncommon species without losing a genuinely clear recording of one.
 //
-// Calibrated against the shipped geo-model across 20 locations worldwide × 4
-// seasons; see `dev/adaptive_location_filter.md`.
+// Calibrated against the shipped geo-model (V4.0) across 18 locations
+// worldwide × 4 seasons; see `dev/adaptive_location_filter.md`.
 // =============================================================================
 
 import 'dart:math' as math;
@@ -121,20 +133,73 @@ abstract final class SpeciesFilter {
 
       case SpeciesFilterMode.geoExclude:
         if (geoScores == null) return detections;
-        return _excludeByGeo(detections, geoScores, geoThreshold);
+        return _applyToSpeciesOnly(
+          detections,
+          (species) => _excludeByGeo(species, geoScores, geoThreshold),
+        );
 
       case SpeciesFilterMode.geoAdaptive:
         if (geoScores == null) return detections;
-        return _adaptiveGeoFilter(detections, geoScores, confidenceThreshold);
+        return _applyToSpeciesOnly(
+          detections,
+          (species) =>
+              _adaptiveGeoFilter(species, geoScores, confidenceThreshold),
+        );
 
       case SpeciesFilterMode.geoMerge:
         if (geoScores == null) return detections;
-        return _mergeWithGeo(detections, geoScores, confidenceThreshold);
+        return _applyToSpeciesOnly(
+          detections,
+          (species) => _mergeWithGeo(species, geoScores, confidenceThreshold),
+        );
 
       case SpeciesFilterMode.customList:
         if (customSpecies == null || customSpecies.isEmpty) return detections;
         return _filterByCustomList(detections, customSpecies);
     }
+  }
+
+  /// Keep only detections of species the geo-model also knows.
+  ///
+  /// The app reports the intersection of both models whatever the filter
+  /// mode.  Sound classes are not species and have no geo-model output, so
+  /// they are kept.  A null [geoModelSpeciesNames] (geo-model not loaded)
+  /// keeps everything.
+  static List<Detection> restrictToGeoModelSpecies(
+    List<Detection> detections,
+    Set<String>? geoModelSpeciesNames,
+  ) {
+    if (geoModelSpeciesNames == null) return detections;
+    return detections
+        .where(
+          (d) =>
+              d.species.isSoundClass ||
+              geoModelSpeciesNames.contains(d.species.scientificName),
+        )
+        .toList();
+  }
+
+  /// Run a geo [filter] over the animal species in [detections] and leave the
+  /// sound classes as they are, keeping the result sorted by confidence.
+  static List<Detection> _applyToSpeciesOnly(
+    List<Detection> detections,
+    List<Detection> Function(List<Detection> species) filter,
+  ) {
+    final soundClasses = [
+      for (final d in detections)
+        if (d.species.isSoundClass) d,
+    ];
+    if (soundClasses.isEmpty) return filter(detections);
+
+    final result = [
+      ...filter([
+        for (final d in detections)
+          if (!d.species.isSoundClass) d,
+      ]),
+      ...soundClasses,
+    ];
+    result.sort((a, b) => b.confidence.compareTo(a.confidence));
+    return result;
   }
 
   // ---------------------------------------------------------------------------
@@ -162,9 +227,18 @@ abstract final class SpeciesFilter {
   /// vote further up the confidence range (stricter).  The single tuning knob.
   static const double _adaptiveShape = 1.1;
 
-  /// Clamp floor for logit inputs.  About 60% of geo-model outputs are exactly
-  /// zero and the smallest non-zero value is ~7e-9 (fp16 subnormal floor), so
-  /// this keeps exact zeros just below any real score instead of `-infinity`.
+  /// Upper limit for the neutral occurrence.  In well-surveyed regions a
+  /// tenth to a fifth of the local list scores above 0.9 and the
+  /// abundant-tier floor lands at 0.91–0.96, where a small difference in
+  /// score is a large step in log-odds.  Without the limit a resident at 0.92
+  /// is penalized against a floor of 0.95.  Scores above the limit all mean
+  /// "expected here" (on the V4 score curve, a species on about a sixth of
+  /// all checklists or more) and are never filtered.
+  static const double _adaptiveNeutralCap = 0.90;
+
+  /// Clamp floor for logit inputs.  About 70% of geo-model outputs are exactly
+  /// zero and the smallest non-zero value is ~3e-8 (float32 sigmoid), so this
+  /// keeps exact zeros just below any real score instead of `-infinity`.
   static const double _adaptiveEpsilon = 1e-9;
 
   /// Log-odds of [x], clamped away from 0 and 1.
@@ -177,7 +251,8 @@ abstract final class SpeciesFilter {
   /// [confidenceThreshold], leaving the reported confidence untouched.
   ///
   /// The neutral occurrence — the geo score that neither helps nor hurts — is
-  /// the abundant-tier floor for this location, so species above it are
+  /// the abundant-tier floor for this location, limited to
+  /// [_adaptiveNeutralCap], so species above it are
   /// boosted, species below it are penalised, and the penalty shrinks to
   /// nothing as confidence approaches [_adaptiveImmunity].
   static List<Detection> _adaptiveGeoFilter(
@@ -187,10 +262,12 @@ abstract final class SpeciesFilter {
   ) {
     // Rank-relative rather than absolute: the bar is set by how this species
     // ranks among the ones actually expected here, using the same scale the
-    // Explore screen shows.  Only ~300 of ~9800 scores clear the inclusion
+    // Explore screen shows.  Only a few hundred of ~10,000 scores clear the inclusion
     // threshold, so this is cheap enough to redo each inference cycle.
-    final neutralOccurrence = ExploreTierScale.fromGeoScores(geoScores)
-        .minRawFor(ExploreTier.abundant);
+    final neutralOccurrence = math.min(
+      ExploreTierScale.fromGeoScores(geoScores).minRawFor(ExploreTier.abundant),
+      _adaptiveNeutralCap,
+    );
 
     // The threshold is the pivot: at p == threshold a species needs exactly
     // `neutralOccurrence` to survive.  Clamping keeps it below the immunity

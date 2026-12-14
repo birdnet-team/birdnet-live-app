@@ -7,7 +7,8 @@
 // Captures:
 //   * App name + version + build number + package name (PackageInfo).
 //   * Readable device model and OS version, without a device ID.
-//   * Both ONNX model blocks from `assets/models/model_config.json`.
+//   * Both ONNX model blocks from `assets/models/model_config.json`, plus
+//     its taxonomy block (the version the exported BirdNET IDs refer to).
 //   * A curated snapshot of relevant SharedPreferences key/value pairs.
 //   * Session-level provenance (id, type, timestamps, observer, weather…)
 //     via `buildExportMetadata` in `session_export.dart`.
@@ -30,6 +31,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/constants/app_constants.dart';
 import '../live/live_session.dart';
 import 'export_device_info.dart';
+import 'services/share_export_config.dart';
 import 'session_export.dart';
 
 /// Builds the standard export metadata map for [session].
@@ -37,9 +39,14 @@ import 'session_export.dart';
 /// [speciesLocale] is the user's effective species locale at export time
 /// (e.g. `en`, `de`) and is recorded in the metadata so consumers know
 /// which language the `commonName` fields use.
+///
+/// [exportConfig] is what this export actually includes. The Share dialog
+/// and queued uploads can differ from the saved export preferences, so pass
+/// it whenever one is in play; without it the saved preferences are recorded.
 Future<Map<String, dynamic>> buildSessionExportMetadata(
   LiveSession session, {
   required String speciesLocale,
+  ShareExportConfig? exportConfig,
 }) async {
   String? appVersion;
   String? appBuildNumber;
@@ -55,6 +62,7 @@ Future<Map<String, dynamic>> buildSessionExportMetadata(
 
   Map<String, dynamic>? audioModel;
   Map<String, dynamic>? geoModel;
+  Map<String, dynamic>? taxonomy;
   try {
     final raw = await rootBundle.loadString(AppConstants.modelConfigAssetPath);
     final decoded = json.decode(raw) as Map<String, dynamic>;
@@ -62,6 +70,8 @@ Future<Map<String, dynamic>> buildSessionExportMetadata(
     if (am is Map) audioModel = Map<String, dynamic>.from(am);
     final gm = decoded['geoModel'];
     if (gm is Map) geoModel = Map<String, dynamic>.from(gm);
+    final tx = decoded['taxonomy'];
+    if (tx is Map) taxonomy = Map<String, dynamic>.from(tx);
   } catch (_) {
     /* non-fatal */
   }
@@ -73,6 +83,17 @@ Future<Map<String, dynamic>> buildSessionExportMetadata(
   } catch (_) {
     /* non-fatal */
   }
+  if (exportConfig != null) {
+    prefsMap = {
+      ...?prefsMap,
+      PrefKeys.exportSelection: [
+        for (final format in shareExportFormatOrder)
+          if (exportConfig.formats.contains(format)) format,
+      ].join(','),
+      PrefKeys.includeAudio: exportConfig.includeAudio,
+      PrefKeys.exportHtmlReport: exportConfig.includeHtmlReport,
+    };
+  }
 
   final deviceInfo = await exportDeviceInfo();
   return buildExportMetadata(
@@ -83,6 +104,7 @@ Future<Map<String, dynamic>> buildSessionExportMetadata(
     appPackageName: appPackageName,
     audioModel: audioModel,
     geoModel: geoModel,
+    taxonomy: taxonomy,
     prefs: prefsMap,
     speciesLocale: speciesLocale,
     session: session,

@@ -60,6 +60,8 @@ flutter test --coverage
 
 The tests in `integration_test/` run on a real device or emulator, need test fixtures pushed to the device, and take a long time. They are not required for a pull request; maintainers run them when a change needs it. Add focused unit or widget tests under `test/` instead.
 
+One exception: a change to a model or its tuning files in `assets/models/` makes `flutter test` fail until the [test set evaluation](docs/developer/test-set.md) has been run on Windows and its new baseline is part of the pull request. Say so in the pull request if you cannot run it; a maintainer will.
+
 ### Before You Open a Pull Request
 
 CI runs `flutter analyze`, `flutter test`, and a debug build on every pull request. Run these locally first:
@@ -106,11 +108,13 @@ App-wide infrastructure lives in `lib/core/`, shared models, providers, and widg
 
 BirdNET Live runs entirely on-device. Prefer a small, purpose-built solution over a third-party package that does much more than the task needs. Only propose a new package after checking that it neither accesses private user data nor communicates with the internet, and explain in the pull request why it is needed.
 
+Versions are locked: CI installs exactly what `pubspec.lock` lists and fails otherwise, so commit the lock file changes that belong to your pull request and nothing else. Package updates wait until a release has been public for 7 days. The full policy, including what to check before adding or updating a package, is in `docs/developer/dependencies.md`.
+
 ### Settings
 
 When you add or change a setting:
 
-1. Add or update its key in `PrefKeys` and the related provider and settings UI.
+1. Add or update its key in `PrefKeys` and the related provider and settings UI. For a tile on the Settings screen, also add its title to `_searchEntries` in `lib/features/settings/settings_screen.dart` (same section, same context conditions); a setting missing there still works but cannot be found by Settings search.
 2. Explain what it does and why someone would change it in `docs/user/settings.md`.
 3. Note the user-visible change in `CHANGELOG.md`.
 
@@ -132,7 +136,7 @@ BirdNET Live is translated in several places, and a language is only complete wh
 
 > **Do not stop at the ARB file.** The announcement templates are not in ARB (they are variant *lists*, which ARB cannot model — see `assets/announcements/README.md` for the reasoning and the full guide). A missing or incomplete template file falls back to English **silently**, so the app can look fully translated while the voice is not.
 
-Species common names and species descriptions are **not** translated in this repository. They come from the [BirdNET taxonomy](https://birdnet.cornell.edu/taxonomy/) and Wikipedia; maintainers bundle them. If a species name is wrong in your language, open an issue rather than editing `assets/models/taxonomy.csv`.
+Species common names and species descriptions are **not** translated in this repository. They come from the [BirdNET taxonomy](https://birdnet.tu-chemnitz.de/taxonomy/) and Wikipedia; maintainers bundle them. If a species name is wrong in your language, open an issue rather than editing `assets/models/taxonomy.csv`.
 
 ### Supported Locales
 
@@ -156,7 +160,7 @@ Keep to the register listed for the locale when you edit it.
 
 ### Translation Rules (UI strings)
 
-- Keep these terms in English in every locale: Point Count, Survey, Session, Live Mode, WAV, FLAC, CSV, JSON, GPX, Raven Selection Table, Smart, Gain. Colormap names (Viridis, Plasma, …) and model version strings stay as they are too. In descriptive prose a natural local term is fine.
+- Keep these terms in English in every locale: Point Count, Survey, Session, Live Mode, WAV, FLAC, CSV, JSON, GPX, Raven Selection Table, Smart. Colormap names (Viridis, Plasma, …) and model version strings stay as they are too. In descriptive prose a natural local term is fine.
 - Language names in the language picker are written in their own language ("Deutsch", "한국어").
 - Write taxonomically agnostic help text: "species" rather than "bird species", "animal sounds" rather than "birdsong".
 - Prefer gender-neutral wording where it is natural and idiomatic in the target language.
@@ -187,7 +191,7 @@ The bucket reference, commonness bins, and full conventions are in `assets/annou
 4. Run `flutter gen-l10n` and check its output: it lists any untranslated messages per locale, and there must be none. The generated `app_localizations*.dart` files are not committed.
 5. Run `flutter analyze`.
 6. Run focused tests when the string change affects behavior (for example plural/select logic). For announcement templates, run `flutter test test/features/announcements/` — it checks bucket and commonness coverage per locale and lints for gendered determiners before `{name}`.
-7. Manually check the changed screens in at least one non-English locale and look for overflow/truncation in both portrait and landscape. For announcements, hear them via **Settings → Announcements → Preview**.
+7. Manually check the changed screens in at least one non-English locale and look for overflow/truncation in both portrait and landscape. For announcements, hear them via **Settings → Playback & Announcements → Speak a sample**.
 
 ### Pull Request Checklist for Translation Changes
 
@@ -215,7 +219,7 @@ In the paths below, `<loc>` is the language code (for example `ko`). Keep every 
 | 5 | iOS strings | Add a `<loc>` entry to every key in `ios/Runner/InfoPlist.xcstrings` (app name and permission prompts) and `ios/Runner/Localizable.xcstrings` (Shortcuts/Siri action), and add `<loc>` to `knownRegions` in `ios/Runner.xcodeproj/project.pbxproj`. iOS uses Apple's codes, for example `zh-Hans` for `zh`. | Contributor (maintainers can do the project file) |
 | 6 | Announcement tests | Add `<loc>` to the locale lists in `test/features/announcements/templates_buckets_test.dart`, `templates_commonness_test.dart`, and `templates_gender_lint_test.dart`. If the language has articles or gendered demonstratives, list them in the gender-lint map. | Contributor |
 | 7 | Species-name lookup | If the taxonomy stores the language's species names under a different code than the app locale (Bokmål `nb` → `no`, Chinese `zh` → `zh-CN`), add the alias in `lib/shared/models/taxonomy_species.dart` with a test in `test/shared/models/taxonomy_species_test.dart`. If the language is missing from the species-language picker (`_speciesLanguages` in `settings_screen.dart`) but the taxonomy has names for it, add it there. | Contributor or maintainer |
-| 8 | Species descriptions | Build `assets/species_data/descriptions_<loc>.json.gz`, add `<loc>` to `SpeciesDescriptionService.availableLocales` (and its test), and add it to `DESCRIPTION_LOCALES` in the species bundle script. The script is maintainer tooling and not in the repository. | Maintainer |
+| 8 | Species descriptions | Build `assets/species_data/descriptions_<loc>.json.gz`, add `<loc>` to `SpeciesDescriptionService.availableLocales` (and its test), add it to `DESCRIPTION_LOCALES` in `tools/build_species_bundle.py`, translate the 16 sound class descriptions in `tools/sound_class_descriptions.json`, then rebuild the bundle (see `docs/developer/species-bundle.md`). | Maintainer |
 
 ### On the docs site
 

@@ -1,6 +1,6 @@
 # Polityka prywatności BirdNET Live
 
-**Ostatnia aktualizacja:** 29 października 2026 r.
+**Ostatnia aktualizacja:** 8 grudnia 2026 r.
 
 Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). Aplikacja jest rozwijana i oferowana przez **BirdNET-Team** (dalej **deweloper** lub **my**).
 
@@ -10,9 +10,11 @@ Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). 
 |---|---|
 | **Nazwa aplikacji** | BirdNET Live |
 | **Nazwa dewelopera** | BirdNET-Team |
-| **Kontakt w sprawach prywatności** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Pytania i wnioski** | [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) |
+| **Administrator danych** | Technische Universität Chemnitz, Straße der Nationen 62, 09111 Chemnitz, Niemcy |
+| **Inspektor ochrony danych TU Chemnitz** | [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de) · [tu-chemnitz.de/rektorat/dsb](https://www.tu-chemnitz.de/rektorat/dsb/) |
 
-BirdNET-Team udostępnia tę politykę we własnym imieniu. Wyjaśnia ona, jak BirdNET Live chroni i przetwarza dane osobowe.
+BirdNET Live rozwija BirdNET-Team; administratorem danych w rozumieniu RODO jest Technische Universität Chemnitz. Pytania dotyczące tej polityki i wnioski dotyczące Twoich danych wysyłaj na podany wyżej adres zespołu, który zespół czyta i na który odpowiada. Możesz też skontaktować się bezpośrednio z inspektorem ochrony danych TU Chemnitz.
 
 ## Przetwarzanie na urządzeniu
 
@@ -35,8 +37,10 @@ BirdNET-Team nie prowadzi zaplecza serwerowego aplikacji i nie otrzymuje za poś
 | Wyniki detekcji | Gatunki, pewność, znaczniki czasu | Lokalne pliki JSON sesji |
 | Współrzędne GPS | Geotagowanie detekcji, trasy Survey, przewidywania geomodelu | Lokalne pliki JSON sesji |
 | Metadane sesji | Historia sesji, przegląd, eksport | Lokalne pliki JSON sesji |
-| Migawka pogody (opcjonalnie) | Jednorazowy zapis temperatury, opadów, wiatru, zachmurzenia i kodu pogody na sesję, gdy **Zezwalaj na wyszukiwanie pogody** jest włączone | Lokalne pliki JSON sesji |
+| Migawka pogody (opcjonalnie) | Jednorazowy zapis temperatury, opadów, wiatru, zachmurzenia i kodu pogody na sesję, gdy **Zezwalaj na pobieranie pogody** jest włączone | Lokalne pliki JSON sesji |
 | Ustawienia aplikacji | Preferencje użytkownika | SharedPreferences |
+
+BirdNET Live nie jest objęty kopią zapasową Androida w chmurze. W iOS te lokalne dane są częścią Twojej kopii zapasowej iCloud, jeśli z niej korzystasz.
 
 ### Dołączone dane offline
 
@@ -50,13 +54,15 @@ Aplikacja może uzyskiwać dostęp do następujących zasobów zewnętrznych. Ka
 |-------|-----|--------------------|---------------------------|
 | Kafelki mapy (OpenStreetMap Foundation) | Mapa podkładowa dla wyboru lokalizacji, mapy na żywo Survey i mapy Session | **Ustawienia → Prywatność → Zezwalaj na kafelki mapy** | Współrzędne kafelka `(z, x, y)`, Twój adres IP jako część połączenia sieciowego i user-agent BirdNET Live |
 | Odwrotne geokodowanie (Nominatim fundacji OpenStreetMap Foundation) | Zamiana współrzędnych GPS na czytelną nazwę miejsca (np. „Berlin, Niemcy”) do wyświetlenia Session | **Ustawienia → Prywatność → Zezwalaj na wyszukiwanie nazw miejsc** | Szerokość/długość geograficzna Session, Twój adres IP jako część połączenia sieciowego i user-agent BirdNET Live |
-| Migawka pogody (OpenMeteo GmbH) | Jednorazowy zapis lokalnych warunków (temperatura, opady, wiatr, zachmurzenie, kod WMO) we współrzędnych nagrania i czasie zakończenia | **Ustawienia → Prywatność → Zezwalaj na wyszukiwanie pogody** | Szerokość/długość geograficzna i czas zakończenia Session, Twój adres IP jako część połączenia sieciowego i user-agent BirdNET Live |
+| Migawka pogody (OpenMeteo GmbH) | Jednorazowy zapis lokalnych warunków (temperatura, opady, wiatr, zachmurzenie, kod WMO) we współrzędnych nagrania i czasie zakończenia | **Ustawienia → Prywatność → Zezwalaj na pobieranie pogody** | Szerokość/długość geograficzna i czas zakończenia Session, Twój adres IP jako część połączenia sieciowego i user-agent BirdNET Live |
 
 Żądania kafelków mapy to żądania HTTPS GET do `tile.openstreetmap.org`. Współrzędne kafelka określają oglądany obszar mapy. Jak każde bezpośrednie żądanie internetowe ujawniają też dostawcy Twój adres IP.
 
 Żądania odwrotnego geokodowania wysyłają szerokość i długość geograficzną sesji do `nominatim.openstreetmap.org` przez HTTPS, wraz z user-agentem BirdNET Live zgodnie z [Zasadami korzystania z Nominatim](https://operations.osmfoundation.org/policies/nominatim/). Rozpoznana nazwa miejsca jest zapisywana lokalnie z sesją, więc każda sesja jest geokodowana tylko raz. Żadne żądanie nie jest wysyłane, jeśli sesja nie ma współrzędnych GPS lub urządzenie jest offline.
 
 Żądania pogody wysyłają szerokość/długość geograficzną sesji i znacznik czasu zakończenia do `api.open-meteo.com` przez HTTPS, wraz z user-agentem BirdNET Live. [Open-Meteo](https://open-meteo.com/) to bezpłatna usługa, która nie wymaga konta ani klucza API. Zwrócona migawka pogody jest zapisywana lokalnie z sesją, a także zapisywana w eksporcie JSON, bloku `metadata.json` sesji oraz raporcie HTML.
+
+Zapytania o nazwę miejsca i pogodę wysyłają współrzędne zaokrąglone do dwóch miejsc po przecinku (ok. 1 km); dokładna pozycja pozostaje na Twoim urządzeniu.
 
 **Przetwarzanie i przechowywanie przez strony trzecie:** BirdNET-Team nie obsługuje tych usług ani nie otrzymuje danych z ich żądań. OpenStreetMap Foundation może przetwarzać dane dostępu do sieci i szczegóły żądań zgodnie ze swoją [Polityką prywatności](https://osmfoundation.org/wiki/Privacy_Policy). Open-Meteo podaje, że logi bezpłatnego API mogą zawierać adresy IP i współrzędne geograficzne i są usuwane po 90 dniach; zobacz [Warunki i Prywatność](https://open-meteo.com/en/terms). Dostawcy mogą przetwarzać dane w innych krajach. Zwrócone wartości są zapisywane lokalnie w Session i trafiają do eksportu tylko wtedy, gdy go utworzysz.
 
@@ -80,9 +86,13 @@ Aplikacja używa lokalizacji GPS do:
 
 Dane GPS są przechowywane lokalnie i dołączane do eksportów tylko wtedy, gdy jawnie udostępnisz lub wyeksportujesz sesję. Dostęp do lokalizacji wymaga Twojej zgody i można go cofnąć w dowolnym momencie w ustawieniach systemu.
 
+Jeśli zezwolisz na dostęp do lokalizacji przez cały czas, aplikacja podczas trybu Survey rejestruje Twoją pozycję także przy wyłączonym ekranie lub w tle. Ta trasa jest przechowywana lokalnie, tak jak wszystkie inne dane lokalizacji.
+
 ## Eksport danych
 
-Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksportuj → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej).
+Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej). Eksporty i przesyłane pliki podają też model urządzenia, wersję systemu operacyjnego i wersję aplikacji.
+
+Raport HTML po otwarciu w przeglądarce nie łączy się z żadnym serwerem. Najpierw pyta o zgodę; dopiero po niej wczytuje zdjęcia gatunków z `birdnet.cornell.edu`, a jeśli zawiera mapę — także bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają wtedy adres IP osoby, która otworzyła raport; serwer BirdNET poznaje ponadto pokazane w nim gatunki. Przeglądarka może zapamiętać odpowiedź dla kolejnych raportów. Bez połączenia z internetem raport nie pokazuje zdjęć ani mapy.
 
 ## Miejsca docelowe przesyłania
 
@@ -96,6 +106,12 @@ Miejsca docelowe są prowadzone przez organizatorów projektów, nie przez BirdN
 
 Pojedyncze sesje i ich nagrania można usunąć z Biblioteki sesji. Aby z poziomu aplikacji wymazać lokalne sesje, nagrania, notatki głosowe, niestandardowe listy gatunków, preferencje i pamięci podręczne BirdNET Live, użyj **Ustawienia → Strefa zagrożenia → Wyczyść wszystkie dane**. Możesz też wyczyścić pamięć aplikacji BirdNET Live w ustawieniach systemu operacyjnego lub odinstalować aplikację.
 
+## Podstawa prawna i Twoje prawa
+
+BirdNET-Team nie otrzymuje za pośrednictwem aplikacji żadnych danych osobowych, nie przechowuje więc o Tobie niczego, co mógłby udostępnić, sprostować lub usunąć; dane pozostają na Twoim urządzeniu, pod Twoją kontrolą. Opcjonalne zapytania opisane w części **Zasoby zewnętrzne** oraz przesyłanie do miejsca docelowego odbywają się wyłącznie za Twoją zgodą (art. 6 ust. 1 lit. a RODO). Możesz ją wycofać w dowolnej chwili, wyłączając funkcję lub usuwając miejsce docelowe; nie wpływa to na wcześniejsze przetwarzanie.
+
+Na podstawie RODO masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych oraz sprzeciwu. Aby skorzystać z tych praw, napisz na adres zespołu; możesz też skontaktować się z inspektorem ochrony danych. W sprawie danych już wysłanych do usługi zewnętrznej lub miejsca docelowego skontaktuj się z tym dostawcą lub organizatorem projektu. Możesz też wnieść skargę do organu nadzorczego ds. ochrony danych, na przykład do [Saksońskiej Pełnomocniczki ds. Ochrony Danych i Przejrzystości](https://www.datenschutz.sachsen.de/).
+
 ## Kontakt
 
-W sprawach dotyczących prywatności: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu)
+Pytania i wnioski: [ccb-birdnet@cornell.edu](mailto:ccb-birdnet@cornell.edu) · Inspektor ochrony danych TU Chemnitz: [datenschutzbeauftragter@tu-chemnitz.de](mailto:datenschutzbeauftragter@tu-chemnitz.de)
