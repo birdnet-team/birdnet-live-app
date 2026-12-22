@@ -297,20 +297,31 @@ class AruRunner {
 
   Future<void> _syncDetectionsFromInference() async {
     final liveController = _ref.read(liveControllerProvider);
-    await _syncDetections(liveController.sessionDetections);
+    await _syncDetections(
+      liveController.sessionDetections,
+      liveController.lastScoredWindow,
+    );
   }
 
-  Future<void> _syncDetections(List<DetectionRecord> detections) async {
+  /// Queue a sync of [detections]. [window] is the analysis window behind
+  /// them, taken now because the round may run after later windows arrived.
+  Future<void> _syncDetections(
+    List<DetectionRecord> detections,
+    ScoredWindow? window,
+  ) async {
     final snapshot = List<DetectionRecord>.of(detections);
     final previous = _syncDetectionsTail.catchError((_) {});
-    final next = previous.then((_) => _syncDetectionsNow(snapshot));
+    final next = previous.then((_) => _syncDetectionsNow(snapshot, window));
     _syncDetectionsTail = next.catchError((_) {});
     await next;
   }
 
-  Future<void> _syncDetectionsNow(List<DetectionRecord> detections) async {
+  Future<void> _syncDetectionsNow(
+    List<DetectionRecord> detections,
+    ScoredWindow? window,
+  ) async {
     final controller = _ref.read(aruControllerProvider);
-    await controller.syncDetections(detections);
+    await controller.syncDetections(detections, window: window);
     if (!_running) return;
     _ref.read(aruSessionProvider.notifier).state = controller.session;
     _bumpSessionRevision();
@@ -433,9 +444,10 @@ class AruRunner {
     }
 
     await _syncDetectionsFromInference();
+    final window = controller.lastScoredWindow;
     final completedSession = await controller.finalizeSession();
     if (completedSession != null) {
-      await _syncDetections(completedSession.detections);
+      await _syncDetections(completedSession.detections, window);
     }
     _aruInferenceActive = false;
   }

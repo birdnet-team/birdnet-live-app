@@ -28,6 +28,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:birdnet_live/features/aru/aru_controller.dart';
 import 'package:birdnet_live/features/history/session_repository.dart';
 import 'package:birdnet_live/features/live/live_session.dart';
+import 'package:birdnet_live/features/recording/recording_service.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -194,6 +195,7 @@ void main() {
     Future<Map<DetectionRecord, String>> saveClips(
       LiveSession session,
       List<DetectionRecord> records,
+      ScoredWindow? window,
     ) async {
       final written = <DetectionRecord, String>{};
       for (final record in records) {

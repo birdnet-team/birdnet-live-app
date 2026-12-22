@@ -591,11 +591,14 @@ void main() {
       if (tmp.existsSync()) await tmp.delete(recursive: true);
     });
 
-    Future<RecordingService> serviceFor(RingBuffer ringBuffer) async {
+    Future<RecordingService> serviceFor(
+      RingBuffer ringBuffer, {
+      int clipContextSeconds = 0,
+    }) async {
       final service = RecordingService(
         ringBuffer: ringBuffer,
         sampleRate: 1000,
-        clipContextSeconds: 0,
+        clipContextSeconds: clipContextSeconds,
         windowSeconds: 1,
       );
       await service.startRecording(
@@ -627,6 +630,65 @@ void main() {
       expect(anchored.keys, ['anchored']);
       expect(File(anchored['anchored']!).existsSync(), isTrue);
       expect(newest, isEmpty);
+    });
+
+    test('a late round does not wait for post-roll it already has', () async {
+      final ringBuffer = RingBuffer(capacity: 20000);
+      final service = await serviceFor(ringBuffer, clipContextSeconds: 5);
+      _writeTone(ringBuffer, 12000);
+
+      final elapsed = Stopwatch()..start();
+      final written = await service.saveDetectionClips(
+        clipNames: ['late'],
+        windowEndSample: 6000,
+      );
+
+      expect(File(written['late']!).existsSync(), isTrue);
+      expect(elapsed.elapsed, lessThan(const Duration(seconds: 4)));
+    });
+
+    test('the clip is cut as soon as its post-roll arrives', () async {
+      final ringBuffer = RingBuffer(capacity: 20000);
+      final service = await serviceFor(ringBuffer, clipContextSeconds: 5);
+      _writeTone(ringBuffer, 8000);
+
+      var done = false;
+      final pending = service
+          .saveDetectionClips(clipNames: ['prompt'], windowEndSample: 6000)
+          .whenComplete(() => done = true);
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      expect(done, isFalse, reason: 'three seconds of post-roll are missing');
+
+      final elapsed = Stopwatch()..start();
+      _writeTone(ringBuffer, 3000);
+      expect(File((await pending)['prompt']!).existsSync(), isTrue);
+      expect(elapsed.elapsed, lessThan(const Duration(seconds: 4)));
+    });
+
+    test('a last chunk that arrives late does not cost the clip', () async {
+      final ringBuffer = RingBuffer(capacity: 10000);
+      final service = await serviceFor(ringBuffer, clipContextSeconds: 1);
+      _writeTone(ringBuffer, 3900);
+
+      final pending = service.saveDetectionClips(
+        clipNames: ['late-chunk'],
+        windowEndSample: 3000,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 1300));
+      _writeTone(ringBuffer, 100);
+      expect(File((await pending)['late-chunk']!).existsSync(), isTrue);
+    });
+
+    test('gives up when the post-roll never arrives', () async {
+      final ringBuffer = RingBuffer(capacity: 10000);
+      final service = await serviceFor(ringBuffer, clipContextSeconds: 1);
+      _writeTone(ringBuffer, 3000);
+
+      final written = await service.saveDetectionClips(
+        clipNames: ['stalled'],
+        windowEndSample: 3000,
+      );
+      expect(written, isEmpty);
     });
 
     test('writes nothing once the analyzed window is gone', () async {

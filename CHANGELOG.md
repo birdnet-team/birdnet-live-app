@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
 - **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
 - iOS: the app no longer declares camera and photo library access it never used.
+- ARU detection clips always contain the call that triggered them. When several species started calling within seconds, a clip could be cut too late and miss it.
 
 ## [1.4.0] - 2026-12-01
 
