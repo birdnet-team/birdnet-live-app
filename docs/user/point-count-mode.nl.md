@@ -51,7 +51,7 @@ De wizard onthoudt de instellingen en de locatiekeuze van de laatst gestarte Poi
 
 De knop :app-helpOutline: naast elke instelling legt het effect uit. De duurkeuze :app-timerRounded: en de locatiekiezer hebben in de eerste stap dezelfde helpknop.
 
-Kies **Volledig** voor doorlopende audio (standaard), **Fragmenten** voor een fragment van elke gedetecteerde roep of zang, of **Uit** om geen audio op te slaan. Deze keuze staat los van de opname-instelling van Live Mode en wordt onthouden voor de volgende Point Count. Fragmenten gebruiken dezelfde selectie van het venster met de hoogste score en dezelfde context als Live Mode, zonder uitdunning op basis van locatie. Bij **Fragmenten** bepaalt **Fragmentcontext** hoeveel seconden vóór en na elk geanalyseerd venster blijven behouden; dit werkt ook de context van Live Mode bij.
+Kies **Volledig** voor doorlopende audio, **Fragmenten** voor een fragment van elke gedetecteerde roep of zang (standaard), of **Uit** om geen audio op te slaan. Deze keuze staat los van de opname-instelling van Live Mode en wordt onthouden voor de volgende Point Count. Fragmenten gebruiken dezelfde selectie van het venster met de hoogste score en dezelfde context als Live Mode, zonder uitdunning op basis van locatie. Bij **Fragmenten** bepaalt **Fragmentcontext** hoeveel seconden vóór en na elk geanalyseerd venster blijven behouden; dit werkt ook de context van Live Mode bij.
 
 ### 3. Veldtips
 

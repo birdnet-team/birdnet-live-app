@@ -52,7 +52,7 @@ Der Assistent merkt sich die Einstellungen und die Standortwahl des zuletzt gest
 
 Die Schaltfläche :app-helpOutline: neben jedem Element erklärt dessen Wirkung. Die Dauerauswahl :app-timerRounded: und die Standortauswahl haben im ersten Schritt dieselbe Hilfeschaltfläche.
 
-Wählen Sie **Vollständig**, um durchgehend Audio zu speichern (Standard), **Clips** für einen Clip je erkannter Lautäußerung oder **Aus**, um kein Audio zu speichern. Diese Auswahl ist unabhängig von der Aufnahmeeinstellung des Live Mode und wird für den nächsten Point Count gespeichert. Clips verwenden dieselbe Auswahl des Spitzenfensters und denselben Clip-Kontext wie Live Mode, ohne standortabhängige Ausdünnung. Bei **Clips** legt der Schieberegler **Clip-Kontext** fest, wie viele Sekunden vor und nach jedem analysierten Fenster erhalten bleiben; er aktualisiert auch den Clip-Kontext des Live Mode.
+Wählen Sie **Vollständig**, um durchgehend Audio zu speichern, **Clips** für einen Clip je erkannter Lautäußerung (Standard) oder **Aus**, um kein Audio zu speichern. Diese Auswahl ist unabhängig von der Aufnahmeeinstellung des Live Mode und wird für den nächsten Point Count gespeichert. Clips verwenden dieselbe Auswahl des Spitzenfensters und denselben Clip-Kontext wie Live Mode, ohne standortabhängige Ausdünnung. Bei **Clips** legt der Schieberegler **Clip-Kontext** fest, wie viele Sekunden vor und nach jedem analysierten Fenster erhalten bleiben; er aktualisiert auch den Clip-Kontext des Live Mode.
 
 ### 3. Feldtipps
 

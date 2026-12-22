@@ -100,7 +100,7 @@ Recorta el contenido de baja frecuencia antes de la inferencia mediante un filtr
 
 ### Modo de grabación
 
-Este ajuste controla Live Mode. Point Count tiene su propia opción de grabación en el paso de ajustes de análisis; los nuevos conteos usan **Completa** de forma predeterminada. Survey también tiene una opción independiente en su configuración.
+Este ajuste controla Live Mode. Point Count tiene su propia opción de grabación en el paso de ajustes de análisis; los nuevos conteos usan **Solo clips** de forma predeterminada. Survey también tiene una opción independiente en su configuración.
 
 - **Completo** — guardar toda la grabación
 - **Solo detecciones** — guardar fragmentos alrededor de las detecciones
@@ -108,7 +108,7 @@ Este ajuste controla Live Mode. Point Count tiene su propia opción de grabació
 
 ### Contexto del clip
 
-Cuando **Solo detecciones** está activo, la aplicación muestra un único control **Contexto del clip** (0–5 s) que fija cuánto audio se conserva a **ambos lados** de cada detección. Point Count usa este mismo valor al seleccionar **Solo clips** en su configuración y permite cambiarlo allí. Cada fragmento dura `ventana de análisis + 2 × contexto del fragmento`, así que con una ventana de análisis de 3 s y el contexto predeterminado de 1 s el fragmento guardado es de 5 s. Con un contexto de 2 s se obtiene un fragmento de 7 s (2 s previos + 3 s de audio analizado + 2 s posteriores). Los valores mayores te dan más margen para la inspección visual o para herramientas de revisión externas a costa de espacio en disco; 0 guarda solo la ventana analizada.
+Cuando **Solo detecciones** está activo, la aplicación muestra un único control **Contexto del clip** (0–5 s) que fija cuánto audio se conserva a **ambos lados** de cada detección. Point Count usa este mismo valor al seleccionar **Solo clips** en su configuración y permite cambiarlo allí. Cada fragmento dura `ventana de análisis + 2 × contexto del fragmento`, así que con una ventana de análisis de 3 s y el contexto predeterminado de 2 s el fragmento guardado es de 7 s (2 s previos + 3 s de audio analizado + 2 s posteriores). Con un contexto de 1 s se obtiene un fragmento de 5 s. Los valores mayores te dan más margen para la inspección visual o para herramientas de revisión externas a costa de espacio en disco; 0 guarda solo la ventana analizada.
 
 ### Formato de grabación
 
@@ -318,7 +318,7 @@ Las descargas de mapas sin conexión están ocultas por ahora mientras BirdNET L
 ### Filtro de especies
 
 - **Desactivado** — sin filtrado geográfico
-- **Filtro geográfico** — excluir especies por debajo del umbral geográfico
+- **Filtro geográfico** (predeterminado) — excluir especies por debajo del umbral geográfico
 - **Filtro geográfico adaptativo** — exigir más confianza cuanto menos común sea la especie aquí
 - **Ponderación geográfica** — usar el geomodelo como señal de ponderación adicional
 
@@ -328,7 +328,7 @@ Aparece cuando está activo **Filtro geográfico** o **Ponderación geográfica*
 
 ### Cómo decide el filtro adaptativo
 
-Gradúa la exigencia según lo común que sea una especie en tu ubicación, con los mismos niveles de abundancia que ves en la pantalla **Explorar**. Las especies del nivel *Abundante* no se filtran nunca; por debajo, la puntuación de detección necesaria sube de forma continua, y las especies que ni siquiera están en la lista local necesitan alrededor de 0,92 o más. Todo lo que puntúe 0,99 o más se conserva, diga lo que diga el geomodelo. Tampoco se filtran las especies a las que el geomodelo da 0,9 o más. Este filtro es el predeterminado.
+Gradúa la exigencia según lo común que sea una especie en tu ubicación, con los mismos niveles de abundancia que ves en la pantalla **Explorar**. Las especies del nivel *Abundante* no se filtran nunca; por debajo, la puntuación de detección necesaria sube de forma continua, y las especies que ni siquiera están en la lista local necesitan alrededor de 0,92 o más. Todo lo que puntúe 0,99 o más se conserva, diga lo que diga el geomodelo. Tampoco se filtran las especies a las que el geomodelo da 0,9 o más.
 
 | Nivel en tu ubicación | Puntuación de detección necesaria |
 |---|---|

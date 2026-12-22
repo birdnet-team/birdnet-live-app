@@ -41,7 +41,7 @@ O assistente lembra as configurações e a opção de localização do último P
 
 O botão :app-helpOutline: ao lado de cada controle explica seu efeito. O controle de duração :app-timerRounded: e o seletor de localização têm o mesmo botão de ajuda na primeira etapa.
 
-Escolha **Completa** para salvar áudio contínuo (padrão), **Clipes** para salvar um trecho de cada vocalização detectada ou **Desativada** para não salvar áudio. Essa escolha é independente da gravação do Live Mode e é lembrada para o próximo Point Count. Os trechos usam a mesma seleção da janela com maior pontuação e o mesmo contexto do Live Mode, sem redução baseada na localização. Com **Clipes**, o controle **Contexto do clipe** define os segundos preservados antes e depois de cada janela analisada; também atualiza o contexto do Live Mode.
+Escolha **Completa** para salvar áudio contínuo, **Clipes** para salvar um trecho de cada vocalização detectada (padrão) ou **Desativada** para não salvar áudio. Essa escolha é independente da gravação do Live Mode e é lembrada para o próximo Point Count. Os trechos usam a mesma seleção da janela com maior pontuação e o mesmo contexto do Live Mode, sem redução baseada na localização. Com **Clipes**, o controle **Contexto do clipe** define os segundos preservados antes e depois de cada janela analisada; também atualiza o contexto do Live Mode.
 
 ### 3. Dicas de campo
 

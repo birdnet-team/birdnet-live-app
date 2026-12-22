@@ -41,7 +41,7 @@ Průvodce si pamatuje nastavení a volbu polohy posledního spuštěného Point 
 
 Tlačítko :app-helpOutline: vedle každého ovládacího prvku vysvětluje jeho účinek. Ovládání délky :app-timerRounded: a výběr polohy mají v prvním kroku stejné tlačítko nápovědy.
 
-Vyberte **Úplné** pro nepřetržité nahrávání (výchozí), **Jen klipy** pro klip každého detekovaného hlasového projevu nebo **Vypnuto**, pokud nechcete ukládat zvuk. Volba je nezávislá na nahrávání v Live Mode a pamatuje se pro příští Point Count. Klipy používají stejný výběr okna s nejvyšším skóre a kontext jako Live Mode, bez omezení podle polohy. Při volbě **Jen klipy** posuvník **Kontext klipu** určuje počet sekund zachovaných před a po každém analyzovaném okně; aktualizuje také kontext klipů v Live Mode.
+Vyberte **Úplné** pro nepřetržité nahrávání, **Jen klipy** pro klip každého detekovaného hlasového projevu (výchozí) nebo **Vypnuto**, pokud nechcete ukládat zvuk. Volba je nezávislá na nahrávání v Live Mode a pamatuje se pro příští Point Count. Klipy používají stejný výběr okna s nejvyšším skóre a kontext jako Live Mode, bez omezení podle polohy. Při volbě **Jen klipy** posuvník **Kontext klipu** určuje počet sekund zachovaných před a po každém analyzovaném okně; aktualizuje také kontext klipů v Live Mode.
 
 ### 3. Terénní tipy
 

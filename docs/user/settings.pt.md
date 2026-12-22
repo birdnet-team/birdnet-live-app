@@ -100,7 +100,7 @@ Corta o conteúdo de baixa frequência antes da inferência usando um filtro But
 
 ### Modo de gravação
 
-Esta configuração controla o Live Mode. O Point Count tem sua própria opção de gravação na etapa de configurações de análise; novas contagens usam **Completa** por padrão. O Survey também tem uma opção separada na configuração.
+Esta configuração controla o Live Mode. O Point Count tem sua própria opção de gravação na etapa de configurações de análise; novas contagens usam **Clipes** por padrão. O Survey também tem uma opção separada na configuração.
 
 - **Completo** — salvar a gravação inteira
 - **Apenas detecções** — salvar trechos ao redor das detecções
@@ -108,7 +108,7 @@ Esta configuração controla o Live Mode. O Point Count tem sua própria opção
 
 ### Contexto do clipe
 
-Quando **Apenas detecções** está ativo, o aplicativo mostra um único controle **Contexto do clipe** (0–5 s) que define quanto áudio é preservado em **ambos os lados** de cada detecção. Point Count usa esse mesmo valor ao selecionar **Clipes** na configuração e permite alterá-lo ali. Cada trecho dura `janela de análise + 2 × contexto do trecho`, então com uma janela de análise de 3 s e o contexto padrão de 1 s o trecho salvo tem 5 s. Definir o contexto em 2 s resulta em um trecho de 7 s (2 s antes + 3 s de áudio analisado + 2 s depois). Valores maiores dão mais margem para inspeção visual ou ferramentas externas de revisão ao custo de espaço em disco; 0 salva apenas a janela analisada.
+Quando **Apenas detecções** está ativo, o aplicativo mostra um único controle **Contexto do clipe** (0–5 s) que define quanto áudio é preservado em **ambos os lados** de cada detecção. Point Count usa esse mesmo valor ao selecionar **Clipes** na configuração e permite alterá-lo ali. Cada trecho dura `janela de análise + 2 × contexto do trecho`, então com uma janela de análise de 3 s e o contexto padrão de 2 s o trecho salvo tem 7 s (2 s antes + 3 s de áudio analisado + 2 s depois). Definir o contexto em 1 s resulta em um trecho de 5 s. Valores maiores dão mais margem para inspeção visual ou ferramentas externas de revisão ao custo de espaço em disco; 0 salva apenas a janela analisada.
 
 ### Formato de gravação
 
@@ -316,7 +316,7 @@ Os downloads de mapas offline estão ocultos por enquanto, enquanto o BirdNET Li
 ### Filtro de espécies
 
 - **Desativado** — sem filtragem geográfica
-- **Filtro geográfico** — excluir espécies abaixo do limiar geográfico
+- **Filtro geográfico** (padrão) — excluir espécies abaixo do limiar geográfico
 - **Filtro geográfico adaptativo** — exigir mais confiança quanto menos comum for a espécie aqui
 - **Ponderação geográfica** — usar o geomodelo como sinal de ponderação adicional
 
@@ -326,7 +326,7 @@ Aparece quando **Filtro geográfico** ou **Ponderação geográfica** está ativ
 
 ### Como o filtro adaptativo decide
 
-Gradua a exigência conforme a frequência de uma espécie na sua localização, usando os mesmos níveis de abundância que você vê na tela **Explorar**. As espécies do nível *Abundante* nunca são filtradas; abaixo disso a pontuação de detecção necessária sobe de forma contínua, e as espécies que nem constam na lista local precisam de cerca de 0,92 ou mais. Tudo o que atinge 0,99 é mantido, independentemente do que o geomodelo indique. Também nunca são filtradas as espécies às quais o geomodelo atribui 0,9 ou mais. Este filtro é a configuração padrão.
+Gradua a exigência conforme a frequência de uma espécie na sua localização, usando os mesmos níveis de abundância que você vê na tela **Explorar**. As espécies do nível *Abundante* nunca são filtradas; abaixo disso a pontuação de detecção necessária sobe de forma contínua, e as espécies que nem constam na lista local precisam de cerca de 0,92 ou mais. Tudo o que atinge 0,99 é mantido, independentemente do que o geomodelo indique. Também nunca são filtradas as espécies às quais o geomodelo atribui 0,9 ou mais.
 
 | Nível na sua localização | Pontuação de detecção necessária |
 |---|---|

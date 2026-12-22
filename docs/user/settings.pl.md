@@ -100,7 +100,7 @@ Odcina niskie częstotliwości przed analizą za pomocą filtru Butterwortha 24 
 
 ### Tryb nagrywania
 
-To ustawienie dotyczy Live Mode. Point Count ma osobny wybór nagrywania w kroku ustawień analizy; nowe liczenia domyślnie używają opcji **Pełne**. Survey także ma osobny wybór w konfiguracji.
+To ustawienie dotyczy Live Mode. Point Count ma osobny wybór nagrywania w kroku ustawień analizy; nowe liczenia domyślnie używają opcji **Klipy**. Survey także ma osobny wybór w konfiguracji.
 
 - **Pełny** — zapisz całe nagranie
 - **Tylko wykrycia** — zapisz klipy wokół wykryć
@@ -108,7 +108,7 @@ To ustawienie dotyczy Live Mode. Point Count ma osobny wybór nagrywania w kroku
 
 ### Kontekst klipu
 
-Gdy aktywne jest **Tylko wykrycia**, aplikacja pokazuje jeden suwak **Kontekst klipu** (0–5 s), który ustala, ile dźwięku zostaje zachowane po **obu stronach** każdego wykrycia. Point Count używa tej samej wartości przy wyborze **Klipy** w konfiguracji i pozwala ją tam zmienić. Każdy klip trwa `okno analizy + 2 × kontekst klipu`, więc przy oknie analizy 3 s i domyślnym kontekście 1 s zapisany klip ma 5 s. Ustawienie kontekstu na 2 s daje klip 7 s (2 s przed + 3 s analizowanego dźwięku + 2 s po). Większe wartości dają więcej miejsca na oględziny wzrokowe lub zewnętrzne narzędzia oceny kosztem miejsca na dysku; wartość 0 zapisuje wyłącznie samo analizowane okno.
+Gdy aktywne jest **Tylko wykrycia**, aplikacja pokazuje jeden suwak **Kontekst klipu** (0–5 s), który ustala, ile dźwięku zostaje zachowane po **obu stronach** każdego wykrycia. Point Count używa tej samej wartości przy wyborze **Klipy** w konfiguracji i pozwala ją tam zmienić. Każdy klip trwa `okno analizy + 2 × kontekst klipu`, więc przy oknie analizy 3 s i domyślnym kontekście 2 s zapisany klip ma 7 s (2 s przed + 3 s analizowanego dźwięku + 2 s po). Ustawienie kontekstu na 1 s daje klip 5 s. Większe wartości dają więcej miejsca na oględziny wzrokowe lub zewnętrzne narzędzia oceny kosztem miejsca na dysku; wartość 0 zapisuje wyłącznie samo analizowane okno.
 
 ### Format nagrania
 
@@ -315,7 +315,7 @@ Pobieranie map offline jest obecnie ukryte, dopóki BirdNET Live korzysta z publ
 ### Filtr gatunków
 
 - **Wyłączony** — bez filtrowania geograficznego
-- **Filtr lokalizacji** — wyklucza gatunki poniżej progu geograficznego
+- **Filtr lokalizacji** (domyślny) — wyklucza gatunki poniżej progu geograficznego
 - **Adaptacyjny filtr lokalizacji** — wymaga tym większej pewności, im rzadszy jest tu gatunek
 - **Ważenie według lokalizacji** — używa geomodelu jako dodatkowego sygnału ważącego
 
@@ -325,7 +325,7 @@ Pojawia się, gdy aktywny jest **Filtr lokalizacji** lub **Ważenie według loka
 
 ### Jak decyduje filtr adaptacyjny
 
-Stopniuje wymagania według tego, jak pospolity jest gatunek w Twojej lokalizacji, korzystając z tych samych poziomów liczebności, które widzisz na ekranie **Odkrywaj**. Gatunki z poziomu *Liczny* nie są filtrowane nigdy; poniżej wymagany wynik wykrycia stale rośnie, a gatunki, których w ogóle nie ma na miejscowej liście, potrzebują około 0,92 lub więcej. Wszystko od 0,99 wzwyż zostaje niezależnie od tego, co mówi geomodel. Nie są też filtrowane gatunki, którym geomodel przyznaje 0,9 lub więcej. Ten filtr jest ustawieniem domyślnym.
+Stopniuje wymagania według tego, jak pospolity jest gatunek w Twojej lokalizacji, korzystając z tych samych poziomów liczebności, które widzisz na ekranie **Odkrywaj**. Gatunki z poziomu *Liczny* nie są filtrowane nigdy; poniżej wymagany wynik wykrycia stale rośnie, a gatunki, których w ogóle nie ma na miejscowej liście, potrzebują około 0,92 lub więcej. Wszystko od 0,99 wzwyż zostaje niezależnie od tego, co mówi geomodel. Nie są też filtrowane gatunki, którym geomodel przyznaje 0,9 lub więcej.
 
 | Poziom w Twojej lokalizacji | Wymagany wynik wykrycia |
 |---|---|

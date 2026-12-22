@@ -100,7 +100,7 @@ Snijdt laagfrequente inhoud weg vóór de inferentie met een Butterworth-filter 
 
 ### Opnamemodus
 
-Deze instelling regelt Live Mode. Point Count heeft een eigen opnamekeuze bij de analyse-instellingen; nieuwe tellingen gebruiken standaard **Volledig**. Survey heeft ook een aparte opnamekeuze in de wizard.
+Deze instelling regelt Live Mode. Point Count heeft een eigen opnamekeuze bij de analyse-instellingen; nieuwe tellingen gebruiken standaard **Fragmenten**. Survey heeft ook een aparte opnamekeuze in de wizard.
 
 - **Volledig** — de hele opname bewaren
 - **Alleen detecties** — fragmenten rond detecties bewaren
@@ -108,7 +108,7 @@ Deze instelling regelt Live Mode. Point Count heeft een eigen opnamekeuze bij de
 
 ### Fragmentcontext
 
-Is **Alleen detecties** actief, dan toont de app één schuifregelaar **Fragmentcontext** (0–5 s) die bepaalt hoeveel audio er aan **beide zijden** van elke detectie bewaard blijft. Point Count gebruikt dezelfde waarde als je **Fragmenten** kiest in de wizard en kan haar daar wijzigen. Elk fragment duurt `analysevenster + 2 × fragmentcontext`, dus met een analysevenster van 3 s en de standaardcontext van 1 s is het bewaarde fragment 5 s. Zet je de context op 2 s, dan levert dat een fragment van 7 s op (2 s aanloop + 3 s geanalyseerde audio + 2 s uitloop). Grotere waarden geven je meer ruimte voor visuele inspectie of externe controlegereedschappen, ten koste van schijfruimte; 0 bewaart alleen het geanalyseerde venster zelf.
+Is **Alleen detecties** actief, dan toont de app één schuifregelaar **Fragmentcontext** (0–5 s) die bepaalt hoeveel audio er aan **beide zijden** van elke detectie bewaard blijft. Point Count gebruikt dezelfde waarde als je **Fragmenten** kiest in de wizard en kan haar daar wijzigen. Elk fragment duurt `analysevenster + 2 × fragmentcontext`, dus met een analysevenster van 3 s en de standaardcontext van 2 s is het bewaarde fragment 7 s (2 s aanloop + 3 s geanalyseerde audio + 2 s uitloop). Zet je de context op 1 s, dan levert dat een fragment van 5 s op. Grotere waarden geven je meer ruimte voor visuele inspectie of externe controlegereedschappen, ten koste van schijfruimte; 0 bewaart alleen het geanalyseerde venster zelf.
 
 ### Opnameformaat
 
@@ -317,7 +317,7 @@ Het downloaden van offline kaarten is momenteel verborgen zolang BirdNET Live de
 ### Soortenfilter
 
 - **Uit** — geen geografische filtering
-- **Locatiefilter** — soorten uitsluiten die onder de geografische drempel vallen
+- **Locatiefilter** (standaard) — soorten uitsluiten die onder de geografische drempel vallen
 - **Adaptief locatiefilter** — meer zekerheid vragen naarmate een soort hier zeldzamer is
 - **Locatieweging** — het geomodel als extra wegingssignaal gebruiken
 
@@ -327,7 +327,7 @@ Verschijnt wanneer **Locatiefilter** of **Locatieweging** actief is. Het adaptie
 
 ### Hoe het adaptieve filter beslist
 
-Het schaalt de eis met hoe algemeen een soort op jouw locatie is, met dezelfde talrijkheidsniveaus als op het scherm **Ontdekken**. Soorten in het niveau *Talrijk* worden nooit gefilterd; daaronder loopt de vereiste detectiescore gestaag op, en soorten die helemaal niet op de plaatselijke lijst staan hebben ongeveer 0,92 of meer nodig. Alles vanaf 0,99 blijft staan, wat het locatiemodel er ook van vindt. Ook soorten die het locatiemodel 0,9 of hoger geeft, worden nooit gefilterd. Dit filter is de standaardinstelling.
+Het schaalt de eis met hoe algemeen een soort op jouw locatie is, met dezelfde talrijkheidsniveaus als op het scherm **Ontdekken**. Soorten in het niveau *Talrijk* worden nooit gefilterd; daaronder loopt de vereiste detectiescore gestaag op, en soorten die helemaal niet op de plaatselijke lijst staan hebben ongeveer 0,92 of meer nodig. Alles vanaf 0,99 blijft staan, wat het locatiemodel er ook van vindt. Ook soorten die het locatiemodel 0,9 of hoger geeft, worden nooit gefilterd.
 
 | Niveau op jouw locatie | Vereiste detectiescore |
 |---|---|

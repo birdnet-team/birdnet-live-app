@@ -100,7 +100,7 @@ Taglia il contenuto a bassa frequenza prima dell'inferenza con un filtro di Butt
 
 ### Modalità di registrazione
 
-Questa impostazione controlla Live Mode. Point Count ha una scelta di registrazione indipendente nel passaggio delle impostazioni di analisi; i nuovi conteggi usano **Completa** per impostazione predefinita. Anche Survey ha una scelta separata nella configurazione.
+Questa impostazione controlla Live Mode. Point Count ha una scelta di registrazione indipendente nel passaggio delle impostazioni di analisi; i nuovi conteggi usano **Solo clip** per impostazione predefinita. Anche Survey ha una scelta separata nella configurazione.
 
 - **Completa** — salva l'intera registrazione
 - **Solo rilevazioni** — salva spezzoni attorno alle rilevazioni
@@ -108,7 +108,7 @@ Questa impostazione controlla Live Mode. Point Count ha una scelta di registrazi
 
 ### Contesto clip
 
-Quando **Solo rilevazioni** è attivo, l'app mostra un unico cursore **Contesto clip** (0–5 s) che stabilisce quanto audio venga conservato su **entrambi i lati** di ogni rilevazione. Point Count usa questo stesso valore quando scegli **Solo clip** nella configurazione e permette di modificarlo lì. Ogni spezzone dura `finestra di analisi + 2 × contesto dello spezzone`, quindi con una finestra di analisi di 3 s e il contesto predefinito di 1 s lo spezzone salvato è di 5 s. Impostando il contesto a 2 s si ottiene uno spezzone di 7 s (2 s prima + 3 s di audio analizzato + 2 s dopo). Valori più alti danno più margine per l'ispezione visiva o per strumenti di revisione esterni, a scapito dello spazio su disco; 0 salva solo la finestra analizzata.
+Quando **Solo rilevazioni** è attivo, l'app mostra un unico cursore **Contesto clip** (0–5 s) che stabilisce quanto audio venga conservato su **entrambi i lati** di ogni rilevazione. Point Count usa questo stesso valore quando scegli **Solo clip** nella configurazione e permette di modificarlo lì. Ogni spezzone dura `finestra di analisi + 2 × contesto dello spezzone`, quindi con una finestra di analisi di 3 s e il contesto predefinito di 2 s lo spezzone salvato è di 7 s (2 s prima + 3 s di audio analizzato + 2 s dopo). Impostando il contesto a 1 s si ottiene uno spezzone di 5 s. Valori più alti danno più margine per l'ispezione visiva o per strumenti di revisione esterni, a scapito dello spazio su disco; 0 salva solo la finestra analizzata.
 
 ### Formato di registrazione
 
@@ -319,7 +319,7 @@ I download di mappe offline sono attualmente nascosti finché BirdNET Live usa i
 ### Filtro specie
 
 - **Disattivato** — nessun filtro geografico
-- **Filtro geografico** — esclude le specie sotto la soglia geografica
+- **Filtro geografico** (predefinito) — esclude le specie sotto la soglia geografica
 - **Filtro geografico adattivo** — richiede tanta più certezza quanto meno comune è la specie qui
 - **Ponderazione geografica** — usa il geomodello come segnale di ponderazione aggiuntivo
 
@@ -329,7 +329,7 @@ Compare quando è attivo **Filtro geografico** o **Ponderazione geografica**. Il
 
 ### Come decide il filtro adattivo
 
-Gradua la richiesta in base a quanto è comune una specie nella tua posizione, usando gli stessi livelli di abbondanza che vedi nella schermata **Esplora**. Le specie del livello *Abbondante* non vengono mai filtrate; sotto di esso il punteggio di rilevazione necessario sale progressivamente, e le specie che non figurano affatto nell'elenco locale richiedono circa 0,92 o più. Tutto ciò che raggiunge 0,99 viene mantenuto, qualunque cosa dica il geomodello. Nemmeno le specie a cui il geomodello assegna 0,9 o più vengono filtrate. Questo filtro è l'impostazione predefinita.
+Gradua la richiesta in base a quanto è comune una specie nella tua posizione, usando gli stessi livelli di abbondanza che vedi nella schermata **Esplora**. Le specie del livello *Abbondante* non vengono mai filtrate; sotto di esso il punteggio di rilevazione necessario sale progressivamente, e le specie che non figurano affatto nell'elenco locale richiedono circa 0,92 o più. Tutto ciò che raggiunge 0,99 viene mantenuto, qualunque cosa dica il geomodello. Nemmeno le specie a cui il geomodello assegna 0,9 o più vengono filtrate.
 
 | Livello nella tua posizione | Punteggio di rilevazione necessario |
 |---|---|

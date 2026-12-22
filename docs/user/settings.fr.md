@@ -100,7 +100,7 @@ Coupe les basses fréquences avant l'inférence à l'aide d'un filtre de Butterw
 
 ### Mode d'enregistrement
 
-Ce paramètre concerne Live Mode. Point Count propose son propre choix d’enregistrement à l’étape des paramètres d’analyse ; les nouveaux comptages utilisent **Complet** par défaut. Survey dispose également d’un choix indépendant dans sa configuration.
+Ce paramètre concerne Live Mode. Point Count propose son propre choix d’enregistrement à l’étape des paramètres d’analyse ; les nouveaux comptages utilisent **Extraits** par défaut. Survey dispose également d’un choix indépendant dans sa configuration.
 
 - **Complet** — enregistrer toute la Session
 - **Détections uniquement** — enregistrer des extraits autour des détections
@@ -108,7 +108,7 @@ Ce paramètre concerne Live Mode. Point Count propose son propre choix d’enreg
 
 ### Contexte de l'extrait
 
-Lorsque **Détections uniquement** est actif, l'application affiche un unique curseur **Contexte de l'extrait** (0–5 s) qui fixe la quantité d'audio conservée **de part et d'autre** de chaque détection. Point Count utilise cette même valeur lorsque **Extraits** est sélectionné dans sa configuration et permet de la modifier à cet endroit. Chaque extrait dure `fenêtre d'analyse + 2 × contexte de l'extrait` : avec une fenêtre d'analyse de 3 s et le contexte par défaut de 1 s, l'extrait enregistré fait donc 5 s. Un contexte de 2 s donne un extrait de 7 s (2 s avant + 3 s d'audio analysé + 2 s après). Des valeurs plus élevées vous laissent plus de marge pour l'inspection visuelle ou des outils d'analyse externes, au prix d'espace disque ; 0 n'enregistre que la fenêtre analysée elle-même.
+Lorsque **Détections uniquement** est actif, l'application affiche un unique curseur **Contexte de l'extrait** (0–5 s) qui fixe la quantité d'audio conservée **de part et d'autre** de chaque détection. Point Count utilise cette même valeur lorsque **Extraits** est sélectionné dans sa configuration et permet de la modifier à cet endroit. Chaque extrait dure `fenêtre d'analyse + 2 × contexte de l'extrait` : avec une fenêtre d'analyse de 3 s et le contexte par défaut de 2 s, l'extrait enregistré fait donc 7 s (2 s avant + 3 s d'audio analysé + 2 s après). Un contexte de 1 s donne un extrait de 5 s. Des valeurs plus élevées vous laissent plus de marge pour l'inspection visuelle ou des outils d'analyse externes, au prix d'espace disque ; 0 n'enregistre que la fenêtre analysée elle-même.
 
 ### Format d'enregistrement
 
@@ -320,7 +320,7 @@ Les téléchargements de cartes hors ligne sont masqués pour l'instant, tant qu
 ### Filtre d'espèces
 
 - **Désactivé** — pas de filtrage géographique
-- **Filtre géographique** — exclure les espèces sous le seuil géographique
+- **Filtre géographique** (par défaut) — exclure les espèces sous le seuil géographique
 - **Filtre géographique adaptatif** — exiger d'autant plus de confiance que l'espèce est peu commune ici
 - **Pondération géographique** — utiliser le géo-modèle comme signal de pondération supplémentaire
 
@@ -330,7 +330,7 @@ Apparaît lorsque **Filtre géographique** ou **Pondération géographique** est
 
 ### Comment le filtre adaptatif décide
 
-Il module l'exigence selon la fréquence de l'espèce à votre position, en s'appuyant sur les mêmes niveaux d'abondance que l'écran **Explorer**. Les espèces du niveau *Abondante* ne sont jamais filtrées ; en dessous, le score de détection requis augmente régulièrement, et les espèces absentes de la liste locale demandent environ 0,92 ou plus. Tout ce qui atteint 0,99 est conservé, quoi qu'en dise le géo-modèle. Les espèces auxquelles le géo-modèle attribue 0,9 ou plus ne sont jamais filtrées non plus. Ce filtre est le réglage par défaut.
+Il module l'exigence selon la fréquence de l'espèce à votre position, en s'appuyant sur les mêmes niveaux d'abondance que l'écran **Explorer**. Les espèces du niveau *Abondante* ne sont jamais filtrées ; en dessous, le score de détection requis augmente régulièrement, et les espèces absentes de la liste locale demandent environ 0,92 ou plus. Tout ce qui atteint 0,99 est conservé, quoi qu'en dise le géo-modèle. Les espèces auxquelles le géo-modèle attribue 0,9 ou plus ne sont jamais filtrées non plus.
 
 | Niveau à votre position | Score de détection requis |
 |---|---|

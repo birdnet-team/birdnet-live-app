@@ -100,7 +100,7 @@ Schneidet tieffrequente Anteile vor der Inferenz mit einem Butterworth-Filter mi
 
 ### Aufnahmemodus
 
-Diese Einstellung steuert Live Mode. Point Count hat eine eigene Aufnahmeauswahl im Schritt für Analyseeinstellungen; neue Point Counts verwenden standardmäßig **Vollständig**. Survey hat ebenfalls eine eigene Aufnahmeauswahl in der Einrichtung.
+Diese Einstellung steuert Live Mode. Point Count hat eine eigene Aufnahmeauswahl im Schritt für Analyseeinstellungen; neue Point Counts verwenden standardmäßig **Clips**. Survey hat ebenfalls eine eigene Aufnahmeauswahl in der Einrichtung.
 
 - **Vollständig** – die gesamte Aufnahme speichern
 - **Nur Detektionen** – Clips rund um Detektionen speichern
@@ -108,7 +108,7 @@ Diese Einstellung steuert Live Mode. Point Count hat eine eigene Aufnahmeauswahl
 
 ### Clip-Kontext
 
-Wenn **Nur Detektionen** aktiv ist, zeigt die App einen einzelnen Schieberegler **Clip-Kontext** (0–5 s), der festlegt, wie viel Audio auf **beiden Seiten** jeder Detektion erhalten bleibt. Point Count verwendet denselben Wert, wenn in der Einrichtung **Clips** ausgewählt ist, und kann ihn dort ändern. Jeder Clip ist `Analysefenster + 2 × Clip-Kontext` lang, mit einem Analysefenster von 3 s und dem voreingestellten Kontext von 1 s ist der gespeicherte Clip also 5 s lang. Ein Kontext von 2 s ergibt einen Clip von 7 s (2 s Vorlauf + 3 s analysiertes Audio + 2 s Nachlauf). Größere Werte geben Ihnen mehr Spielraum für die visuelle Prüfung oder externe Auswertungswerkzeuge, kosten aber Speicherplatz; 0 speichert nur das analysierte Fenster selbst.
+Wenn **Nur Detektionen** aktiv ist, zeigt die App einen einzelnen Schieberegler **Clip-Kontext** (0–5 s), der festlegt, wie viel Audio auf **beiden Seiten** jeder Detektion erhalten bleibt. Point Count verwendet denselben Wert, wenn in der Einrichtung **Clips** ausgewählt ist, und kann ihn dort ändern. Jeder Clip ist `Analysefenster + 2 × Clip-Kontext` lang, mit einem Analysefenster von 3 s und dem voreingestellten Kontext von 2 s ist der gespeicherte Clip also 7 s lang (2 s Vorlauf + 3 s analysiertes Audio + 2 s Nachlauf). Ein Kontext von 1 s ergibt einen Clip von 5 s. Größere Werte geben Ihnen mehr Spielraum für die visuelle Prüfung oder externe Auswertungswerkzeuge, kosten aber Speicherplatz; 0 speichert nur das analysierte Fenster selbst.
 
 ### Aufnahmeformat
 
@@ -317,7 +317,7 @@ Offline-Karten-Downloads sind derzeit ausgeblendet, solange BirdNET Live den öf
 ### Artenfilter
 
 - **Aus** – keine geografische Filterung
-- **Standortfilter** – Arten ausschließen, die unter dem geografischen Schwellenwert liegen
+- **Standortfilter** (Standard) – Arten ausschließen, die unter dem geografischen Schwellenwert liegen
 - **Adaptiver Standortfilter** – umso mehr Konfidenz verlangen, je seltener eine Art hier ist
 - **Standortgewichtung** – das Geo-Modell als zusätzliches Gewichtungssignal verwenden
 
@@ -327,7 +327,7 @@ Erscheint, wenn **Standortfilter** oder **Standortgewichtung** aktiv ist. Der ad
 
 ### Wie der adaptive Filter entscheidet
 
-Er staffelt die Anforderung danach, wie häufig eine Art an Ihrem Standort ist, und nutzt dieselben Häufigkeitsstufen wie der Bildschirm **Erkunden**. Arten der Stufe *Zahlreich* werden nie gefiltert; darunter steigt der nötige Detektions-Score stetig an, und Arten, die gar nicht auf der örtlichen Liste stehen, brauchen etwa 0,92 oder mehr. Alles ab 0,99 bleibt erhalten, ganz gleich, was das Geo-Modell sagt. Auch Arten, die das Geo-Modell mit 0,9 oder höher bewertet, werden nie gefiltert. Dieser Filter ist die Standardeinstellung.
+Er staffelt die Anforderung danach, wie häufig eine Art an Ihrem Standort ist, und nutzt dieselben Häufigkeitsstufen wie der Bildschirm **Erkunden**. Arten der Stufe *Zahlreich* werden nie gefiltert; darunter steigt der nötige Detektions-Score stetig an, und Arten, die gar nicht auf der örtlichen Liste stehen, brauchen etwa 0,92 oder mehr. Alles ab 0,99 bleibt erhalten, ganz gleich, was das Geo-Modell sagt. Auch Arten, die das Geo-Modell mit 0,9 oder höher bewertet, werden nie gefiltert.
 
 | Stufe an Ihrem Standort | Nötiger Detektions-Score |
 |---|---|

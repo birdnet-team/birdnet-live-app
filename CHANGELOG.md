@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- New defaults for settings you have not changed: the species filter is **Location filter** instead of **Adaptive location filter** in every mode, Point Count records **Clips** instead of the full recording, and **Clip context** in Live Mode, Point Count, and ARU is 2 seconds instead of 1.
 - Android: BirdNET Live is no longer part of Android's cloud backup.
 - The HTML report no longer contacts any server when it is opened. It asks before loading species photos and the map, and can remember the answer for later reports.
 - Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position, and the HTML report checks the integrity of the map library it loads.
