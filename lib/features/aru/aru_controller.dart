@@ -45,11 +45,14 @@ typedef AruCycleRecordingStopper = Future<String?> Function(
 ///
 /// Batched rather than per-record so a sync round costs one post-roll wait and
 /// anchors every clip in the round to the same moment — the Live and Survey
-/// inference loops cut their clips the same way. Returns the written path per
-/// record; records whose clip could not be written are absent from the map.
+/// inference loops cut their clips the same way. `window` is the analysis
+/// window the records were scored on; the clips hold that audio however late
+/// the round runs. Returns the written path per record; records whose clip
+/// could not be written are absent from the map.
 typedef AruDetectionClipSaver = Future<Map<DetectionRecord, String>> Function(
   LiveSession session,
   List<DetectionRecord> records,
+  ScoredWindow? window,
 );
 
 /// Minimal ARU controller that owns schedule transitions and session metadata.
@@ -248,7 +251,10 @@ class AruController {
     return changed;
   }
 
-  Future<void> syncDetections(List<DetectionRecord> records) async {
+  Future<void> syncDetections(
+    List<DetectionRecord> records, {
+    ScoredWindow? window,
+  }) async {
     final session = _session;
     if (session == null || records.isEmpty) return;
 
@@ -274,15 +280,16 @@ class AruController {
       }
     }
 
-    // Date the analyzed window before the saver waits for post-roll. Using
-    // the clock after that await shifts the claimed window forward by exactly
-    // the configured clip context.
-    final clipWindowStart = _now().subtract(
-      Duration(seconds: session.settings.windowDuration),
-    );
+    // Date the clips by the window they are cut from. Rounds run one after
+    // another, so by the time this one runs the clock can be seconds past it.
+    // Without a window the clips hold the newest audio; date that before the
+    // saver waits for post-roll, which would shift it by the clip context.
+    final clipWindowStart =
+        window?.start ??
+        _now().subtract(Duration(seconds: session.settings.windowDuration));
     final clips = wantsClip.isEmpty
         ? const <DetectionRecord, String>{}
-        : await _saveDetectionClips?.call(session, wantsClip) ??
+        : await _saveDetectionClips?.call(session, wantsClip, window) ??
               const <DetectionRecord, String>{};
 
     // Pass 2 — apply. `addDetection` appends, so the indices captured above

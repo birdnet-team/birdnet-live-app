@@ -192,6 +192,13 @@ Future<Map<T, String>> saveDetectionClipsFor<T>({
   };
 }
 
+/// The analysis window a set of detections was scored on.
+///
+/// `start` is the wall-clock time of its first sample, `endSample` its
+/// exclusive end on the ring buffer's absolute sample timeline
+/// ([RingBuffer.totalWritten]).
+typedef ScoredWindow = ({DateTime start, int endSample});
+
 /// Writes [samples] once per entry in [targets] (clip name → file path).
 ///
 /// Returns an error description per clip name, or null where the file was
@@ -327,6 +334,13 @@ class RecordingService {
   /// Current audio file format ('wav' or 'flac').
   String get format => _format;
 
+  /// How often an anchored clip checks whether its post-roll has arrived.
+  static const Duration _postRollPoll = Duration(milliseconds: 100);
+
+  /// How much longer than the clip context an anchored clip waits for the
+  /// last chunk of its post-roll, which the platform may deliver late.
+  static const Duration _postRollGrace = Duration(seconds: 1);
+
   /// Path to the session recording directory.
   String? get sessionDir => _sessionDir;
 
@@ -437,9 +451,13 @@ class RecordingService {
   /// whatever is newest when the write runs. The two coincide while inference
   /// keeps up with capture; they diverge when it falls behind, and then only
   /// the anchored read still holds the sound that earned the confidence.
-  /// Callers with no window to point at (ARU's end-of-cycle clip pass) omit it
-  /// and get the newest audio. An anchored read whose range has been
-  /// overwritten is skipped rather than mislabeled as the requested window.
+  /// Callers with no window to point at omit it and get the newest audio. An
+  /// anchored read whose range has been overwritten is skipped rather than
+  /// mislabeled as the requested window.
+  ///
+  /// An anchored write waits only until its post-roll has been captured, so a
+  /// round that starts late (ARU runs its rounds one after another) catches up
+  /// instead of falling further behind with every round.
   ///
   /// Returns a map of clip name → written file path. Names whose clip could
   /// not be written (not recording, or silent audio) are absent from the map.
@@ -452,7 +470,7 @@ class RecordingService {
     final generation = _recordingGeneration;
 
     if (clipContextSeconds > 0) {
-      await Future<void>.delayed(Duration(seconds: clipContextSeconds));
+      await _waitForPostRoll(windowEndSample, generation);
       // Recording may have been stopped while we were waiting for post-roll.
       if (!_isRecording ||
           _sessionDir == null ||
@@ -528,6 +546,25 @@ class RecordingService {
     return written;
   }
 
+  /// Wait until the clip's post-roll is in the ring buffer, at most
+  /// [clipContextSeconds] plus [_postRollGrace].
+  Future<void> _waitForPostRoll(int? windowEndSample, int generation) async {
+    final context = Duration(seconds: clipContextSeconds);
+    if (windowEndSample == null) return Future<void>.delayed(context);
+
+    final endSample = windowEndSample + clipContextSeconds * sampleRate;
+    for (
+      var waited = Duration.zero;
+      waited < context + _postRollGrace &&
+          ringBuffer.totalWritten < endSample &&
+          _isRecording &&
+          generation == _recordingGeneration;
+      waited += _postRollPoll
+    ) {
+      await Future<void>.delayed(_postRollPoll);
+    }
+  }
+
   /// Read the [totalSamples] a clip should contain.
   ///
   /// With a [windowEndSample] the clip ends [clipContextSeconds] of post-roll
@@ -541,7 +578,7 @@ class RecordingService {
   /// which is the mismatch the anchor exists to prevent.
   ///
   /// Without an anchor the newest audio *is* the answer: [saveDetectionClip]
-  /// and ARU's end-of-cycle pass have no particular window in mind.
+  /// has no particular window in mind.
   Float32List? _readClipAudio(int totalSamples, int? windowEndSample) {
     if (windowEndSample == null) return ringBuffer.readLast(totalSamples);
 

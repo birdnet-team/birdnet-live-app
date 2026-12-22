@@ -14,7 +14,7 @@ AruDetectionClipSaver clipSaver(
   String? Function(DetectionRecord record) cut, {
   List<List<DetectionRecord>>? rounds,
 }) {
-  return (session, records) async {
+  return (session, records, window) async {
     rounds?.add(List<DetectionRecord>.of(records));
     final written = <DetectionRecord, String>{};
     for (final record in records) {
@@ -719,12 +719,46 @@ void main() {
       expect(synced.clipTimestamp!.isAfter(synced.timestamp), isTrue);
     });
 
+    test('a round that runs late still cuts the window it was scored on', () async {
+      // Rounds are queued, so a busy dawn chorus can run one seconds after its
+      // window. The clip and its date must follow the window, not the clock.
+      final scoredAt = start.add(const Duration(minutes: 2));
+      final windows = <ScoredWindow?>[];
+      final controller = AruController(
+        saveSession: (session) async {},
+        saveDetectionClips: (session, records, window) async {
+          windows.add(window);
+          return {records.single: '/recordings/clip.flac'};
+        },
+        now: () => scoredAt.add(const Duration(seconds: 9)),
+      );
+
+      await controller.startDeployment(
+        sessionId: 'aru-1',
+        settings: settings,
+        metadata: metadata(recordingMode: RecordingMode.detectionsOnly.name),
+      );
+      await controller.evaluate(now: start.add(const Duration(minutes: 1)));
+      final window = (start: scoredAt, endSample: 96000);
+      await controller.syncDetections([
+        DetectionRecord(
+          scientificName: 'Turdus merula',
+          commonName: 'Eurasian Blackbird',
+          confidence: 0.55,
+          timestamp: scoredAt,
+        ),
+      ], window: window);
+
+      expect(windows, [window]);
+      expect(controller.session!.detections.single.clipTimestamp, scoredAt);
+    });
+
     test('clip timing is captured before the post-roll wait', () async {
       var clock = start.add(const Duration(minutes: 2));
       final cutAt = clock;
       final controller = AruController(
         saveSession: (session) async {},
-        saveDetectionClips: (session, records) async {
+        saveDetectionClips: (session, records, window) async {
           // Stand in for RecordingService waiting for clip context.
           clock = clock.add(const Duration(seconds: 2));
           return {records.single: '/recordings/clip.flac'};

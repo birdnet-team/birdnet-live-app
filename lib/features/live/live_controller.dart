@@ -221,6 +221,12 @@ class LiveController {
   /// The active session (if any).
   LiveSession? get session => _session;
 
+  /// The analysis window behind the current [sessionDetections], or null before
+  /// the first one of a session. ARU cuts its own clips and needs to know which
+  /// audio earned the scores.
+  ScoredWindow? get lastScoredWindow => _lastScoredWindow;
+  ScoredWindow? _lastScoredWindow;
+
   /// All detection records from the current session (newest first).
   List<DetectionRecord> get sessionDetections =>
       List.unmodifiable(_sessionDetections);
@@ -493,6 +499,7 @@ class LiveController {
     _sessionDetections.clear();
     _latestDetections = const [];
     _currentLiveDetections = const [];
+    _lastScoredWindow = null;
     _accumulator = DetectionAccumulator(
       sessionStart: startingSession.startTime,
       records: startingSession.detections,
@@ -873,6 +880,10 @@ class LiveController {
       ];
 
       if (_session != null && _accumulator != null) {
+        _lastScoredWindow = (
+          start: windowTimestamp,
+          endSample: window.windowEndSample,
+        );
         final cycle = _accumulator!.processCycle(
           detections: filteredDetections,
           windowEnd: audioReadAt,

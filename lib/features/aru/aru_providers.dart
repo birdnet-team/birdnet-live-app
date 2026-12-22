@@ -138,7 +138,7 @@ final aruControllerProvider = Provider<AruController>((ref) {
       aruCaptureActive = !captureWasRunning;
       return path;
     },
-    saveDetectionClips: (session, records) {
+    saveDetectionClips: (session, records, window) {
       // Clip names come from the save time, not the detection time, so
       // re-cutting a detection's clip at a stronger window writes a new file
       // instead of overwriting the only copy in place.
@@ -146,6 +146,7 @@ final aruControllerProvider = Provider<AruController>((ref) {
         recordingService: recordingService,
         items: records,
         speciesOf: (record) => record.scientificName,
+        windowEndSample: window?.endSample,
       );
     },
     stopCycleRecording: (session, cycle, endedAt) async {
