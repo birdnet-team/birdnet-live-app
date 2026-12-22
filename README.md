@@ -212,13 +212,13 @@ test/             # Tests mirroring lib/ structure
 BirdNET Live runs fully on-device, so the model assets are part of the checkout/build rather than downloaded by the app at runtime. The large `.onnx` files in `assets/models/` are tracked with Git LFS:
 
 - `BirdNET+_V3.0_Global_10K_FP16_BNL.onnx` — audio classifier (~69 MB)
-- `BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx` — location-based species model (~8 MB)
+- `BirdNET+_Geomodel_V4.1_Global_10K_INT8_BNL.onnx` — location-based species model (~8 MB)
 
 "BNL" marks the BirdNET Live build of the BirdNET+ V3.0 models: pruned to the species both models share and rewritten for on-device speed. How these files are built is documented in [docs/developer/model-update.md](docs/developer/model-update.md).
 
 ### Using the models in other applications
 
-The same two files are available as a standalone package together with one labels file for both models (`BirdNET+_V3.0_Global_10K_Labels.csv`, with common names in 36 languages), a short usage guide, the [model license](MODEL_LICENSE) (Apache 2.0), and the [acceptable use policy](ACCEPTABLE_USE.md). The model build writes the package to `dev/models/december2026/release/`; see [Standalone release](docs/developer/model-update.md#standalone-release). For the full BirdNET+ V3.0 model in all formats, see [birdnet-V3.0-dev](https://github.com/birdnet-team/birdnet-V3.0-dev).
+The same two files are available as a standalone package together with one labels file for both models (`BirdNET+_V3.0_Global_10K_Labels.csv`, with common names in 36 languages), a short usage guide, the [model license](MODEL_LICENSE) (Apache 2.0), and the [acceptable use policy](ACCEPTABLE_USE.md). The model build writes the package to `dev/models/december2026-geo41/release/`; see [Standalone release](docs/developer/model-update.md#standalone-release). For the full BirdNET+ V3.0 model in all formats, see [birdnet-V3.0-dev](https://github.com/birdnet-team/birdnet-V3.0-dev).
 
 Release APKs for sideloading keep those models inside `flutter_assets`. Play Store App Bundles move the `.onnx` files into the install-time `models_pack` asset pack so the base module stays below Play's size limit while still working offline after installation.
 

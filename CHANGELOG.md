@@ -14,10 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The HTML report no longer contacts any server when it is opened. It asks before loading species photos and the map, and can remember the answer for later reports.
 - Place-name and weather lookups now send coordinates rounded to about 1 km instead of the exact position, and the HTML report checks the integrity of the map library it loads.
 - The privacy policy now names the controller and data protection officer, the legal basis, and your rights under the GDPR, and covers background location in Survey, device backups, and what an HTML report loads.
+- Explore and the location filters use the new 4.1 geo-model, which lists fewer species that do not occur in your area. The app still detects the same 10,223 species.
+- Species data comes from BirdNET+ Taxonomy 0.6, with updated species photos and with descriptions for 1,256 more species in Korean and 638 more in Chinese.
 - The species details now credit each photo with its license as well as its photographer and source, as the photo licenses require. The About screen says where the species photos come from, and the HTML report credits the photo on each species card, with the license linked (#343).
 
 ### Fixed
 
+- The location filters no longer hide 17 species in the part of their range that newer checklists give to a split-off species, for example the Great Horned Owl in South America. The app shows such a species under the model's name, so a Marsh Wren in the western United States appears as "Eastern Marsh Wren".
 - Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
 - **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.
 - iOS: the app no longer declares camera and photo library access it never used.

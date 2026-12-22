@@ -24,8 +24,7 @@ import 'package:birdnet_live/features/inference/model_config.dart';
 import 'package:birdnet_live/shared/services/taxonomy_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _csv =
-    '''birdnet_id,scientific_name,canonical_scientific_name,scientific_name_aliases,in_model,record_type,common_name,taxon_group,common_name_de
+const _csv = '''birdnet_id,scientific_name,canonical_scientific_name,scientific_name_aliases,in_model,record_type,common_name,taxon_group,common_name_de
 BN09096,Schoeniclus schoeniclus,Schoeniclus schoeniclus,Emberiza schoeniclus,1,species,Common Reed Bunting,Aves,Rohrammer
 BN00008,Acanthis flammea,Acanthis flammea,Acanthis cabaret|Carduelis flammea|Acanthis hornemanni,1,species,Redpoll,Aves,Birkenzeisig
 BN07148,Parus major,Parus major,Turdus merula,1,species,Great Tit,Aves,Kohlmeise
@@ -77,7 +76,10 @@ void main() {
         'Schoeniclus schoeniclus',
       );
       // Unknown names pass through unchanged so nothing is ever dropped.
-      expect(taxonomy.canonicalScientificName('Unknown thing'), 'Unknown thing');
+      expect(
+        taxonomy.canonicalScientificName('Unknown thing'),
+        'Unknown thing',
+      );
       expect(taxonomy.canonicalScientificName(''), '');
     });
 
@@ -156,9 +158,9 @@ void main() {
   group('bundled taxonomy', () {
     final taxonomy = TaxonomyService()
       ..loadFromCsv(File('assets/models/taxonomy.csv').readAsStringSync());
-    final config =
-        jsonDecode(File('assets/models/model_config.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final config = jsonDecode(
+      File('assets/models/model_config.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final audioConfig = config['audioModel'] as Map<String, dynamic>;
     final labelsConfig = LabelsConfig.fromJson(
       audioConfig['labels'] as Map<String, dynamic>,
@@ -177,15 +179,27 @@ void main() {
           label.scientificName,
           reason: 'a label must be a row, not an alias',
         );
-        expect(species.birdnetId, label.birdnetId, reason: label.scientificName);
+        expect(
+          species.birdnetId,
+          label.birdnetId,
+          reason: label.scientificName,
+        );
         expect(species.inModel, isTrue, reason: label.scientificName);
         expect(
           species.isSoundClass,
           label.isSoundClass,
           reason: label.scientificName,
         );
-        expect(species.taxonGroup, label.className, reason: label.scientificName);
-        expect(species.commonName, label.commonName, reason: label.scientificName);
+        expect(
+          species.taxonGroup,
+          label.className,
+          reason: label.scientificName,
+        );
+        expect(
+          species.commonName,
+          label.commonName,
+          reason: label.scientificName,
+        );
       }
     });
 
@@ -214,15 +228,46 @@ void main() {
     });
 
     test('resolved entries carry what a detection tile needs', () {
-      final names = File(
-        'test/fixtures/released_species_names.txt',
-      ).readAsLinesSync().where((line) => line.trim().isNotEmpty);
+      final names = File('test/fixtures/released_species_names.txt')
+          .readAsLinesSync()
+          .where((line) => line.trim().isNotEmpty);
       for (final name in names) {
         final species = taxonomy.lookup(name);
         if (species == null) continue;
         expect(species.birdnetId, matches(r'^BN\d{5}$'), reason: name);
         expect(species.commonName, isNotEmpty, reason: name);
       }
+    });
+
+    test('species names are filled in for every language offered', () {
+      // The languages of the species-name picker. A taxonomy version that
+      // renames a language code leaves its column empty (v0.6 did that to
+      // Chinese), and the app then shows English names without an error.
+      const languages = {
+        'en', 'de', 'es', 'fr', 'pt', 'nl', 'pl', 'ru', 'ja', 'cs', //
+        'tr', 'sv', 'da', 'fi', 'it', 'ko', 'zh-CN', 'no', 'uk', 'sr',
+      };
+      final named = {for (final language in languages) language: 0};
+      for (final label in labels) {
+        final names = taxonomy.lookup(label.scientificName)?.commonNames;
+        for (final language in names?.keys ?? const <String>[]) {
+          if (named.containsKey(language)) {
+            named[language] = named[language]! + 1;
+          }
+        }
+      }
+      for (final entry in named.entries) {
+        // Korean has the fewest names, about 15% of the species.
+        expect(
+          entry.value,
+          greaterThan(labels.length ~/ 10),
+          reason: 'names in ${entry.key}',
+        );
+      }
+      expect(
+        taxonomy.lookup('Parus major')!.commonNameForLocale('zh'),
+        matches(RegExp('[\u4e00-\u9fff]')),
+      );
     });
 
     test('renamed species resolve to their current names', () {
@@ -249,9 +294,9 @@ void main() {
       final built = dir.existsSync() && dir.listSync().length > 100;
       if (!built) return;
 
-      final names = File(
-        'test/fixtures/released_species_names.txt',
-      ).readAsLinesSync().where((line) => line.trim().isNotEmpty);
+      final names = File('test/fixtures/released_species_names.txt')
+          .readAsLinesSync()
+          .where((line) => line.trim().isNotEmpty);
       final missing = <String>[];
       for (final name in names) {
         final species = taxonomy.lookup(name);

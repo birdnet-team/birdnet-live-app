@@ -72,8 +72,8 @@
 // more permissive for confident ones — the point being to cut false positives
 // from uncommon species without losing a genuinely clear recording of one.
 //
-// Calibrated against the shipped geo-model (V4.0) across 18 locations
-// worldwide × 4 seasons; see `dev/adaptive_location_filter.md`.
+// Calibrated against the V4.0 geo-model across 18 locations worldwide × 4
+// seasons, and checked again for the shipped V4.1; see `dev/adaptive_location_filter.md`.
 // =============================================================================
 
 import 'dart:math' as math;

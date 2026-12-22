@@ -115,7 +115,7 @@ class TestsetEvalInput {
   /// The app's default geo-model threshold for the exclude filter.
   final double geoThreshold;
 
-  /// Detections of the full inference pipeline with default score settings:
+  /// Detections of the full inference pipeline with default settings:
   /// filter mode → file id → scientific name → highest confidence.
   final Map<String, Map<String, Map<String, double>>> pipeline;
 }

@@ -54,18 +54,18 @@
     "classCount": 10239
   },
   "geoModel": {
-    "name": "BirdNET+ Geomodel V4.0 Global 10K INT8 BNL",
-    "version": "4.0",
+    "name": "BirdNET+ Geomodel V4.1 Global 10K INT8 BNL",
+    "version": "4.1",
     "description": "Location-based species prediction model pruned to the 10,223 species shared with the audio model.",
-    "modelFile": "BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx",
-    "labelsFile": "BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL_Labels.txt",
+    "modelFile": "BirdNET+_Geomodel_V4.1_Global_10K_INT8_BNL.onnx",
+    "labelsFile": "BirdNET+_Geomodel_V4.1_Global_10K_INT8_BNL_Labels.txt",
     "inputName": "input",
     "outputName": "probabilities",
     "speciesCount": 10223,
     "defaultThreshold": 0.03
   },
   "taxonomy": {
-    "name": "BirdNET+ Taxonomy v0.5-Nov2026",
-    "version": "0.5-Nov2026"
+    "name": "BirdNET+ Taxonomy v0.6-Dec2026",
+    "version": "0.6-Dec2026"
   }
 }
