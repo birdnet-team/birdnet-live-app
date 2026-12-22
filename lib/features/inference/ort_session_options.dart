@@ -30,7 +30,7 @@
 // matching off, and the nodes are then folded once when the session is
 // created. Neither model has quantized activations, so no integer kernel is
 // lost. The model build checks that the folding happens
-// (dev/models/december2026/build_december2026.py).
+// (dev/models/december2026-geo41/build_december2026_geo41.py).
 // =============================================================================
 
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';

@@ -14,6 +14,12 @@ and selected the species again from the same audio export, because the new
 geo-model knows more of them; its scripts are in `dev/models/december2026/`
 and read the audio model from the November folder. See
 [The V4.0 geo-model](#the-v40-geo-model) for what is specific to it.
+Both shipped in 1.4.0.
+
+A second December 2026 update brought the V4.1 geo-model and taxonomy
+v0.6-Dec2026. The audio model and the species set are those of 1.4.0. Its
+scripts are in `dev/models/december2026-geo41/`; see
+[The V4.1 geo-model](#the-v41-geo-model).
 
 ## What an update must not break
 
@@ -56,7 +62,8 @@ Known limits of resolving at display time:
   Session from the western United States. The stored name is untouched and
   exports still carry the scientific name; only the displayed common name
   changes. Review the list of such species when a taxonomy update splits
-  widely recorded ones.
+  widely recorded ones. The location filters are not affected: see
+  [Split species](#the-v41-geo-model) below.
 - **Counts inside one Session.** `LiveSession.uniqueSpeciesCount` counts
   stored names. A Survey that was paused before an update and resumed after
   it can count a renamed species twice, and sound classes a user opted into
@@ -72,7 +79,7 @@ export time, so Sessions of any age get the ID of the current taxonomy.
 
 ## Species selection
 
-The build script (`build_december2026.py`) decides which classes ship:
+The build script decides which classes ship:
 
 1. Audio classes and geo-model classes both join the taxonomy by
    `birdnet_id`. (Geo-model labels up to V3.0.4 had no BirdNET ID and were
@@ -111,9 +118,16 @@ The build script (`build_december2026.py`) decides which classes ship:
    outside the base module, lower the threshold to what model quality asks
    for.
 
+An update that changes the geo-model only keeps the class set of the last
+release (`KEEP_CLASSES_OF_TAG` in the build script). Rules 2 and 6 then only
+report what they would change. The audio model comes out byte for byte the
+released file, which the build checks, so it keeps its name and version and
+devices do not extract it again. Set the constant to `None` when the audio
+model changes.
+
 The audio labels use the taxonomy's canonical names. Sound classes are the
-exception: they carry the model's own label (`Aircraft` where the taxonomy
-says `Airplane`) and its translations, recorded in
+exception: they carry the model's own label (`Aircraft` where taxonomy v0.5
+said `Airplane`) and its translations, recorded in
 `tools/sound_class_names.json`, because the taxonomy's names for them are
 incomplete.
 
@@ -141,6 +155,14 @@ training audio or less. 167
 species are carried as legacy rows: 166 from `tools/legacy_species.csv` and
 the one from `tools/retired_species.json`. Compared with the unreleased
 November build, 524 species are added and 349 are dropped.
+
+With the V4.1 geo-model and taxonomy v0.6, the same classes and the same legacy
+rows. The rules alone would have dropped two released species whose highest
+score fell just below 0.03 (Sira Barbet, *Capito fitzpatricki*, 0.024, and the
+cricket *Loxoblemmus parabolicus*, 0.018) and added three that now just reach
+it (*Allobates marchesianus*, *Allonemobius tinnulus*, *Gryllus rubens*). The
+two stay in the app, but with a location filter on they are not reported
+anywhere.
 
 ## The V4.0 geo-model
 
@@ -174,6 +196,39 @@ on the thread settings. On the app's species the INT8 file
 is within 0.09 of the FP32 file of the same release (0.0001 on average), and
 about 1% of the scores near the default threshold fall on the other side of
 it.
+
+## The V4.1 geo-model
+
+Same graph, labels, and score meaning as V4.0, with new weights. What it needs
+beyond the points above:
+
+**Split species.** Some audio classes cover more than the species they are
+named after, because the taxonomy split the species after the audio model was
+trained. The geo-model scores each part separately, so a location filter using
+only the score of the named species hides the class wherever only a split-off
+species lives: *Cistothorus palustris* (now "Eastern Marsh Wren") scored
+0.0003 in Utah, where Marsh Wrens are common. `SPLIT_SPECIES` in the build
+script lists these classes with the species they also cover, and the build adds
+a step to the end of the geo-model that gives the class the highest of their
+scores (`Gather` and `ReduceMax`). The app needs no code for this. The list
+follows [BirdNET-Analyzer #1141](https://github.com/birdnet-team/BirdNET-Analyzer/pull/1141)
+plus two more (*Bubo nigrescens*, *Ptilorrhoa nigricrissus*); 26 split-off
+species are merged into 17 shipped classes. A split-off species with an audio
+class of its own must not be on the list. Check the list against every new
+audio model (its labels may separate the species) and every new taxonomy
+version (new splits).
+
+**Compared with V4.0.** At 28 places in four seasons the scores of listed
+species correlate at 0.97 (median), the lists are 2% shorter (median), and the
+abundant-tier floor moves by 0.03 or less at nine in ten of them, so the tier
+and filter constants were kept. Most species that leave a list were just above
+0.03 or do not occur there (Eurasian Magpie in Seoul, European Greenfinch in
+Hawaii). The largest local drop is inside Lima, where 44 mostly coastal species
+fall from 0.3 or more to below 0.03. That is a correction: V4.0 spread them
+about 10 km inland. GBIF has almost no records of them in the city, and at the
+coast and the Pantanos de Villa wetland V4.1 keeps the species that are
+recorded there regularly. Check a suspicious drop the same way, at the places
+where the species is actually observed, before calling it a gap.
 
 ## What the export must bring
 
@@ -295,7 +350,7 @@ The build also packages the models for use outside the app, in
 | File | Content |
 | ---- | ------- |
 | `BirdNET+_V3.0_Global_10K_FP16_BNL.onnx` | The audio model, byte for byte the app's asset |
-| `BirdNET+_Geomodel_V4.0_Global_10K_INT8_BNL.onnx` | The geo-model, byte for byte the app's asset |
+| `BirdNET+_Geomodel_V4.1_Global_10K_INT8_BNL.onnx` | The geo-model, byte for byte the app's asset |
 | `BirdNET+_V3.0_Global_10K_Labels.csv` | One labels file for both models |
 | `README.md` | Model card, written from `RELEASE_README.md` next to the build script |
 | `MODEL_LICENSE.md` | Apache License 2.0 for the models and the labels |

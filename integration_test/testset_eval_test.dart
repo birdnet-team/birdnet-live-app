@@ -8,7 +8,7 @@
 // report: detection quality per 3 s window, how well scores are calibrated,
 // what the geo-model says about the species that were recorded, which species
 // fire where no bird is labelled (evidence for the score blacklist), and what
-// the full pipeline reports per file with the default score settings.
+// the full pipeline reports per file with default settings.
 //
 // The report is compared with the committed baseline
 // (test/fixtures/testset_v1_baseline.json); the test fails when a headline
@@ -71,8 +71,10 @@ const _blacklistOverridePath = String.fromEnvironment('TESTSET_BLACKLIST_PATH');
 /// Windows per native model call, as in File Analysis.
 const _batchSize = 4;
 
-/// Location filters the full pipeline is run with: the adaptive one and none.
+/// Location filters the full pipeline is run with: the app default, the
+/// adaptive one, and none.
 const _pipelineModes = {
+  'geoExclude': SpeciesFilterMode.geoExclude,
   'geoAdaptive': SpeciesFilterMode.geoAdaptive,
   'off': SpeciesFilterMode.off,
 };
@@ -233,7 +235,7 @@ void main() {
       '(${realTimeFactor.toStringAsFixed(1)}x real time)',
     );
 
-    // --- Full pipeline with default score settings --------------------------
+    // --- Full pipeline with default settings --------------------------------
     // The same calls File Analysis makes: batched inference with temporal
     // pooling and the score blacklist, then the location filter.
     final isolate = InferenceIsolate();

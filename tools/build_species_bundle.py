@@ -38,6 +38,8 @@ try:
 except ImportError:
     sys.exit("Pillow is required: pip install Pillow")
 
+from download_taxonomy_json import TAXONOMY_JSON_NAME, TAXONOMY_VERSION
+
 # Ensure console output can't crash on non-ASCII (species names, arrows) on
 # Windows code pages like cp1252.
 for _stream in (sys.stdout, sys.stderr):
@@ -51,14 +53,11 @@ for _stream in (sys.stdout, sys.stderr):
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "tools"
-# The taxonomy version the shipped models were built against. The audio
-# labels join the taxonomy by birdnet_id, so the bundle must be built from
-# this version (or a later one that keeps the ids); the build stops if an id
-# resolves to a different scientific name.
-TAXONOMY_VERSION = "0.5-Nov2026"
-DEFAULT_TAXONOMY_JSON = TOOLS_DIR / "data" / f"birdnet_taxonomy_{TAXONOMY_VERSION}.json"
-LEGACY_TAXONOMY_JSON = ROOT / "dev" / f"birdnet_taxonomy_{TAXONOMY_VERSION}.json"
-TAXONOMY_DOWNLOAD_URL = "https://birdnet.tu-chemnitz.de/taxonomy/api/download/json"
+# The bundle is built from exactly the taxonomy version the shipped models
+# were built against (TAXONOMY_VERSION in download_taxonomy_json.py, which
+# must be the version model_config.json names). The audio labels join it by
+# birdnet_id; the build stops if an id resolves to a different scientific name.
+DEFAULT_TAXONOMY_JSON = TOOLS_DIR / "data" / TAXONOMY_JSON_NAME
 LEGACY_SPECIES_CSV = TOOLS_DIR / "legacy_species.csv"
 SOUND_CLASS_NAMES_JSON = TOOLS_DIR / "sound_class_names.json"
 # Hand-maintained (the two files above are written by the model build):
@@ -67,20 +66,18 @@ SOUND_CLASS_NAMES_JSON = TOOLS_DIR / "sound_class_names.json"
 SOUND_CLASS_DESCRIPTIONS_JSON = TOOLS_DIR / "sound_class_descriptions.json"
 RETIRED_SPECIES_JSON = TOOLS_DIR / "retired_species.json"
 RETIRED_IMAGE_DIR = TOOLS_DIR / "retired_species_images"
-# The API names its export after the taxonomy version, e.g.
-# BirdNET_Taxonomy_v0.5-Nov2026.json; match the prefix case-insensitively so
-# the lookup behaves the same on Linux CI and on Windows.
-TAXONOMY_JSON_PREFIX = "birdnet_taxonomy"
-TAXONOMY_JSON_GLOB = f"{TAXONOMY_JSON_PREFIX}*.json"
-
 
 MODELS_DIR = ROOT / "assets" / "models"
 
 
+def load_model_config() -> dict:
+    with open(MODELS_DIR / "model_config.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def load_labels_config() -> dict:
     """The `audioModel.labels` block of model_config.json."""
-    with open(MODELS_DIR / "model_config.json", encoding="utf-8") as f:
-        return json.load(f)["audioModel"]["labels"]
+    return load_model_config()["audioModel"]["labels"]
 
 
 DEFAULT_LABELS_CSV = MODELS_DIR / load_labels_config()["file"]
@@ -112,6 +109,15 @@ EXTRA_NAME_LOCALES = [
     "hr", "lt", "fa", "cy", "et",
 ]
 
+# Locale codes the taxonomy writes differently from our column names. The app
+# reads Chinese names from `common_name_zh-CN`; taxonomy v0.6 renamed its code
+# from `zh-CN` to `zh_CN`.
+NAME_LOCALE_ALIASES = {"zh_CN": "zh-CN"}
+
+# A species-name column with fewer names than this share of the species rows
+# means the taxonomy renamed or dropped a locale code.
+MIN_NAME_COVERAGE = 0.05
+
 # Directories
 IMAGE_CACHE_DIR = TOOLS_DIR / ".cache" / "species_images"
 IMAGE_OUTPUT_DIR = ROOT / "assets" / "species_images"
@@ -137,8 +143,8 @@ ALL_NAME_LOCALES = list(dict.fromkeys(NAME_LOCALES + EXTRA_NAME_LOCALES))
 # Audio labels carry the taxonomy's birdnet_id, so the join is by id. The
 # scientific names must agree as well. Sound classes are the exception: their
 # names come from sound_class_names.json, the model's own labels, which name
-# what each class was trained on (for example "Aircraft" for the taxonomy's
-# "Airplane") and are complete in every language. The taxonomy describes sound
+# what each class was trained on (taxonomy v0.5, for example, had "Airplane"
+# for "Aircraft") and are complete in every language. The taxonomy describes sound
 # classes in English only; sound_class_descriptions.json adds the other
 # description languages.
 #
@@ -271,6 +277,16 @@ def scientific_name_aliases(item: dict, all_keys: set[str]) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
+def common_names_by_column(names: dict[str, str] | None) -> dict[str, str]:
+    """A record's common names keyed by our locale codes."""
+    out = dict(names or {})
+    for source, column in NAME_LOCALE_ALIASES.items():
+        value = out.pop(source, "")
+        if value and not out.get(column):
+            out[column] = value
+    return out
+
+
 def cache_key(scientific_name: str, image_source: str = "") -> str:
     """Deterministic filename-safe hash for the download cache.
 
@@ -282,36 +298,22 @@ def cache_key(scientific_name: str, image_source: str = "") -> str:
 
 
 def resolve_taxonomy_json(taxonomy_json: Path) -> Path:
-    """Resolve the taxonomy JSON path, supporting downloaded API versions."""
+    """Validate that the taxonomy JSON is available.
+
+    There is no fallback to another version: a bundle built from the wrong
+    one looks complete but can miss names or point at other species.
+    """
+    model_version = load_model_config()["taxonomy"]["version"]
+    if model_version != TAXONOMY_VERSION:
+        sys.exit(
+            f"model_config.json names taxonomy {model_version}, but "
+            f"download_taxonomy_json.py is pinned to {TAXONOMY_VERSION}.")
     if taxonomy_json.exists():
         return taxonomy_json
-
-    if taxonomy_json == DEFAULT_TAXONOMY_JSON:
-        downloaded_exports = sorted(
-            (
-                path
-                for path in (TOOLS_DIR / "data").glob("*.json")
-                if path.name.lower().startswith(TAXONOMY_JSON_PREFIX)
-            ),
-            key=lambda path: (path.stat().st_mtime, path.name),
-            reverse=True,
-        )
-        if downloaded_exports:
-            selected = downloaded_exports[0]
-            print(f"Using downloaded taxonomy JSON at {selected} ...")
-            return selected
-
-    if taxonomy_json == DEFAULT_TAXONOMY_JSON and LEGACY_TAXONOMY_JSON.exists():
-        print(f"Using legacy taxonomy JSON at {LEGACY_TAXONOMY_JSON} ...")
-        return LEGACY_TAXONOMY_JSON
-
     sys.exit(
-        "Taxonomy JSON not found. Download it first with\n"
-        f"  python tools/download_taxonomy_json.py\n"
-        f"or pass --taxonomy-json PATH explicitly. Looked for {taxonomy_json} "
-        f"or {TOOLS_DIR / 'data' / TAXONOMY_JSON_GLOB}. "
-        f"Source URL: {TAXONOMY_DOWNLOAD_URL}"
-    )
+        f"Taxonomy JSON not found: {taxonomy_json}. Download it first with\n"
+        "  python tools/download_taxonomy_json.py\n"
+        "or pass --taxonomy-json PATH explicitly.")
 
 
 def resolve_labels_csv(labels_csv: Path) -> Path:
@@ -533,8 +535,8 @@ def rebuild_taxonomy_csv(entries: list[dict]) -> int:
     for item in sorted(entries, key=lambda e: e["key"]):
         entry = item["entry"]
         override = item["override"] or {}
-        cn_map = dict(entry.get("common_names") or {})
-        cn_map.update(override.get("common_names") or {})
+        cn_map = common_names_by_column(entry.get("common_names"))
+        cn_map.update(common_names_by_column(override.get("common_names")))
         img_info = entry.get("image") or {}
 
         aliases = scientific_name_aliases(item, all_keys)
@@ -587,6 +589,14 @@ def rebuild_taxonomy_csv(entries: list[dict]) -> int:
                     f"Line break in {col} of {item['key']}; "
                     "the app reads the file line by line")
         rows.append(row)
+
+    species_rows = [row for row in rows if row["record_type"] == "species"]
+    for loc in ALL_NAME_LOCALES:
+        named = sum(1 for row in species_rows if row[f"common_name_{loc}"])
+        if named < MIN_NAME_COVERAGE * len(species_rows):
+            sys.exit(
+                f"Only {named} of {len(species_rows)} species have a common name for "
+                f"'{loc}'; the taxonomy may use another code for it")
 
     # Write CSV
     with open(TAXONOMY_CSV_PATH, "w", encoding="utf-8", newline="") as f:
@@ -782,7 +792,7 @@ def main():
 
         # 6. Report
         print_report(model_count, legacy_count, image_results, desc_coverage, csv_rows)
-    except Exception:
+    except BaseException:  # sys.exit() in a step must restore them too
         restore_backups(backups)
         print("Build failed; restored previous species bundle outputs.", file=sys.stderr)
         raise

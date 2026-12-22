@@ -20,6 +20,10 @@
 /dev/models/december2026/*
 !/dev/models/december2026/*.py
 !/dev/models/december2026/RELEASE_README.md
+!/dev/models/december2026-geo41/
+/dev/models/december2026-geo41/*
+!/dev/models/december2026-geo41/*.py
+!/dev/models/december2026-geo41/RELEASE_README.md
 !/dev/run_onnx_reference.py
 assets/species_images/*
 !assets/species_images/dummy.webp

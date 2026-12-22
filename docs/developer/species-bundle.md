@@ -72,26 +72,20 @@ pip install -r tools/requirements-species-bundle.txt
 
 The taxonomy export is published by the BirdNET+ Taxonomy service.
 
-- Download page: `https://birdnet.tu-chemnitz.de/taxonomy/download`
-- API docs: `https://birdnet.tu-chemnitz.de/taxonomy/docs`
-- Direct JSON download: `https://birdnet.tu-chemnitz.de/taxonomy/api/download/json`
+- Releases: `https://github.com/birdnet-team/birdnet-taxonomy/releases`
+- Browser and API docs: `https://birdnet.tu-chemnitz.de/taxonomy/docs`
 
-The easiest way to fetch the current export is:
+Fetch the version the shipped models were built with:
 
 ```bash
 python tools/download_taxonomy_json.py
 ```
 
-That script saves the file into `tools/data/` using the filename returned by
-the API, for example `tools/data/BirdNET_Taxonomy_v0.5-Nov2026.json`. The
-bundle script picks up the newest `tools/data/birdnet_taxonomy*.json` without
-regard to letter case, so the API may rename its export between versions.
-
-If you prefer to download it manually, this is equivalent:
-
-```bash
-curl -L https://birdnet.tu-chemnitz.de/taxonomy/api/download/json -o tools/data/birdnet_taxonomy_0.5-Nov2026.json
-```
+That script downloads the tagged release, checks its SHA-256, and saves
+`tools/data/BirdNET+_Taxonomy_v<version>.json`. The version and the checksums
+are constants at the top of the script. Do not use the export of the taxonomy
+API for a build: it always has the newest version, and a new version can
+change names or column codes (v0.6 renamed `zh-CN` to `zh_CN`).
 
 ## Rebuild The Bundle
 
@@ -103,8 +97,9 @@ python tools/build_species_bundle.py
 
 Default behavior:
 
-- Taxonomy JSON: `tools/data/birdnet_taxonomy_0.5-Nov2026.json`, the version
-  the shipped models were built against (`TAXONOMY_VERSION` in the script)
+- Taxonomy JSON: the pinned version in `tools/data/`. The build stops if the
+  file is missing or if `model_config.json` names another version; it never
+  falls back to a different file
 - Image cache: `tools/.cache/species_images/`
 - Image output: 480x320 WebP at quality 70
 - Description locales: `en`, `de`, `fr`, `es`, `cs`, `pt`, `it`, `nl`, `pl`,
@@ -116,6 +111,10 @@ You can override the inputs or encoding settings if needed:
 ```bash
 python tools/build_species_bundle.py --taxonomy-json path/to/custom.json --quality 65
 ```
+
+The build also stops when a species-name language has almost no names, which
+means the taxonomy uses another code for it. `NAME_LOCALE_ALIASES` in the
+script maps such codes to the column names the app reads.
 
 A failed image download fails the build, so a release never silently ships
 placeholders. Re-run to retry (finished downloads are cached), or pass
@@ -138,8 +137,12 @@ again instead of reusing the old file.
 
 ## Notes
 
-- The builder can reuse a taxonomy export in `dev/` if one already exists
-  locally, but new workflows should use `tools/data/`.
+- The image service always serves the photos of the newest taxonomy version,
+  while names, photo credits, and licenses come from the pinned one. Before a
+  release build, check that the version in the title of
+  `https://birdnet.cornell.edu/taxonomy/openapi.json` is still the pinned
+  version. If it is newer, a changed photo would ship with the credit of the
+  old one.
 - `taxonomy.csv` is tracked in git. The images and descriptions are not; the
   release workflow runs this script to produce them.
 - This workflow does not build ONNX models. Use the model pipeline and GitHub

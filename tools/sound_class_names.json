@@ -40,7 +40,7 @@
       "zh-CN": "飞机"
     },
     "scientific_name": "Aircraft",
-    "taxonomy_scientific_name": "Airplane"
+    "taxonomy_scientific_name": "Aircraft"
   },
   "BN90013": {
     "common_name": "Boat",
@@ -126,7 +126,7 @@
       "zh-CN": "车辆喇叭"
     },
     "scientific_name": "Vehicle horn",
-    "taxonomy_scientific_name": "Car horn"
+    "taxonomy_scientific_name": "Vehicle horn"
   },
   "BN90023": {
     "common_name": "Chainsaw",
@@ -513,7 +513,7 @@
       "zh-CN": "电动工具"
     },
     "scientific_name": "Power tool",
-    "taxonomy_scientific_name": "Power tools"
+    "taxonomy_scientific_name": "Power tool"
   },
   "BN90098": {
     "common_name": "Sawing",
@@ -642,7 +642,7 @@
       "zh-CN": "机动车"
     },
     "scientific_name": "Motor vehicle",
-    "taxonomy_scientific_name": "Traffic"
+    "taxonomy_scientific_name": "Motor vehicle"
   },
   "BN90120": {
     "common_name": "Train",

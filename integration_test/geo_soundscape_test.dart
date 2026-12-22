@@ -136,6 +136,31 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   testWidgets(
+    'a class covers the ranges of species split off after its training',
+    (tester) async {
+      // The audio model has one class for each of these, the geo-model scores
+      // the split-off species on its own. The build merges them (SPLIT_SPECIES
+      // in dev/models/december2026-geo41/).
+      const places = {
+        'Cistothorus palustris': (40.8, -111.9), // Marsh Wren, Utah
+        'Tringa semipalmata': (47.5, -99.0), // Willet, North Dakota
+        'Bubo virginianus': (-17.0, -57.0), // Great Horned Owl, Pantanal
+        'Patagona gigas': (-0.2, -78.5), // Giant Hummingbird, Quito
+      };
+      for (final entry in places.entries) {
+        final scores = await geoModel.predict(
+          latitude: entry.value.$1,
+          longitude: entry.value.$2,
+          week: 20,
+        );
+        debugPrint('${entry.key}: ${scores[entry.key]?.toStringAsFixed(3)}');
+        expect(scores[entry.key], greaterThan(0.1), reason: entry.key);
+      }
+    },
+    timeout: const Timeout(Duration(minutes: 2)),
+  );
+
+  testWidgets(
     'Audio classifier on soundscape_32k.raw detects birds (Blue Jay, House Finch)',
     (tester) async {
       // Read raw 32kHz audio from test fixtures on device storage.

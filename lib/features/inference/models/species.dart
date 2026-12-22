@@ -35,9 +35,9 @@ class Species {
   /// Taxonomic classes of the animals the model detects.
   ///
   /// Every label whose [className] is not one of these is a sound class. The
-  /// model build (`dev/models/december2026/build_december2026.py`) leaves out
-  /// animals outside these four classes, so the rule cannot misfile a
-  /// species.
+  /// model build (`dev/models/december2026-geo41/build_december2026_geo41.py`)
+  /// leaves out animals outside these four classes, so the rule cannot misfile
+  /// a species.
   static const Set<String> wildlifeClasses = {
     'Aves',
     'Mammalia',
