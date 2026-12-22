@@ -92,6 +92,7 @@ This file is for coding agents working in this repository.
   1. `python tools/download_taxonomy_json.py` (downloads that version from the tagged release of `birdnet-team/birdnet-taxonomy`, checks its SHA-256, and saves it into `tools/data/`; never the live export, which moves to the next version on its own).
   2. `python tools/build_species_bundle.py` from the repo root with the `.venv` active.
 - `tools/species_image_hashes.json` ties each photo to its credit. When the build reports a changed photo, never edit the digests or drop the check to make it pass: the photo would ship with the wrong photographer and license. Renew them only with `python tools/pin_species_images.py` after a taxonomy or species update.
+- Never load a species photo from the taxonomy API at run time or link to it from an export: the address serves whatever photo the latest taxonomy has, while the credit comes from the app. The HTML report embeds the bundled photos (`lib/features/history/services/report_photos.dart`).
 - Workflow and file formats: `docs/developer/species-bundle.md`.
 
 ## Model and Taxonomy Updates

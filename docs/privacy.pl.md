@@ -1,6 +1,6 @@
 # Polityka prywatności BirdNET Live
 
-**Ostatnia aktualizacja:** 8 grudnia 2026 r.
+**Ostatnia aktualizacja:** 22 grudnia 2026 r.
 
 Niniejsza Polityka prywatności dotyczy **BirdNET Live** (dalej **aplikacja**). Aplikacja jest rozwijana i oferowana przez **BirdNET-Team** (dalej **deweloper** lub **my**).
 
@@ -92,7 +92,7 @@ Jeśli zezwolisz na dostęp do lokalizacji przez cały czas, aplikacja podczas t
 
 Dane sesji możesz eksportować w wielu formatach (Raven Selection Tables, CSV, JSON, GPX) i w **Ustawienia → Eksport i synchronizacja → Formaty** zaznaczyć dowolną kombinację formatów naraz; wybrane formaty są pakowane razem do jednego pliku ZIP obok klipów audio i opcjonalnego samodzielnego raportu HTML. Eksporty są generowane lokalnie i udostępniane przez systemowy panel udostępniania. Aplikacja nie przesyła danych eksportu na żaden serwer, z wyjątkiem miejsc docelowych przesyłania, które dodasz samodzielnie (zobacz poniżej). Eksporty i przesyłane pliki podają też model urządzenia, wersję systemu operacyjnego i wersję aplikacji.
 
-Raport HTML po otwarciu w przeglądarce nie łączy się z żadnym serwerem. Najpierw pyta o zgodę; dopiero po niej wczytuje zdjęcia gatunków z `birdnet.cornell.edu`, a jeśli zawiera mapę — także bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają wtedy adres IP osoby, która otworzyła raport; serwer BirdNET poznaje ponadto pokazane w nim gatunki. Przeglądarka może zapamiętać odpowiedź dla kolejnych raportów. Bez połączenia z internetem raport nie pokazuje zdjęć ani mapy.
+Raport HTML po otwarciu w przeglądarce nie łączy się z żadnym serwerem. Zdjęcia gatunków są częścią pliku. Jeśli raport zawiera mapę, najpierw pyta o zgodę; dopiero po niej wczytuje bibliotekę map z `unpkg.com` i kafelki mapy z `tile.openstreetmap.org`. Te usługi poznają wtedy adres IP osoby, która otworzyła raport. Przeglądarka może zapamiętać odpowiedź dla kolejnych raportów. Bez połączenia z internetem raport nie pokazuje mapy.
 
 ## Miejsca docelowe przesyłania
 

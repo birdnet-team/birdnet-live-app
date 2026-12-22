@@ -1,6 +1,6 @@
 # Informativa sulla Privacy di BirdNET Live
 
-**Ultimo aggiornamento:** 8 dicembre 2026
+**Ultimo aggiornamento:** 22 dicembre 2026
 
 Questa Informativa sulla Privacy si applica a **BirdNET Live** (l'**app**). L'app è sviluppata e offerta da **BirdNET-Team** (lo **sviluppatore**, **noi** o **nostro**).
 
@@ -92,7 +92,7 @@ Se consenti sempre l'accesso alla posizione, durante un Survey l'app registra la
 
 Puoi esportare i dati di sessione in più formati (Raven Selection Tables, CSV, JSON, GPX) e spuntare qualsiasi combinazione di formati contemporaneamente sotto **Impostazioni → Esportazione e sincronizzazione → Formati**; i formati selezionati vengono raggruppati in un unico ZIP insieme alle clip audio e al report HTML autonomo opzionale. Le esportazioni sono generate localmente e condivise tramite il pannello di condivisione del sistema. L'app non carica alcun dato di esportazione su server, tranne verso le destinazioni di caricamento che hai aggiunto tu stesso (vedi sotto). Le esportazioni e i caricamenti indicano anche il modello del dispositivo, la versione del sistema operativo e la versione dell'app.
 
-Quando viene aperto in un browser, un report HTML non contatta alcun server. Prima chiede il consenso; solo dopo carica le immagini delle specie da `birdnet.cornell.edu` e, se contiene una mappa, la libreria della mappa da `unpkg.com` e le tessere della mappa da `tile.openstreetmap.org`. Questi servizi vedono allora l'indirizzo IP di chi ha aperto il report; il server BirdNET vede inoltre quali specie mostra. Il browser può ricordare la risposta per i report successivi. Senza connessione a Internet il report non mostra né immagini né mappa.
+Quando viene aperto in un browser, un report HTML non contatta alcun server. Le foto delle specie fanno parte del file. Se contiene una mappa, prima chiede il consenso; solo dopo carica la libreria della mappa da `unpkg.com` e le tessere della mappa da `tile.openstreetmap.org`. Questi servizi vedono allora l'indirizzo IP di chi ha aperto il report. Il browser può ricordare la risposta per i report successivi. Senza connessione a Internet il report non mostra la mappa.
 
 ## Destinazioni di caricamento
 

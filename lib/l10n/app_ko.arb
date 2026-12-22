@@ -583,7 +583,7 @@
   "settingsHelpExportJson": "Session 전체를 담은 구조화된 `.json` 문서를 저장합니다. 모든 감지와 Session 메타데이터(설정, 모델 정보, 날씨, 무결성 정보)가 포함됩니다. 프로그램 처리와 재가져오기에 적합합니다.",
   "settingsHelpExportGpx": "기록된 GPS 경로와 위치가 있는 감지마다 웨이포인트를 담은 `.gpx` 파일을 저장합니다. 지도 도구에서 사용합니다. GPS를 켜고 녹음한 Session에서만 의미가 있으며, Survey는 다른 형식을 선택하면 GPX가 자동으로 포함됩니다.",
   "settingsHelpIncludeAudioFiles": "활성화되면 내보낸 Session에 메타데이터 표와 함께 저장된 오디오 파일이 포함됩니다. 보관과 재분석에 유용하지만 파일이 훨씬 커집니다.",
-  "settingsHelpExportHtmlReport": "활성화되면 내보내기 ZIP에 Session 이름을 딴 독립 HTML 보고서(`<session>_report.html`)가 포함되어, 여러 번 내보내도 보고서가 덮어쓰이지 않습니다. 브라우저에서 열면 지도, 감지별 카드, 오디오 플레이어가 있는 Session 요약을 볼 수 있습니다. 온라인일 때 BirdNET 분류 서비스에서 종 이미지를 불러옵니다.",
+  "settingsHelpExportHtmlReport": "활성화되면 내보내기 ZIP에 Session 이름을 딴 독립 HTML 보고서(`<session>_report.html`)가 포함되어, 여러 번 내보내도 보고서가 덮어쓰이지 않습니다. 브라우저에서 열면 지도, 감지별 카드, 오디오 플레이어가 있는 Session 요약을 볼 수 있습니다. 종 사진은 보고서에 포함되어 있어 지도에만 인터넷 연결이 필요합니다.",
   "settingsHelpExportAppMetadata": "활성화되면 내보내기 ZIP에 BirdNET Live 출처 정보를 담은 `*.metadata.json` 파일이 포함됩니다. 앱·모델 버전, Session 시작 시점의 날씨, 오디오 무결성 경고가 들어 있습니다. 비활성화되면 앱 전용 파일 없이 오디오와 선택한 형식만 공유합니다.",
   "fileAnalysisNext": "다음",
   "fileAnalysisStart": "분석 시작",

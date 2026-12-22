@@ -23,12 +23,13 @@
 //   - Footer with BirdNET Live attribution.
 //
 // Pragmatic by design:
-//   - Species images come from Cornell's taxonomy API - needs internet.
-//     Each card credits its photo: photographer, license, and source.
+//   - Species photos are embedded: the ones bundled with the app, so each stays
+//     with the credit on its card (photographer, license, and source) and
+//     shows offline. See `services/report_photos.dart`.
 //   - Leaflet from unpkg.com CDN - map degrades gracefully offline.
 //   - Nothing external is fetched when the report opens. The reader is asked
-//     first (banner under the header, button in the map card); the answer can
-//     be remembered in the browser's localStorage. See `initExternal()`.
+//     before the map is loaded; the answer can be remembered in the browser's
+//     localStorage. See `initMapConsent()`.
 //
 // The function returns the full HTML as a String. Bundling into the
 // export ZIP happens in `session_export.dart`.
@@ -55,6 +56,9 @@ import 'services/session_audio_trim.dart';
 /// clips. When set and [clipFileMap] is null, the report renders one
 /// player at the top and uses time-anchored cards (no per-detection
 /// `<audio>` tags).
+///
+/// [speciesPhotos] holds the photos to embed, as returned by
+/// `loadReportPhotos`. A species without one gets a placeholder and no credit.
 String buildHtmlReport(
   LiveSession session, {
   Map<int, String>? clipFileMap,
@@ -62,6 +66,7 @@ String buildHtmlReport(
   TaxonomyService? taxonomy,
   String speciesLocale = 'en',
   Map<String, dynamic>? metadata,
+  Map<String, String> speciesPhotos = const {},
 }) {
   final dt = DateFormat('EEEE, MMMM d, yyyy HH:mm')
       .format(session.startTime.toLocal());
@@ -82,24 +87,6 @@ String buildHtmlReport(
   // blocked CDN kills Leaflet outright). This link is plain HTML, so it works
   // no matter what the browser refuses to fetch.
   final osmLinkHtml = hasMap ? _buildOsmLinkHtml(_sessionCenter(session)) : '';
-
-  // Wording of the external-content prompt. Photos exist whenever there is a
-  // species card; the map only when the Session has a position.
-  final externalWhat = hasDetections && hasMap
-      ? 'Species photos and the interactive map'
-      : (hasMap ? 'The interactive map' : 'Species photos');
-  final externalShort = hasDetections && hasMap
-      ? 'photos and map'
-      : (hasMap ? 'map' : 'photos');
-  final externalHosts = [
-    if (hasDetections) 'birdnet.cornell.edu',
-    if (hasMap) ...['unpkg.com', 'tile.openstreetmap.org'],
-  ].map((h) => '<code>$h</code>').join(', ');
-  final externalSees = [
-    if (hasDetections)
-      'the BirdNET server also sees which species this report shows',
-    if (hasMap) 'the map service sees which area you view',
-  ].join(', and ');
 
   // Quick stats for the header bar. Species are keyed like the cards below:
   // by current scientific name, so an older and a current name count once.
@@ -146,6 +133,7 @@ String buildHtmlReport(
     clipFileMap: clipFileMap,
     taxonomy: taxonomy,
     speciesLocale: speciesLocale,
+    speciesPhotos: speciesPhotos,
   );
 
   // The footer's photo note refers to the credits on the species cards.
@@ -288,26 +276,27 @@ section.card h2 {
   letter-spacing: 0;
 }
 
-/* -- External content prompt -------------------------------- */
-.ext-consent { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
-.ext-consent p { margin: 0 0 10px; }
-.ext-consent b { color: var(--text); }
-.ext-consent code { font-size: 12px; }
+/* -- Map prompt --------------------------------------------- */
+#map-consent {
+  height: auto; flex-direction: column; gap: 12px;
+  padding: 16px; font-size: 13px; line-height: 1.5;
+}
+#map-consent p { margin: 0; }
+#map-consent b { color: var(--text); }
+#map-consent code { font-size: 12px; }
 .ext-actions { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
 .ext-actions label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.ext-load-btn {
+#map-load {
   background: var(--primary) !important;
   border-color: var(--primary) !important;
   color: #fff !important;
   font-weight: 600;
 }
+#map-auto { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
 .link-btn {
   border: 0; padding: 0; background: none; cursor: pointer;
   color: var(--primary); font: inherit; text-decoration: underline;
 }
-/* Photos wait for the reader's go-ahead; see initExternal(). */
-.det-thumb img:not([src]) { display: none; }
-#map-consent { flex-direction: column; gap: 10px; text-align: center; padding: 12px; }
 html:not(.player-js) #map-consent { display: none; }
 
 /* -- Map ---------------------------------------------------- */
@@ -749,7 +738,7 @@ footer a { color: var(--primary); text-decoration: none; }
 @media print {
   body { background: white; padding: 12px; }
   section.card, header.report, .detection { box-shadow: none !important; }
-  #map, .map-fallback, #timeline-section, .ext-consent { display: none !important; }
+  #map, .map-fallback, #timeline-section, #map-auto { display: none !important; }
   audio, .toolbar { display: none !important; }
   /* Browser-specific troubleshooting hints are meaningless on paper. */
   .notice { display: none !important; }
@@ -777,17 +766,6 @@ footer a { color: var(--primary); text-decoration: none; }
   <div class="meta-grid">$metadataRows</div>
 </header>
 
-${hasMap || hasDetections ? '''<section class="card ext-consent" id="ext-consent" hidden>
-  <div id="ext-ask">
-    <p><b>External content is not loaded yet.</b> $externalWhat come${hasDetections ? '' : 's'} from external services ($externalHosts). Loading ${hasDetections && hasMap ? 'them' : (hasMap ? 'it' : 'them')} tells these services your IP address; $externalSees.</p>
-    <div class="ext-actions">
-      <button type="button" class="action-btn ext-load-btn">Load $externalShort</button>
-      <label><input type="checkbox" id="ext-remember"> Always load ${hasDetections ? 'them' : 'it'} in reports on this device</label>
-    </div>
-  </div>
-  <div id="ext-auto" hidden>External content ($externalShort) is loaded automatically on this device. <button type="button" class="link-btn" id="ext-forget">Stop loading automatically</button></div>
-</section>''' : ''}
-
 ${hasDetections ? '''<section class="card" id="timeline-section">
   <h2>Detection timeline</h2>
   <div class="chart-summary" id="timeline-summary"></div>
@@ -801,9 +779,13 @@ ${hasMap ? '''<section class="card">
   </div>
   <div id="map" hidden></div>
   <div class="map-fallback" id="map-consent">
-    <span>The interactive map is loaded from external services and waits for your go-ahead.</span>
-    <button type="button" class="action-btn ext-load-btn">Load $externalShort</button>
+    <p><b>The interactive map is not loaded yet.</b> It comes from external services (<code>unpkg.com</code>, <code>tile.openstreetmap.org</code>). Loading it tells these services your IP address, and the map service sees which area you view.</p>
+    <div class="ext-actions">
+      <button type="button" class="action-btn" id="map-load">Load map</button>
+      <label><input type="checkbox" id="map-remember"> Always load it in reports on this device</label>
+    </div>
   </div>
+  <div id="map-auto" hidden>The map is loaded automatically on this device. <button type="button" class="link-btn" id="map-forget">Stop loading automatically</button></div>
   <div class="notice" id="map-notice"></div>
   <noscript><div class="map-fallback">Enable JavaScript to view the interactive map.</div></noscript>
 </section>''' : ''}
@@ -854,7 +836,7 @@ ${extendedRows.isEmpty ? '' : '''<section class="card">
 <footer>
   $footerContextHtml
   Generated by <a href="https://birdnet.cornell.edu" target="_blank" rel="noopener">BirdNET Live</a> &middot;
-  Species data &copy; <a href="https://birdnet.cornell.edu" target="_blank" rel="noopener">Cornell Lab of Ornithology</a>${hasPhotoCredits ? ' &middot; Species photos by their photographers; each is credited on its species card' : ''}${hasMap ? ' &middot; Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' : ''}
+  Species data &copy; <a href="https://birdnet.cornell.edu" target="_blank" rel="noopener">Cornell Lab of Ornithology</a>${hasPhotoCredits ? ' &middot; Species photos by their photographers, cropped and resized; each is credited on its species card' : ''}${hasMap ? ' &middot; Map &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' : ''}
 </footer>
 
 </div>
@@ -934,60 +916,42 @@ function initTimeline() {
   lbl(durationSeconds, W, 'right');
 }
 
-/* -- External content (photos, map) ------------------------------ */
-/* Opening the report contacts no server. Species photos and the map wait
-   until the reader presses a load button; ticking the box stores the answer
-   in localStorage so later reports load right away. Browsers differ on how
-   far that reaches for file:// pages (all local files, one file, or not at
-   all), hence the try/catch and no promise of more than "this device". */
-var EXT_KEY = 'birdnetLiveReportExternal';
-var extLoaded = false;
+/* -- Map prompt -------------------------------------------------- */
+/* Opening the report contacts no server. The map waits until the reader
+   presses the load button; ticking the box stores the answer in localStorage
+   so later reports load it right away. Browsers differ on how far that
+   reaches for file:// pages (all local files, one file, or not at all), hence
+   the try/catch and no promise of more than "this device". */
+var MAP_KEY = 'birdnetLiveReportMap';
 
-function extRemembered() {
-  try { return localStorage.getItem(EXT_KEY) === '1'; } catch (e) { return false; }
+function mapRemembered() {
+  try { return localStorage.getItem(MAP_KEY) === '1'; } catch (e) { return false; }
 }
 
-function setExtRemembered(on) {
+function setMapRemembered(on) {
   try {
-    if (on) localStorage.setItem(EXT_KEY, '1');
-    else localStorage.removeItem(EXT_KEY);
+    if (on) localStorage.setItem(MAP_KEY, '1');
+    else localStorage.removeItem(MAP_KEY);
   } catch (e) {}
 }
 
-function loadExternal() {
-  if (extLoaded) return;
-  extLoaded = true;
-  document.querySelectorAll('img[data-src]').forEach(function(img) {
-    img.src = img.getAttribute('data-src');
-  });
-  loadMap();
-  var box = document.getElementById('ext-consent');
-  if (!box) return;
-  if (extRemembered()) {
-    document.getElementById('ext-ask').hidden = true;
-    document.getElementById('ext-auto').hidden = false;
-  } else {
-    box.hidden = true;
+function initMapConsent() {
+  var btn = document.getElementById('map-load');
+  if (!btn) return;
+  var auto = document.getElementById('map-auto');
+  function load() {
+    auto.hidden = !mapRemembered();
+    loadMap();
   }
-}
-
-function initExternal() {
-  var box = document.getElementById('ext-consent');
-  if (!box) return;
-  box.hidden = false;
-  document.querySelectorAll('.ext-load-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var remember = document.getElementById('ext-remember');
-      if (remember && remember.checked) setExtRemembered(true);
-      loadExternal();
-    });
+  btn.addEventListener('click', function() {
+    if (document.getElementById('map-remember').checked) setMapRemembered(true);
+    load();
   });
-  var forget = document.getElementById('ext-forget');
-  if (forget) forget.addEventListener('click', function() {
-    setExtRemembered(false);
-    box.hidden = true;
+  document.getElementById('map-forget').addEventListener('click', function() {
+    setMapRemembered(false);
+    auto.hidden = true;
   });
-  if (extRemembered()) loadExternal();
+  if (mapRemembered()) load();
 }
 
 /* Adds Leaflet to the page, then draws the map. The integrity hashes pin
@@ -1070,23 +1034,38 @@ function initMap() {
       { color: '#0d6efd', weight: 4, opacity: 0.8 }).addTo(map);
     bounds.extend(poly.getBounds());
   }
+  /* The photos are embedded once, in the species cards. Pins take theirs from
+     one style rule per species and popups are built when opened, so thousands
+     of detections do not copy the image data thousands of times. */
+  var photos = {};
+  var pinCss = '';
+  document.querySelectorAll('.detection[data-birdnet-id] .det-thumb img').forEach(function(img) {
+    var id = img.closest('.detection').getAttribute('data-birdnet-id');
+    photos[id] = img.src;
+    pinCss += '.pin-' + id + '{background-image:url(' + img.src + ')}';
+  });
+  var pinStyle = document.createElement('style');
+  pinStyle.textContent = pinCss;
+  document.head.appendChild(pinStyle);
   if (data.detections) {
     data.detections.forEach(function(d) {
       if (d.lat == null || d.lon == null) return;
+      var photo = photos[d.birdnetId];
       var icon = L.divIcon({
         className: '',
-        html: d.img
-          ? '<div class="species-pin" style="background-image:url(\\'' + d.img + '\\')"></div>'
+        html: photo
+          ? '<div class="species-pin pin-' + d.birdnetId + '"></div>'
           : '<div class="species-pin fallback"></div>',
         iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -20]
       });
       var m = L.marker([d.lat, d.lon], { icon: icon }).addTo(map);
-      var popup = '<div class="popup-card">'
-        + (d.img ? '<img src="' + d.img + '" alt="">' : '')
-        + '<div class="pop-body"><b>' + escHtml(d.common) + '</b>'
-        + '<i>' + escHtml(d.sci) + '</i>'
-        + '<span>' + Math.round(d.conf * 100) + '%</span></div></div>';
-      m.bindPopup(popup);
+      m.bindPopup(function() {
+        return '<div class="popup-card">'
+          + (photo ? '<img src="' + photo + '" alt="">' : '')
+          + '<div class="pop-body"><b>' + escHtml(d.common) + '</b>'
+          + '<i>' + escHtml(d.sci) + '</i>'
+          + '<span>' + Math.round(d.conf * 100) + '%</span></div></div>';
+      });
       bounds.extend(m.getLatLng());
     });
   }
@@ -1289,7 +1268,7 @@ function fmtDuration(seconds) {
 /* -- Boot -------------------------------------------------------- */
 window.addEventListener('load', function() {
   initTimeline();
-  initExternal();
+  initMapConsent();
   initDetections();
   initAudioPlayers();
 });
@@ -1325,7 +1304,6 @@ String _buildDataPayload(
       'altAccuracy': d.altitudeAccuracy,
       'fixTime': d.locationFixTime?.toUtc().toIso8601String(),
       'clip': clipName != null ? Uri.encodeComponent(clipName) : null,
-      'img': _speciesThumbUrl(d.scientificName, taxonomy),
     });
   }
 
@@ -1412,23 +1390,6 @@ int _timelineDurationSeconds(LiveSession session) {
 
 // -- Detection cards ---------------------------------------------------------
 
-/// Thumbnail URL of a species on the taxonomy image service.
-///
-/// The service is keyed by the taxonomy's own scientific name, so the URL is
-/// derived from the bundled entry where there is one: a detection stored
-/// under an older name, or a sound class whose model label differs from the
-/// taxonomy name, would otherwise ask for a picture that does not exist.
-String _speciesThumbUrl(String scientificName, TaxonomyService? taxonomy) {
-  const mediumSuffix = 'size=medium';
-  final bundled = taxonomy?.lookup(scientificName)?.imageUrl;
-  if (bundled != null && bundled.endsWith(mediumSuffix)) {
-    final base = bundled.substring(0, bundled.length - mediumSuffix.length);
-    return '${base}size=thumb';
-  }
-  final encodedSci = Uri.encodeComponent(scientificName);
-  return 'https://birdnet.cornell.edu/taxonomy/api/image/$encodedSci?size=thumb';
-}
-
 /// Credit line for the photo of [taxon], or `''` when the taxonomy gives no
 /// credit: "Photo: Kent Ross · CC BY-NC · iNaturalist", with the license
 /// linked, or "Photo: © Ryan Schain / Macaulay Library", linked to the photo's
@@ -1469,6 +1430,7 @@ String _buildDetectionsHtml(
   Map<int, String>? clipFileMap,
   TaxonomyService? taxonomy,
   String speciesLocale = 'en',
+  Map<String, String> speciesPhotos = const {},
 }) {
   if (session.detections.isEmpty) return '';
   final timeFmt = DateFormat('HH:mm:ss');
@@ -1525,7 +1487,7 @@ String _buildDetectionsHtml(
     final bestPct = (bestConf * 100).round();
     final bestClass = bestConf >= 0.7 ? 'high' : (bestConf < 0.4 ? 'low' : '');
 
-    final imgUrl = _speciesThumbUrl(sci, taxonomy);
+    final photo = speciesPhotos[sci];
 
     final taxon = taxonomy?.lookup(sci);
     final birdnetId = _birdnetId(sci, taxonomy);
@@ -1556,10 +1518,9 @@ String _buildDetectionsHtml(
     );
     buf.writeln('    <div class="det-thumb">');
     buf.writeln(
-      // `data-src`, not `src`: the photo is fetched only after the reader
-      // agrees to external content (loadExternal() in the page script).
-      '      <img data-src="${_esc(imgUrl)}" alt="${_esc(common)}"'
-      ' onerror="this.outerHTML=\'<div class=&quot;placeholder&quot;>No image</div>\'">',
+      photo != null
+          ? '      <img src="${_esc(photo)}" alt="${_esc(common)}" decoding="async">'
+          : '      <div class="placeholder">No image</div>',
     );
     buf.writeln('    </div>');
     buf.writeln('    <div class="det-info">');
@@ -1599,7 +1560,8 @@ String _buildDetectionsHtml(
       }
       buf.writeln('      </div>');
     }
-    final creditHtml = _photoCreditHtml(taxon);
+    // Never a credit without the photo it belongs to.
+    final creditHtml = photo == null ? '' : _photoCreditHtml(taxon);
     if (creditHtml.isNotEmpty) buf.writeln('      $creditHtml');
     buf.writeln('    </div>');
     buf.writeln(
