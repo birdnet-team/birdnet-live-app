@@ -272,7 +272,9 @@ Run everything from the repository root with the Python environment active
    `tools/legacy_species.csv`, `tools/sound_class_names.json`, and
    `test/fixtures/released_species_names.txt`. It then verifies the result
    against the source models and stops on any mismatch.
-4. Rebuild the species bundle: `python tools/build_species_bundle.py`. See
+4. Record the photos of the new taxonomy or species
+   (`python tools/pin_species_images.py`), then rebuild the species bundle:
+   `python tools/build_species_bundle.py`. See
    [Species Bundle](species-bundle.md).
 5. Regenerate the reference detections and test fixtures:
    `python dev/run_onnx_reference.py`.

@@ -83,7 +83,7 @@ publisher's own distribution channel.
 | Gradle distribution | Gradle wrapper | `services.gradle.org` | SHA-256 pin |
 | `nuget.exe`, `Microsoft.Windows.CppWinRT` | `geolocator_windows`, `permission_handler_windows` | `dist.nuget.org`, `api.nuget.org` | HTTPS only |
 | Inno Setup | release workflow | runner image / Chocolatey | HTTPS only |
-| Taxonomy export, species images | `tools/download_taxonomy_json.py`, `tools/build_species_bundle.py` | GitHub release of `birdnet-team/birdnet-taxonomy`; images from `birdnet.cornell.edu` | taxonomy version and SHA-256 pinned in `download_taxonomy_json.py`; the bundle script checks IDs against the model labels; the images are not pinned, see [Species Bundle](species-bundle.md#notes) |
+| Taxonomy export, species images | `tools/download_taxonomy_json.py`, `tools/build_species_bundle.py` | GitHub release of `birdnet-team/birdnet-taxonomy`; images from `birdnet.cornell.edu` | taxonomy version and SHA-256 pinned in `download_taxonomy_json.py`; the bundle script checks IDs against the model labels; the photos are pinned by SHA-256, see [Species Bundle](species-bundle.md#photos-and-their-credits) |
 
 ## When a source disappears or changes
 

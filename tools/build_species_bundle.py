@@ -66,6 +66,9 @@ SOUND_CLASS_NAMES_JSON = TOOLS_DIR / "sound_class_names.json"
 SOUND_CLASS_DESCRIPTIONS_JSON = TOOLS_DIR / "sound_class_descriptions.json"
 RETIRED_SPECIES_JSON = TOOLS_DIR / "retired_species.json"
 RETIRED_IMAGE_DIR = TOOLS_DIR / "retired_species_images"
+# Written by pin_species_images.py: the SHA-256 of every photo as the image
+# service sent it while its credits were those of the pinned taxonomy.
+IMAGE_HASHES_JSON = TOOLS_DIR / "species_image_hashes.json"
 
 MODELS_DIR = ROOT / "assets" / "models"
 
@@ -327,23 +330,50 @@ def resolve_labels_csv(labels_csv: Path) -> Path:
     )
 
 
-def download_image(url: str, cache_path: Path) -> bytes | None:
-    """Download an image from *url*, writing to *cache_path*.
+def load_image_hashes() -> dict[str, str]:
+    """BirdNET ID -> SHA-256 of the species' photo, for the pinned taxonomy."""
+    with open(IMAGE_HASHES_JSON, encoding="utf-8") as f:
+        pins = json.load(f)
+    if pins["taxonomy_version"] != TAXONOMY_VERSION:
+        sys.exit(
+            f"{IMAGE_HASHES_JSON.name} is for taxonomy {pins['taxonomy_version']}, "
+            f"not {TAXONOMY_VERSION}. Run python tools/pin_species_images.py")
+    return pins["sha256"]
 
-    Returns raw bytes on success, None on failure.  Skips download if
-    *cache_path* already exists.
-    """
-    if cache_path.exists():
-        return cache_path.read_bytes()
+
+def fetch_image(url: str) -> bytes | None:
+    """Download an image; None when that fails."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "BirdNET-Live-Builder/1.0"})
         with urllib.request.urlopen(req, timeout=30) as resp:
-            data = resp.read()
-        cache_path.write_bytes(data)
-        return data
+            return resp.read()
     except Exception as exc:
         print(f"  WARN: download failed for {url}: {exc}")
         return None
+
+
+def download_image(url: str, cache_path: Path, sha256: str | None) -> tuple[bytes | None, str]:
+    """The photo with the digest *sha256*, from the cache or from *url*.
+
+    Returns (bytes, status) with status 'cached', 'ok', 'failed' (no
+    download), or 'changed'. The image service has no versions: it sends
+    the photo of its newest taxonomy, whose photographer and license may not
+    be the ones in ours. Such a photo is never used and never cached.
+    """
+    def is_pinned(data: bytes) -> bool:
+        return hashlib.sha256(data).hexdigest() == sha256
+
+    if cache_path.exists():
+        data = cache_path.read_bytes()
+        if is_pinned(data):
+            return data, "cached"
+    data = fetch_image(url)
+    if data is None:
+        return None, "failed"
+    if not is_pinned(data):
+        return None, "changed"
+    cache_path.write_bytes(data)
+    return data, "ok"
 
 
 def process_image(
@@ -410,11 +440,13 @@ def download_and_resize_images(
     """Download, resize, and save species images.
 
     Returns {scientific_name: status} where status is
-    'ok', 'cached', 'no_url', or 'failed'.
+    'ok', 'cached', 'no_url', 'failed', or 'changed' (not the photo our
+    credits are for).
     """
     IMAGE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+    hashes = load_image_hashes()
     results: dict[str, str] = {}
 
     # Build work items: (key, birdnet_id, image_url, cache_path)
@@ -445,20 +477,17 @@ def download_and_resize_images(
 
     def _process(item):
         sci, bid, url, cp = item
-        already_cached = cp.exists()
-        raw = download_image(url, cp)
+        raw, status = download_image(url, cp, hashes.get(bid))
         if raw is None:
-            return sci, "failed"
+            return sci, status
         try:
             webp = process_image(raw, target_w, target_h, quality)
         except Exception as exc:
             print(f"  WARN: resize failed for {sci}: {exc}")
-            # Do not keep a download that is not an image.
-            cp.unlink(missing_ok=True)
             return sci, "failed"
         out_path = IMAGE_OUTPUT_DIR / f"{bid}.webp"
         out_path.write_bytes(webp)
-        return sci, "cached" if already_cached else "ok"
+        return sci, status
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(_process, item): item for item in work}
@@ -507,8 +536,10 @@ def extract_descriptions(entries: list[dict], locales: list[str]) -> dict[str, i
     return coverage
 
 
-def rebuild_taxonomy_csv(entries: list[dict]) -> int:
+def rebuild_taxonomy_csv(entries: list[dict], without_photo: set[str]) -> int:
     """Rebuild taxonomy.csv: one row per bundle entry.
+
+    The species in *without_photo* show the placeholder and get no credit.
 
     Returns number of rows written.
     """
@@ -538,6 +569,7 @@ def rebuild_taxonomy_csv(entries: list[dict]) -> int:
         cn_map = common_names_by_column(entry.get("common_names"))
         cn_map.update(common_names_by_column(override.get("common_names")))
         img_info = entry.get("image") or {}
+        credit = {} if item["key"] in without_photo else entry
 
         aliases = scientific_name_aliases(item, all_keys)
         for alias in aliases:
@@ -569,9 +601,9 @@ def rebuild_taxonomy_csv(entries: list[dict]) -> int:
             "commonness": text(entry.get("commonness")),
             "description_source": text(entry.get("description_source")),
             "image_url": img_info.get("medium", ""),
-            "image_author": text(entry.get("image_author")),
-            "image_license": text(entry.get("image_license")),
-            "image_source": text(entry.get("image_source")),
+            "image_author": text(credit.get("image_author")),
+            "image_license": text(credit.get("image_license")),
+            "image_source": text(credit.get("image_source")),
         }
 
         # Common names
@@ -628,9 +660,10 @@ def print_report(
     ok = sum(1 for s in image_results.values() if s == "ok")
     cached = sum(1 for s in image_results.values() if s == "cached")
     failed = sum(1 for s in image_results.values() if s == "failed")
+    changed = sum(1 for s in image_results.values() if s == "changed")
     no_url = sum(1 for s in image_results.values() if s == "no_url")
     print(f"Images:             {ok} downloaded, {cached} from cache, "
-          f"{failed} failed, {no_url} no URL")
+          f"{failed} failed, {changed} changed, {no_url} no URL")
 
     # Output sizes
     img_total = sum(f.stat().st_size for f in IMAGE_OUTPUT_DIR.iterdir() if f.suffix == ".webp")
@@ -725,7 +758,7 @@ def main():
     parser.add_argument("--workers", type=int, default=DEFAULT_DOWNLOAD_WORKERS)
     parser.add_argument(
         "--allow-missing-images", action="store_true",
-        help="Finish even when image downloads fail (the app shows its placeholder)",
+        help="Finish even when photos are missing or changed (the app shows its placeholder)",
     )
     args = parser.parse_args()
 
@@ -772,6 +805,15 @@ def main():
             entries, args.image_width, args.image_height, args.quality, args.workers,
         )
         failed = sorted(k for k, v in image_results.items() if v == "failed")
+        changed = sorted(k for k, v in image_results.items() if v == "changed")
+        if changed and not args.allow_missing_images:
+            raise RuntimeError(
+                f"{len(changed)} photos are not the ones our credits are for "
+                f"(first: {changed[:5]}). Run python tools/pin_species_images.py: "
+                "it records them if the server still has our taxonomy. If it has "
+                "moved on, see Photos and their credits in "
+                "docs/developer/species-bundle.md."
+            )
         if failed and not args.allow_missing_images:
             raise RuntimeError(
                 f"{len(failed)} image downloads failed (first: {failed[:5]}). "
@@ -787,7 +829,7 @@ def main():
 
         # 5. Rebuild taxonomy.csv
         print("Step 5: Rebuilding taxonomy.csv ...")
-        csv_rows = rebuild_taxonomy_csv(entries)
+        csv_rows = rebuild_taxonomy_csv(entries, {*failed, *changed})
         print()
 
         # 6. Report
