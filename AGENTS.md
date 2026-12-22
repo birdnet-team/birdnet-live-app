@@ -91,6 +91,7 @@ This file is for coding agents working in this repository.
 - The bundle must be built from the taxonomy version the shipped models were built against (`TAXONOMY_VERSION` in `tools/download_taxonomy_json.py`, which must match `model_config.json`): the audio labels join the taxonomy by BirdNET ID, and the script stops if an ID resolves to a different scientific name. To rebuild:
   1. `python tools/download_taxonomy_json.py` (downloads that version from the tagged release of `birdnet-team/birdnet-taxonomy`, checks its SHA-256, and saves it into `tools/data/`; never the live export, which moves to the next version on its own).
   2. `python tools/build_species_bundle.py` from the repo root with the `.venv` active.
+- `tools/species_image_hashes.json` ties each photo to its credit. When the build reports a changed photo, never edit the digests or drop the check to make it pass: the photo would ship with the wrong photographer and license. Renew them only with `python tools/pin_species_images.py` after a taxonomy or species update.
 - Workflow and file formats: `docs/developer/species-bundle.md`.
 
 ## Model and Taxonomy Updates

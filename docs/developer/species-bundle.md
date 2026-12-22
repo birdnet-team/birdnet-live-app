@@ -120,6 +120,35 @@ A failed image download fails the build, so a release never silently ships
 placeholders. Re-run to retry (finished downloads are cached), or pass
 `--allow-missing-images` to accept the placeholder for the failed ones.
 
+### Photos and their credits
+
+The photographer and license of each photo come from the pinned taxonomy, but
+the image service has no versions: it always sends the photos of its newest
+one. The build therefore accepts only the photos whose SHA-256 is in
+`tools/species_image_hashes.json` and stops when the service sends another one,
+because it could ship under the wrong credit. This also happens on the release
+workflow.
+
+First renew the digests:
+
+```bash
+python tools/pin_species_images.py
+```
+
+The script stops unless the server's own export is byte for byte the pinned
+taxonomy, before and after the downloads, so the photos it records are the ones
+the credits belong to. That is enough when the server only cropped a photo
+anew. When the server has moved to a newer taxonomy, either
+
+- update the taxonomy ([Updating the Models](model-update.md)), or
+- build on a machine whose `tools/.cache/species_images/` still has the photos;
+  the build uses a cached photo when its digest matches, or
+- pass `--allow-missing-images`: the changed photos are replaced by the
+  placeholder, without a credit.
+
+Renew the digests also after a taxonomy update and when species are added.
+Never edit the digests by hand to make a build pass.
+
 ## Outputs
 
 The script rewrites these generated assets:
@@ -137,12 +166,6 @@ again instead of reusing the old file.
 
 ## Notes
 
-- The image service always serves the photos of the newest taxonomy version,
-  while names, photo credits, and licenses come from the pinned one. Before a
-  release build, check that the version in the title of
-  `https://birdnet.cornell.edu/taxonomy/openapi.json` is still the pinned
-  version. If it is newer, a changed photo would ship with the credit of the
-  old one.
 - `taxonomy.csv` is tracked in git. The images and descriptions are not; the
   release workflow runs this script to produce them.
 - This workflow does not build ONNX models. Use the model pipeline and GitHub
