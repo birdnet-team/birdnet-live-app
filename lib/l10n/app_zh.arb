@@ -583,7 +583,7 @@
   "settingsHelpExportJson": "写出结构化的 `.json` 文档，承载完整的 Session：所有检测以及完整的 Session 元数据（设置、模型标识、天气和完整性信息）。最适合程序化处理和重新导入。",
   "settingsHelpExportGpx": "写出 `.gpx` 文件，包含记录的 GPS 轨迹以及每条带位置检测的路径点，可用于地图工具。仅对开启 GPS 记录的 Session 有意义；选择其他格式时，Survey 也会自动附带一个 GPX。",
   "settingsHelpIncludeAudioFiles": "启用后，导出的 Session 会在元数据表之外附带已保存的音频文件。适合归档和重新分析；导出体积会大得多。",
-  "settingsHelpExportHtmlReport": "启用后，导出的 ZIP 还会包含一份以 Session 命名的独立 HTML 报告（`<session>_report.html`），因此多次导出的报告不会相互覆盖。用任意浏览器打开即可查看带地图、逐条检测卡片和内嵌音频播放器的精美 Session 摘要。联网时会从 BirdNET 分类服务加载物种图片。",
+  "settingsHelpExportHtmlReport": "启用后，导出的 ZIP 还会包含一份以 Session 命名的独立 HTML 报告（`<session>_report.html`），因此多次导出的报告不会相互覆盖。用任意浏览器打开即可查看带地图、逐条检测卡片和内嵌音频播放器的精美 Session 摘要。物种图片已嵌入报告，只有地图需要联网。",
   "settingsHelpExportAppMetadata": "启用后，导出的 ZIP 会包含一个 `*.metadata.json` 附属文件，记录 BirdNET Live 的来源信息：应用与模型版本、Session 开始时的天气快照，以及音频完整性警告。关闭后则只分享音频和所选格式，不含任何应用专有文件。",
   "fileAnalysisNext": "下一步",
   "fileAnalysisStart": "开始分析",

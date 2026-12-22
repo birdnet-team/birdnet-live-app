@@ -1,6 +1,6 @@
 # Política de Privacidade do BirdNET Live
 
-**Última atualização:** 8 de dezembro de 2026
+**Última atualização:** 22 de dezembro de 2026
 
 Esta Política de Privacidade se aplica ao **BirdNET Live** (o **app**). O app é desenvolvido e oferecido por **BirdNET-Team** (o **desenvolvedor**, **nós** ou **nosso**).
 
@@ -92,7 +92,7 @@ Se você permitir o acesso à localização o tempo todo, o app também registra
 
 Você pode exportar os dados de sessão em vários formatos (Raven Selection Tables, CSV, JSON, GPX) e marcar qualquer combinação de formatos ao mesmo tempo em **Configurações → Exportação e sincronização → Formatos**; os formatos selecionados são agrupados em um único ZIP junto com os clipes de áudio e o relatório HTML autônomo opcional. As exportações são geradas localmente e compartilhadas pela folha de compartilhamento do sistema. O app não envia dados de exportação para nenhum servidor, exceto para destinos de envio que você mesmo adicionou (veja abaixo). As exportações e os envios também informam o modelo do dispositivo, a versão do sistema operacional e a versão do app.
 
-Ao ser aberto em um navegador, um relatório HTML não contata nenhum servidor. Ele pergunta primeiro; somente após a concordância carrega as imagens de espécies de `birdnet.cornell.edu` e, se contiver um mapa, a biblioteca de mapas de `unpkg.com` e os blocos do mapa de `tile.openstreetmap.org`. Esses serviços veem então o endereço IP de quem abriu o relatório; o servidor do BirdNET também vê quais espécies ele mostra. O navegador pode lembrar a resposta para relatórios futuros. Sem conexão com a internet, o relatório não mostra imagens nem mapa.
+Ao ser aberto em um navegador, um relatório HTML não contata nenhum servidor. As fotos das espécies fazem parte do arquivo. Se contiver um mapa, ele pergunta primeiro; somente após a concordância carrega a biblioteca de mapas de `unpkg.com` e os blocos do mapa de `tile.openstreetmap.org`. Esses serviços veem então o endereço IP de quem abriu o relatório. O navegador pode lembrar a resposta para relatórios futuros. Sem conexão com a internet, o relatório não mostra o mapa.
 
 ## Destinos de envio
 

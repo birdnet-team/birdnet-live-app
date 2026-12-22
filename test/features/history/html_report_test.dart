@@ -7,6 +7,9 @@ import 'package:birdnet_live/shared/models/gps_point.dart';
 import 'package:birdnet_live/shared/models/weather_snapshot.dart';
 import 'package:birdnet_live/shared/services/taxonomy_service.dart';
 
+/// Stands in for an embedded photo.
+const _photo = 'data:image/webp;base64,UklGRg==';
+
 LiveSession _sessionWithDetections() {
   final session = LiveSession(
     id: 'session-1',
@@ -295,11 +298,8 @@ void main() {
       // A Survey resumed after a model update holds both names.
       final taxonomy = TaxonomyService()
         ..loadFromCsv(
-          'birdnet_id,scientific_name,scientific_name_aliases,common_name,'
-          'image_url\n'
-          'BN02030,Cyanistes caeruleus,Parus caeruleus,Eurasian Blue Tit,'
-          'https://birdnet.cornell.edu/taxonomy/api/image/'
-          'Cyanistes%20caeruleus?size=medium',
+          'birdnet_id,scientific_name,scientific_name_aliases,common_name\n'
+          'BN02030,Cyanistes caeruleus,Parus caeruleus,Eurasian Blue Tit',
         );
       DetectionRecord det(String sci, int minute) => DetectionRecord(
         scientificName: sci,
@@ -320,19 +320,21 @@ void main() {
         detections: [det('Parus caeruleus', 1), det('Cyanistes caeruleus', 2)],
       );
 
-      final html = buildHtmlReport(session, taxonomy: taxonomy);
+      final html = buildHtmlReport(
+        session,
+        taxonomy: taxonomy,
+        speciesPhotos: const {'Cyanistes caeruleus': _photo},
+      );
 
       expect('data-sci="cyanistes caeruleus"'.allMatches(html), hasLength(1));
       expect(html, isNot(contains('data-sci="parus caeruleus"')));
-      // The picture is requested under the taxonomy's name for both.
-      expect(html, contains('Cyanistes%20caeruleus?size=thumb'));
-      expect(html, isNot(contains('Parus%20caeruleus')));
+      // The photo is embedded once, however many detections share it.
+      expect(_photo.allMatches(html), hasLength(1));
 
       // Without a taxonomy the stored names are all there is to go by.
       final bare = buildHtmlReport(session);
       expect(bare, contains('data-sci="parus caeruleus"'));
       expect(bare, contains('data-sci="cyanistes caeruleus"'));
-      expect(bare, contains('Parus%20caeruleus?size=thumb'));
     });
 
     test('species cards credit their photo', () {
@@ -371,7 +373,13 @@ void main() {
         ],
       );
 
-      final html = buildHtmlReport(session, taxonomy: taxonomy);
+      final html = buildHtmlReport(
+        session,
+        taxonomy: taxonomy,
+        speciesPhotos: {
+          for (final d in session.detections) d.scientificName: _photo,
+        },
+      );
 
       expect(
         html,
@@ -395,8 +403,12 @@ void main() {
       expect('<div class="photo-credit"'.allMatches(html), hasLength(3));
       expect(html, contains('each is credited on its species card'));
 
-      // Without a taxonomy there is nothing to credit the photos with.
-      final bare = buildHtmlReport(session);
+      // A card without a photo must not name a photographer.
+      final bare = buildHtmlReport(session, taxonomy: taxonomy);
+      expect(
+        '<div class="placeholder">No image</div>'.allMatches(bare),
+        hasLength(4),
+      );
       expect(bare, isNot(contains('<div class="photo-credit"')));
       expect(bare, isNot(contains('Species photos by their photographers')));
     });
@@ -501,14 +513,19 @@ void main() {
       expect(html, isNot(contains('id="map"')));
     });
 
-    // Opening a report must not contact any server: photos and the map wait
-    // for the reader's go-ahead.
+    // Opening a report must not contact any server: photos are embedded and
+    // the map waits for the reader's go-ahead.
     group('asks before loading external content', () {
       test('no photo, map library, or tile is referenced as a resource', () {
-        final html = buildHtmlReport(_sessionWithDetections());
+        final html = buildHtmlReport(
+          _sessionWithDetections(),
+          speciesPhotos: const {'Turdus merula': _photo},
+        );
 
+        expect(html, contains('<img src="$_photo"'));
         expect(html, isNot(contains('<img src="http')));
-        expect(html, contains('<img data-src="https://birdnet.cornell.edu/'));
+        expect(html, isNot(contains('data-src')));
+        expect(html, isNot(contains('taxonomy/api/image')));
         expect(html, isNot(contains('<link rel="stylesheet"')));
         expect(html, isNot(contains('<script src=')));
         // Leaflet is added by script, still pinned to its hashes.
@@ -528,25 +545,23 @@ void main() {
         );
         // The map is drawn by loadMap(), never straight from the boot code.
         final boot = html.substring(html.indexOf('/* -- Boot'));
-        expect(boot, contains('initExternal();'));
-        expect(boot, isNot(contains('initMap')));
+        expect(boot, contains('initMapConsent();'));
+        expect(boot, isNot(contains('initMap(')));
       });
 
       test('prompt names the services and offers to remember the answer', () {
         final html = buildHtmlReport(_sessionWithDetections());
 
-        expect(html, contains('id="ext-consent" hidden'));
-        expect(html, contains('<code>birdnet.cornell.edu</code>'));
         expect(html, contains('<code>unpkg.com</code>'));
         expect(html, contains('<code>tile.openstreetmap.org</code>'));
-        expect(html, contains('Load photos and map</button>'));
-        expect(html, contains('id="ext-remember"'));
-        expect(html, contains('id="ext-forget"'));
+        expect(html, contains('Load map</button>'));
+        expect(html, contains('id="map-remember"'));
+        expect(html, contains('id="map-forget"'));
         expect(html, contains('<div id="map" hidden></div>'));
         expect(html, contains('id="map-consent"'));
       });
 
-      test('a report without detections or position has no prompt', () {
+      test('a report without a position has no prompt', () {
         final session = LiveSession(
           id: 'empty',
           startTime: DateTime.utc(2026, 5, 28, 10, 0, 0),
@@ -561,7 +576,6 @@ void main() {
 
         final html = buildHtmlReport(session);
 
-        expect(html, isNot(contains('id="ext-consent"')));
         expect(html, isNot(contains('id="map-consent"')));
       });
     });

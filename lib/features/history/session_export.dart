@@ -44,6 +44,7 @@ import 'html_report.dart';
 import 'services/audio_share_extension.dart';
 import 'services/detection_audio_window.dart';
 import 'services/export_zip_writer.dart';
+import 'services/report_photos.dart';
 import 'services/session_audio_trim.dart';
 
 /// Lower frequency bound for Raven annotations.
@@ -1447,10 +1448,8 @@ Future<String?> buildSessionExport(
 
     // Pragmatic, single-file HTML report at the ZIP root. Lives next to
     // the audio so its relative `<audio src="...">` references resolve
-    // once the user unzips. Species images come from the BirdNET
-    // taxonomy API at view time — keeps the report tiny but means the
-    // thumbnails need internet (graceful fallback to a placeholder when
-    // offline).
+    // once the user unzips. The species photos are embedded, about 18 KB
+    // per species.
     if (includeHtmlReport) {
       final reportHtml = buildHtmlReport(
         session,
@@ -1459,6 +1458,7 @@ Future<String?> buildSessionExport(
         taxonomy: taxonomy,
         speciesLocale: speciesLocale,
         metadata: exportMetadata,
+        speciesPhotos: await loadReportPhotos(session, taxonomy),
       );
       final reportBytes = Uint8List.fromList(utf8.encode(reportHtml));
       archive.addFile(

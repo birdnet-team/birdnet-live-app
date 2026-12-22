@@ -2557,7 +2557,7 @@
   "@settingsHelpIncludeAudioFiles": {
     "description": "Help text for include audio files setting"
   },
-  "settingsHelpExportHtmlReport": "When enabled, the export ZIP also contains a self-contained HTML report named after the session (`<session>_report.html`), so reports from several exports never overwrite each other. Open it in any browser to see a styled session summary with map, per-detection cards, and inline audio players. Species images are loaded from the BirdNET taxonomy service when online.",
+  "settingsHelpExportHtmlReport": "When enabled, the export ZIP also contains a self-contained HTML report named after the session (`<session>_report.html`), so reports from several exports never overwrite each other. Open it in any browser to see a styled session summary with map, per-detection cards, and inline audio players. Species photos are embedded, so only the map needs an internet connection.",
   "@settingsHelpExportHtmlReport": {
     "description": "Help text for export HTML report setting"
   },

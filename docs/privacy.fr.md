@@ -1,6 +1,6 @@
 # Politique de Confidentialité de BirdNET Live
 
-**Dernière mise à jour :** 8 décembre 2026
+**Dernière mise à jour :** 22 décembre 2026
 
 La présente Politique de Confidentialité s'applique à **BirdNET Live** (l'**application**). L'application est développée et proposée par **BirdNET-Team** (le **développeur**, **nous** ou **notre**).
 
@@ -92,7 +92,7 @@ Si vous autorisez l'accès à la localisation en permanence, l'application enreg
 
 Vous pouvez exporter les données de session dans plusieurs formats (Raven Selection Tables, CSV, JSON, GPX) et cocher n'importe quelle combinaison de formats à la fois sous **Paramètres → Export et synchronisation → Formats** ; les formats sélectionnés sont regroupés dans un ZIP unique avec les clips audio et le rapport HTML autonome optionnel. Les exports sont générés localement et partagés via la feuille de partage du système. L'application ne téléverse aucune donnée d'export sur un serveur, sauf vers les destinations d'envoi que vous avez ajoutées vous-même (voir ci-dessous). Les exports et les envois indiquent aussi le modèle de l'appareil, la version du système d'exploitation et la version de l'application.
 
-À l'ouverture dans un navigateur, un rapport HTML ne contacte aucun serveur. Il demande d'abord l'accord ; ce n'est qu'ensuite qu'il charge les images d'espèces depuis `birdnet.cornell.edu` et, s'il contient une carte, la bibliothèque cartographique depuis `unpkg.com` et les tuiles de carte depuis `tile.openstreetmap.org`. Ces services voient alors l'adresse IP de la personne qui a ouvert le rapport ; le serveur BirdNET voit en outre les espèces qu'il affiche. Le navigateur peut mémoriser la réponse pour les rapports suivants. Sans connexion Internet, le rapport n'affiche ni images ni carte.
+À l'ouverture dans un navigateur, un rapport HTML ne contacte aucun serveur. Les photos des espèces font partie du fichier. S'il contient une carte, il demande d'abord l'accord ; ce n'est qu'ensuite qu'il charge la bibliothèque cartographique depuis `unpkg.com` et les tuiles de carte depuis `tile.openstreetmap.org`. Ces services voient alors l'adresse IP de la personne qui a ouvert le rapport. Le navigateur peut mémoriser la réponse pour les rapports suivants. Sans connexion Internet, le rapport n'affiche pas la carte.
 
 ## Destinations d'envoi
 
