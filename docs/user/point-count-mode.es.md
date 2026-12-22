@@ -41,7 +41,7 @@ El asistente recuerda los ajustes y la opción de ubicación del último Point C
 
 El botón :app-helpOutline: junto a cada control explica su efecto. El control de duración :app-timerRounded: y el selector de ubicación tienen el mismo botón de ayuda en el primer paso.
 
-Elige **Completa** para guardar audio continuo (predeterminado), **Solo clips** para guardar un fragmento de cada vocalización detectada o **Desactivada** para no guardar audio. Esta elección es independiente del ajuste de grabación de Live Mode y se recuerda para el siguiente Point Count. Los fragmentos usan la misma selección de ventana con mayor puntuación y el mismo contexto que Live Mode, sin reducción por ubicación. Con **Solo clips**, el control **Contexto del clip** determina los segundos conservados antes y después de cada ventana analizada; también actualiza el contexto de Live Mode.
+Elige **Completa** para guardar audio continuo, **Solo clips** para guardar un fragmento de cada vocalización detectada (predeterminado) o **Desactivada** para no guardar audio. Esta elección es independiente del ajuste de grabación de Live Mode y se recuerda para el siguiente Point Count. Los fragmentos usan la misma selección de ventana con mayor puntuación y el mismo contexto que Live Mode, sin reducción por ubicación. Con **Solo clips**, el control **Contexto del clip** determina los segundos conservados antes y después de cada ventana analizada; también actualiza el contexto de Live Mode.
 
 ### 3. Consejos de campo
 

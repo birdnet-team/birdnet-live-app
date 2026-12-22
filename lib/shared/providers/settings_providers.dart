@@ -351,14 +351,14 @@ final advancedPoolingParamsProvider = Provider<AdvancedPoolingParams>((ref) {
 });
 
 /// Species filter mode ('off', 'geoExclude', 'geoAdaptive', 'geoMerge',
-/// 'customList'). Defaults to the adaptive location filter.
+/// 'customList'). Defaults to the location filter.
 final speciesFilterModeProvider =
     StateNotifierProvider<StringSettingNotifier, String>((ref) {
       final prefs = ref.watch(sharedPreferencesProvider);
       return StringSettingNotifier(
         prefs,
         PrefKeys.speciesFilterMode,
-        'geoAdaptive',
+        'geoExclude',
       );
     });
 
@@ -466,16 +466,16 @@ final recordingModeProvider =
       return StringSettingNotifier(prefs, PrefKeys.recordingMode, 'full');
     });
 
-/// Clip context in seconds (default 1).
+/// Clip context in seconds (default 2), used by Live, Point Count, and ARU.
 ///
 /// Number of seconds of audio captured before AND after each detection
 /// window. Total saved clip length = analysis window (e.g. 3 s) plus
-/// 2 × clipContext, so a context of 1 yields a 5 s clip.
+/// 2 × clipContext, so a context of 2 yields a 7 s clip.
 final clipContextProvider = StateNotifierProvider<IntSettingNotifier, int>((
   ref,
 ) {
   final prefs = ref.watch(sharedPreferencesProvider);
-  return IntSettingNotifier(prefs, PrefKeys.clipContext, 1);
+  return IntSettingNotifier(prefs, PrefKeys.clipContext, 2);
 });
 
 /// When true, Live mode auto-starts recording as soon as the model is
@@ -877,14 +877,15 @@ final pointCountBackgroundEnabledProvider =
       );
     });
 
-/// Point Count recording mode ('full', 'detections', 'off'; default 'full').
+/// Point Count recording mode ('full', 'detections', 'off'; default
+/// 'detections').
 final pointCountRecordingModeProvider =
     StateNotifierProvider<StringSettingNotifier, String>((ref) {
       final prefs = ref.watch(sharedPreferencesProvider);
       return StringSettingNotifier(
         prefs,
         PrefKeys.pointCountRecordingMode,
-        'full',
+        'detections',
       );
     });
 

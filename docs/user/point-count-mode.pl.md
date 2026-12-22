@@ -50,7 +50,7 @@ Kreator zapamiętuje ustawienia i wybór lokalizacji ostatnio uruchomionego Poin
 
 Przycisk :app-helpOutline: obok każdego elementu wyjaśnia jego działanie. Wybór czasu trwania :app-timerRounded: i wybór lokalizacji mają w pierwszym kroku ten sam przycisk pomocy.
 
-Wybierz **Pełne**, aby zapisywać ciągły dźwięk (domyślnie), **Klipy**, aby zapisywać klip każdej wykrytej wokalizacji, lub **Wyłączone**, aby nie zapisywać dźwięku. Ten wybór jest niezależny od nagrywania w Live Mode i jest zapamiętywany dla kolejnego Point Count. Klipy używają tego samego wyboru okna z najwyższym wynikiem i kontekstu co Live Mode, bez ograniczania według lokalizacji. Przy opcji **Klipy** suwak **Kontekst klipu** ustala liczbę sekund zachowywanych przed każdym analizowanym oknem i po nim; aktualizuje też kontekst Live Mode.
+Wybierz **Pełne**, aby zapisywać ciągły dźwięk, **Klipy**, aby zapisywać klip każdej wykrytej wokalizacji (domyślnie), lub **Wyłączone**, aby nie zapisywać dźwięku. Ten wybór jest niezależny od nagrywania w Live Mode i jest zapamiętywany dla kolejnego Point Count. Klipy używają tego samego wyboru okna z najwyższym wynikiem i kontekstu co Live Mode, bez ograniczania według lokalizacji. Przy opcji **Klipy** suwak **Kontekst klipu** ustala liczbę sekund zachowywanych przed każdym analizowanym oknem i po nim; aktualizuje też kontekst Live Mode.
 
 ### 3. Wskazówki terenowe
 

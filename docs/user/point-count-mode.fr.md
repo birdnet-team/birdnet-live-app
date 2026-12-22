@@ -51,7 +51,7 @@ L'assistant mémorise les paramètres et le choix de localisation du dernier Poi
 
 Le bouton :app-helpOutline: à côté de chaque commande explique son effet. La commande de durée :app-timerRounded: et le sélecteur de localisation ont le même bouton d'aide à la première étape.
 
-Choisissez **Complet** pour enregistrer en continu (par défaut), **Extraits** pour garder un extrait de chaque vocalisation détectée ou **Désactivé** pour ne pas enregistrer d’audio. Ce choix est indépendant du paramètre de Live Mode et mémorisé pour le prochain Point Count. Les extraits utilisent la même sélection de fenêtre au score maximal et le même contexte que Live Mode, sans réduction selon la localisation. Avec **Extraits**, le curseur **Contexte de l'extrait** fixe les secondes conservées avant et après chaque fenêtre analysée ; il met aussi à jour le contexte de Live Mode.
+Choisissez **Complet** pour enregistrer en continu, **Extraits** pour garder un extrait de chaque vocalisation détectée (par défaut) ou **Désactivé** pour ne pas enregistrer d’audio. Ce choix est indépendant du paramètre de Live Mode et mémorisé pour le prochain Point Count. Les extraits utilisent la même sélection de fenêtre au score maximal et le même contexte que Live Mode, sans réduction selon la localisation. Avec **Extraits**, le curseur **Contexte de l'extrait** fixe les secondes conservées avant et après chaque fenêtre analysée ; il met aussi à jour le contexte de Live Mode.
 
 ### 3. Conseils de terrain
 

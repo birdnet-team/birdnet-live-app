@@ -50,7 +50,7 @@ La procedura guidata ricorda le impostazioni e la scelta della posizione dell'ul
 
 Il pulsante :app-helpOutline: accanto a ogni controllo ne spiega l'effetto. Il controllo della durata :app-timerRounded: e il selettore della posizione hanno lo stesso pulsante di aiuto nel primo passaggio.
 
-Scegli **Completa** per salvare audio continuo (predefinito), **Solo clip** per salvare uno spezzone per ogni vocalizzazione rilevata o **Disattivata** per non salvare audio. Questa scelta è indipendente dalla registrazione di Live Mode e viene ricordata per il prossimo Point Count. Gli spezzoni usano la stessa selezione della finestra con il punteggio massimo e lo stesso contesto di Live Mode, senza riduzione basata sulla posizione. Con **Solo clip**, il cursore **Contesto clip** imposta i secondi conservati prima e dopo ogni finestra analizzata; aggiorna anche il contesto di Live Mode.
+Scegli **Completa** per salvare audio continuo, **Solo clip** per salvare uno spezzone per ogni vocalizzazione rilevata (predefinito) o **Disattivata** per non salvare audio. Questa scelta è indipendente dalla registrazione di Live Mode e viene ricordata per il prossimo Point Count. Gli spezzoni usano la stessa selezione della finestra con il punteggio massimo e lo stesso contesto di Live Mode, senza riduzione basata sulla posizione. Con **Solo clip**, il cursore **Contesto clip** imposta i secondi conservati prima e dopo ogni finestra analizzata; aggiorna anche il contesto di Live Mode.
 
 ### 3. Consigli per il campo
 

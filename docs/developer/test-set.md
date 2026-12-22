@@ -107,7 +107,7 @@ and week. Files without a place or a date are not filtered.
 | `geo` | Geo-model score and Explore tier of every labelled species at its place and week, the share that clears each geo threshold, and the labelled species the default threshold would exclude. |
 | `blacklist` | Bird species reported at the default threshold in files where they are not labelled, with their true detections and current sensitivity, and what each existing blacklist entry does on the set. A species marked `candidate` is never right here and wrong more than once. |
 | `triggers` | For each trigger clip: the highest score of the class it sets off, that score with the class's current sensitivity, the sensitivity that would bring it below the default threshold, and whether the full pipeline reported the class. The direct measure of a blacklist entry. |
-| `pipeline` | Bird species per file from the full inference path (batching, temporal pooling, blacklist, location filter) with default settings, for the adaptive filter and for no filter. |
+| `pipeline` | Bird species per file from the full inference path (batching, temporal pooling, blacklist, location filter) with the default score settings, for the adaptive filter and for no filter. The default Location filter is covered per window by the `geoExclude` variant. |
 | `noise` | Strongest bird score of each noise clip. |
 
 The evaluation never changes the blacklist, a threshold, or a filter

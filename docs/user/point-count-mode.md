@@ -51,10 +51,10 @@ The :app-helpOutline: button beside each control explains its effect. The
 :app-timerRounded: duration control and location selector have the same help
 button on the first step.
 
-Choose **Full** to save continuous audio (the default), **Clips** to save a
-clip for every detected vocalization, or **Off** to save no audio. This choice
-is separate from Live Mode's recording setting and is remembered for the next
-Point Count. Clips use the same peak-window selection and clip context as Live
+Choose **Full** to save continuous audio, **Clips** to save a clip for every
+detected vocalization (the default), or **Off** to save no audio. This choice is
+separate from Live Mode's recording setting and is remembered for the next Point
+Count. Clips use the same peak-window selection and clip context as Live
 Mode, with no location-based thinning. When Clips is selected, the Clip Context
 slider controls how many seconds are kept before and after each analyzed window;
 it also updates the Live Mode clip context setting.

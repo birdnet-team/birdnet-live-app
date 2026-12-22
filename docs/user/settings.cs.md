@@ -100,7 +100,7 @@ Ořezává nízkofrekvenční obsah před inferencí pomocí Butterworthova filt
 
 ### Režim nahrávání
 
-Tato volba řídí Live Mode. Point Count má vlastní volbu nahrávání v kroku nastavení analýzy; nové Point Count používají výchozí **Úplné**. Survey má také samostatnou volbu nahrávání v průvodci.
+Tato volba řídí Live Mode. Point Count má vlastní volbu nahrávání v kroku nastavení analýzy; nové Point Count používají výchozí **Jen klipy**. Survey má také samostatnou volbu nahrávání v průvodci.
 
 - **Úplný** – uložit celou nahrávku
 - **Jen detekce** – uložit klipy kolem detekcí
@@ -108,7 +108,7 @@ Tato volba řídí Live Mode. Point Count má vlastní volbu nahrávání v krok
 
 ### Kontext klipu
 
-Je-li aktivní **Jen detekce**, zobrazí aplikace jediný posuvník **Kontext klipu** (0–5 s), který určuje, kolik zvuku se zachová na **obou stranách** každé detekce. Point Count používá stejnou hodnotu při volbě **Jen klipy** v nastavení a umožňuje ji tam změnit. Každý klip trvá `analytické okno + 2 × kontext klipu`, takže při analytickém okně 3 s a výchozím kontextu 1 s má uložený klip 5 s. Kontext 2 s dá klip 7 s (2 s před + 3 s analyzovaného zvuku + 2 s po). Vyšší hodnoty vám dají více prostoru pro vizuální kontrolu nebo externí nástroje, za cenu místa na disku; hodnota 0 uloží jen samotné analyzované okno.
+Je-li aktivní **Jen detekce**, zobrazí aplikace jediný posuvník **Kontext klipu** (0–5 s), který určuje, kolik zvuku se zachová na **obou stranách** každé detekce. Point Count používá stejnou hodnotu při volbě **Jen klipy** v nastavení a umožňuje ji tam změnit. Každý klip trvá `analytické okno + 2 × kontext klipu`, takže při analytickém okně 3 s a výchozím kontextu 2 s má uložený klip 7 s (2 s před + 3 s analyzovaného zvuku + 2 s po). Kontext 1 s dá klip 5 s. Vyšší hodnoty vám dají více prostoru pro vizuální kontrolu nebo externí nástroje, za cenu místa na disku; hodnota 0 uloží jen samotné analyzované okno.
 
 ### Formát nahrávek
 
@@ -310,7 +310,7 @@ Stahování offline map je momentálně skryté, dokud BirdNET Live používá v
 ### Filtr druhů
 
 - **Vypnuto** – bez geografické filtrace
-- **Geografický filtr** – vyloučit druhy pod geografickým prahem
+- **Geografický filtr** (výchozí) – vyloučit druhy pod geografickým prahem
 - **Adaptivní geografický filtr** – vyžadovat tím vyšší spolehlivost, čím vzácnější druh zde je
 - **Geografické vážení** – použít geomodel jako doplňkový vážicí signál
 
@@ -320,7 +320,7 @@ Objeví se, když je aktivní **Geografický filtr** nebo **Geografické vážen
 
 ### Jak se adaptivní filtr rozhoduje
 
-Náročnost odstupňuje podle toho, jak hojný je druh ve vaší lokalitě, a používá stejné stupně hojnosti, jaké vidíte na obrazovce **Prozkoumat**. Druhy stupně *Hojný* se nefiltrují nikdy; níže potřebné skóre detekce plynule roste a druhy, které na místním seznamu vůbec nejsou, potřebují zhruba 0,92 a více. Cokoli se skóre 0,99 a výš zůstane bez ohledu na geomodel. Nefiltrují se ani druhy, kterým geomodel dává 0,9 a více. Tento filtr je výchozí.
+Náročnost odstupňuje podle toho, jak hojný je druh ve vaší lokalitě, a používá stejné stupně hojnosti, jaké vidíte na obrazovce **Prozkoumat**. Druhy stupně *Hojný* se nefiltrují nikdy; níže potřebné skóre detekce plynule roste a druhy, které na místním seznamu vůbec nejsou, potřebují zhruba 0,92 a více. Cokoli se skóre 0,99 a výš zůstane bez ohledu na geomodel. Nefiltrují se ani druhy, kterým geomodel dává 0,9 a více.
 
 | Stupeň ve vaší lokalitě | Potřebné skóre detekce |
 |---|---|

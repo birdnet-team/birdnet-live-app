@@ -266,12 +266,12 @@ void main() {
       expect(container.read(recordingModeProvider), 'full');
     });
 
-    test('Point Count recording defaults to full independently of Live', () {
-      container.read(recordingModeProvider.notifier).set('detections');
-      expect(container.read(pointCountRecordingModeProvider), 'full');
+    test('Point Count recording defaults to clips independently of Live', () {
+      expect(container.read(recordingModeProvider), 'full');
+      expect(container.read(pointCountRecordingModeProvider), 'detections');
 
       container.read(pointCountRecordingModeProvider.notifier).set('off');
-      expect(container.read(recordingModeProvider), 'detections');
+      expect(container.read(recordingModeProvider), 'full');
     });
 
     test('background defaults are separate for Live and Point Count', () {
@@ -310,8 +310,12 @@ void main() {
       expect(reopened.read(liveBackgroundMaxMinutesProvider), 30);
     });
 
-    test('clipContext defaults to 1', () {
-      expect(container.read(clipContextProvider), 1);
+    test('clipContext defaults to 2', () {
+      expect(container.read(clipContextProvider), 2);
+    });
+
+    test('speciesFilterMode defaults to the location filter', () {
+      expect(container.read(speciesFilterModeProvider), 'geoExclude');
     });
 
     test('exportFormat defaults to raven', () {
@@ -762,7 +766,9 @@ void main() {
         'color_map': 'magma',
         'include_audio': true,
         'confidence_threshold': 50,
-        PrefKeys.pointCountRecordingMode: 'detections',
+        PrefKeys.pointCountRecordingMode: 'full',
+        PrefKeys.clipContext: 1,
+        PrefKeys.speciesFilterMode: 'geoAdaptive',
       });
       final prefs = await SharedPreferences.getInstance();
       final container = ProviderContainer(
@@ -775,7 +781,9 @@ void main() {
       expect(container.read(colorMapProvider), 'magma');
       expect(container.read(includeAudioProvider), true);
       expect(container.read(confidenceThresholdProvider), 50);
-      expect(container.read(pointCountRecordingModeProvider), 'detections');
+      expect(container.read(pointCountRecordingModeProvider), 'full');
+      expect(container.read(clipContextProvider), 1);
+      expect(container.read(speciesFilterModeProvider), 'geoAdaptive');
       expect(container.read(recordingModeProvider), 'full');
     });
   });

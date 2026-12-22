@@ -103,7 +103,7 @@ Cuts low-frequency content before inference using a 24 dB/octave Butterworth fil
 ### Recording mode
 
 This setting controls Live Mode. Point Count has its own recording choice on
-the Analysis Settings step of setup; new Point Counts default to Full. Survey
+the Analysis Settings step of setup; new Point Counts default to Clips. Survey
 also has a separate recording choice in its setup.
 
 - **Full** — save the whole recording
@@ -112,7 +112,7 @@ also has a separate recording choice in its setup.
 
 ### Clip context
 
-When **Detections only** is active, the app shows a single **Clip context** slider (0–5 s) that sets how much audio is preserved on **both sides** of each detection. Point Count uses this same value when Clips is selected in setup, and can change it there. Each clip is `analysis window + 2 × clip context` long, so with a 3 s analysis window and the default 1 s context the saved clip is 5 s. Setting the context to 2 s yields a 7 s clip (2 s pre-roll + 3 s analyzed audio + 2 s post-roll). Larger values give you more room for visual inspection or external review tools at the cost of disk space; 0 saves only the analyzed window itself.
+When **Detections only** is active, the app shows a single **Clip context** slider (0–5 s) that sets how much audio is preserved on **both sides** of each detection. Point Count uses this same value when Clips is selected in setup, and can change it there. Each clip is `analysis window + 2 × clip context` long, so with a 3 s analysis window and the default 2 s context the saved clip is 7 s (2 s pre-roll + 3 s analyzed audio + 2 s post-roll). Setting the context to 1 s yields a 5 s clip. Larger values give you more room for visual inspection or external review tools at the cost of disk space; 0 saves only the analyzed window itself.
 
 ### Recording format
 
@@ -316,7 +316,7 @@ Offline map downloads are currently hidden while BirdNET Live uses the public Op
 ### Species filter
 
 - **Off** — no geographic filtering
-- **Location filter** — exclude species that fall below the geographic threshold
+- **Location filter** (default) — exclude species that fall below the geographic threshold
 - **Adaptive location filter** — ask for more confidence the less common a species is here
 - **Location weighting** — use the geo-model as an additional weighting signal
 
@@ -326,7 +326,7 @@ Appears when **Location filter** or **Location weighting** is active. The adapti
 
 ### How the adaptive filter decides
 
-It scales the bar with how common a species is at your location, using the same abundance tiers you see on the **Explore** screen. Species in the *Abundant* tier are never filtered; below that the required detection score climbs steadily, and species that are not on the local list at all need around 0.92 or more. Anything scoring 0.99 or higher is kept whatever the location model says. Species the location model scores 0.9 or higher are never filtered either. This filter is the default.
+It scales the bar with how common a species is at your location, using the same abundance tiers you see on the **Explore** screen. Species in the *Abundant* tier are never filtered; below that the required detection score climbs steadily, and species that are not on the local list at all need around 0.92 or more. Anything scoring 0.99 or higher is kept whatever the location model says. Species the location model scores 0.9 or higher are never filtered either.
 
 | Tier at your location | Detection score needed |
 |---|---|
