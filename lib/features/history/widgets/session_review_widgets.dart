@@ -4026,14 +4026,16 @@ class _TrimOverlayPainter extends CustomPainter {
 /// Replaces the fixed-viewport spectrogram strip when trim mode is active.
 /// At zoom=1 the entire recording fits on screen.  Pinch to zoom in for
 /// precise handle placement.  Drag horizontally to scroll when zoomed.
-class _TrimSpectrogramView extends StatefulWidget {
-  const _TrimSpectrogramView({
+@visibleForTesting
+class TrimSpectrogramView extends StatefulWidget {
+  const TrimSpectrogramView({
     required this.spectrogramImage,
     required this.durationSec,
     required this.initialStartSec,
     required this.initialEndSec,
     required this.onChanged,
     this.quality = 'medium',
+    super.key,
   });
 
   final ui.Image spectrogramImage;
@@ -4044,14 +4046,16 @@ class _TrimSpectrogramView extends StatefulWidget {
   final String quality;
 
   @override
-  State<_TrimSpectrogramView> createState() => _TrimSpectrogramViewState();
+  State<TrimSpectrogramView> createState() => _TrimSpectrogramViewState();
 }
 
-class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
+class _TrimSpectrogramViewState extends State<TrimSpectrogramView> {
   double _zoom = 1.0;
   double _scrollSec = 0.0;
   double _baseZoom = 1.0;
-  Offset? _lastFocalPoint;
+  double? _lastFocalX;
+  int _pointersDown = 0;
+  bool _pinched = false;
   late double _startSec;
   late double _endSec;
   String? _activeDrag; // 'start', 'end', or null for zoom/pan
@@ -4068,7 +4072,7 @@ class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
   }
 
   @override
-  void didUpdateWidget(covariant _TrimSpectrogramView oldWidget) {
+  void didUpdateWidget(covariant TrimSpectrogramView oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Never fight a live drag; the local values are authoritative then.
     if (_activeDrag != null) return;
@@ -4122,6 +4126,10 @@ class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
     _scrollSec = _scrollSec.clamp(0.0, math.max(0.0, maxScroll));
   }
 
+  void _onPointerEnd(PointerEvent _) {
+    if (--_pointersDown == 0) _pinched = false;
+  }
+
   void _onScaleStart(ScaleStartDetails details) {
     final box = context.findRenderObject() as RenderBox?;
     if (box == null) return;
@@ -4133,14 +4141,17 @@ class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
     const handleThreshold = 28.0;
     final distToStart = (touchX - startX).abs();
     final distToEnd = (touchX - endX).abs();
-    if (distToStart < handleThreshold && distToStart <= distToEnd) {
+    final canDragHandle = details.pointerCount == 1 && !_pinched;
+    if (canDragHandle &&
+        distToStart < handleThreshold &&
+        distToStart <= distToEnd) {
       _activeDrag = 'start';
-    } else if (distToEnd < handleThreshold) {
+    } else if (canDragHandle && distToEnd < handleThreshold) {
       _activeDrag = 'end';
     } else {
       _activeDrag = null;
       _baseZoom = _zoom;
-      _lastFocalPoint = details.localFocalPoint;
+      _lastFocalX = touchX;
     }
   }
 
@@ -4168,15 +4179,14 @@ class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
       // drawn, even if the gesture ends in a cancel rather than an end.
       widget.onChanged(_startSec, _endSec);
     } else {
+      final focalX = details.localFocalPoint.dx;
+      final anchorSec = _xToSec(_lastFocalX ?? focalX, w);
       setState(() {
         _zoom = (_baseZoom * details.scale).clamp(1.0, 20.0);
-        final dx =
-            details.localFocalPoint.dx -
-            (_lastFocalPoint?.dx ?? details.localFocalPoint.dx);
-        final secPerPx = _viewDurationSec / w;
-        _scrollSec -= dx * secPerPx;
+        // Keep the previous focal time under the fingers at the new scale.
+        _scrollSec = anchorSec - focalX / w * _viewDurationSec;
         _clampScroll();
-        _lastFocalPoint = details.localFocalPoint;
+        _lastFocalX = focalX;
       });
     }
   }
@@ -4187,31 +4197,40 @@ class _TrimSpectrogramViewState extends State<_TrimSpectrogramView> {
       widget.onChanged(_startSec, _endSec);
     }
     _activeDrag = null;
-    _lastFocalPoint = null;
+    _lastFocalX = null;
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return GestureDetector(
-      onScaleStart: _onScaleStart,
-      onScaleUpdate: _onScaleUpdate,
-      onScaleEnd: _onScaleEnd,
-      child: Container(
-        height: _kReviewStripHeight,
-        color: Colors.black,
-        child: CustomPaint(
-          painter: _TrimSpectrogramPainter(
-            spectrogramImage: widget.spectrogramImage,
-            durationSec: widget.durationSec,
-            scrollSec: _scrollSec,
-            viewDurationSec: _viewDurationSec,
-            trimStartSec: _startSec,
-            trimEndSec: _endSec,
-            accentColor: theme.colorScheme.primary,
-            filterQuality: spectrogramFilterQualityFromString(widget.quality),
+    return Listener(
+      onPointerDown: (_) {
+        // Flutter can restart its scale gesture when one finger lifts.
+        // Keep treating it as a pinch until all fingers lift.
+        if (++_pointersDown > 1) _pinched = true;
+      },
+      onPointerUp: _onPointerEnd,
+      onPointerCancel: _onPointerEnd,
+      child: GestureDetector(
+        onScaleStart: _onScaleStart,
+        onScaleUpdate: _onScaleUpdate,
+        onScaleEnd: _onScaleEnd,
+        child: Container(
+          height: _kReviewStripHeight,
+          color: Colors.black,
+          child: CustomPaint(
+            painter: _TrimSpectrogramPainter(
+              spectrogramImage: widget.spectrogramImage,
+              durationSec: widget.durationSec,
+              scrollSec: _scrollSec,
+              viewDurationSec: _viewDurationSec,
+              trimStartSec: _startSec,
+              trimEndSec: _endSec,
+              accentColor: theme.colorScheme.primary,
+              filterQuality: spectrogramFilterQualityFromString(widget.quality),
+            ),
+            size: const Size(double.infinity, 150),
           ),
-          size: const Size(double.infinity, 150),
         ),
       ),
     );

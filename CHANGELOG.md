@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Pinching in the full-recording trim editor zooms around your fingers and preserves the selected trim range.
 - The location filters no longer hide 17 species in the part of their range that newer checklists give to a split-off species, for example the Great Horned Owl in South America. The app shows such a species under the model's name, so a Marsh Wren in the western United States appears as "Eastern Marsh Wren".
 - Uploads no longer hand a destination's credential to a different server when the destination redirects there, and such an upload is no longer counted as done. On Android and Windows the redirect is not followed at all; adding a destination that redirects elsewhere now says so.
 - **Clear All Data** also removes the copy of an audio file that another app shared for File Analysis.

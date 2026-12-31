@@ -48,7 +48,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:audio_session/audio_session.dart';
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart'
+    show ValueListenable, visibleForTesting;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -4542,7 +4543,7 @@ class _SessionReviewScreenState extends ConsumerState<SessionReviewScreen> {
     // editor in that case.
     if (_trimMode && _fullSpectrogramImage != null && _sourceDurationSec > 0) {
       final totalSec = _sourceDurationSec;
-      return _TrimSpectrogramView(
+      return TrimSpectrogramView(
         spectrogramImage: _fullSpectrogramImage!,
         durationSec: totalSec,
         initialStartSec: (_pendingTrimStartSec ?? 0.0).clamp(0.0, totalSec),
